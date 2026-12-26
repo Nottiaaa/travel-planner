@@ -90,6 +90,13 @@ npx playwright test
 5. **手机执行页 next route 文案语义混淆**：原先显示“距出发 31 分钟”，已改为明确的“转场缓冲 6 分钟”。
 6. **测试竞态（非 UI bug）**：`fitBounds` 动画未结束就测缩放，导致错误。测试等待 1s 后再测，真实 UI 无改动。
 
+## 部署后线上验证（2026-12-26）
+
+- GitHub Actions run [51948927759](https://github.com/Nottiaaa/travel-planner/actions/runs/51948927759)：build 与 deploy 均 **success**；validate → build → configure-pages → upload artifact → deploy-pages 全部通过。
+- `curl -I -L https://nottiaaa.github.io/travel-planner/` 返回 **HTTP/2 200**；实际 Chrome 打开线上首页：标题 `Atlas — 私人旅行档案`，H1 `把跨年夜，留给海风。`，无 console / page errors；点击「打开规划工作台」后进入 `#/trips/2027-new-year`，27 张 OSM 瓦片已加载，11 个地点 pin、5 条 DAY 01 路线。
+- 线上手机执行预览（390×844，演示时钟 17:20）在 Chrome 中显示当前 `香炉湾沙滩 · 日落前到海边`、下一站 `珠海渔女`、5 个底部 tab、Service Worker 已接管；切换手机「地图」后 6 张瓦片 / 11 个 pin / 5 条路线，0 errors。
+- 线上外部地址 / 链接检查：仓库 `https://github.com/Nottiaaa/travel-planner` 可访问；高德与 Google Maps 导航链接 HTTP 200（内容由服务方决定）。
+
 ## 未覆盖范围 / 测试限制
 
 - 真机 iOS Safari、Android Chrome、微信内置浏览器、触摸手势（双指缩放）与设备安全区真实表现：**未测试**；仅 Playwright Chromium 模拟。
