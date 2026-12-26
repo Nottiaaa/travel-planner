@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useParams } from "react-router-dom";
-import { Info, RotateCcw, WalletCards } from "lucide-react";
+import { RotateCcw, WalletCards } from "lucide-react";
 import { PlannerPageShell } from "../components/PlannerPageShell";
 import { PlannerUnavailable } from "../components/PlannerUnavailable";
 import { StatusBadge } from "../components/StatusBadge";
@@ -32,10 +32,10 @@ const CATEGORY_SHORT: Record<BudgetCategoryId, string> = {
   other: "其他",
 };
 
-const KIND_TABS: { id: BudgetKind; label: string; helper: string }[] = [
-  { id: "planned", label: "预计消费", helper: "估算与待核实项" },
-  { id: "booked", label: "已预订消费", helper: "已下单但未必已发生" },
-  { id: "actual", label: "实际消费", helper: "已经真实花掉的钱" },
+const KIND_TABS: { id: BudgetKind; label: string }[] = [
+  { id: "planned", label: "预计消费" },
+  { id: "booked", label: "已预订消费" },
+  { id: "actual", label: "实际消费" },
 ];
 
 function lineAmount(line: BudgetLine) {
@@ -112,34 +112,23 @@ export function BudgetPage() {
   return (
     <PlannerPageShell trip={trip} active="budget">
       <div className="module-container">
-        <header className="module-hero budget-hero">
+        <header className="module-hero module-hero--compact budget-hero">
           <div>
-            <p className="eyebrow">MONEY / 预算预留，不是报价</p>
+            <p className="eyebrow">预算 · {travelers} 人 · 预留估算</p>
             <h1>先把钱花在哪里，说清楚。</h1>
-          </div>
-          <div className="module-hero__side">
-            <p>
-              预计、已预订、实际消费分开记账。未核实的项目不进入合计；预算上限未设定前，不显示“剩余”假数字。
-              所有金额先按同一币种 CNY，日后可在每个预算行使用不同币种。
-            </p>
           </div>
         </header>
 
-        <div className="module-note">
-          <Info size={16} strokeWidth={1.7} aria-hidden />
-          <p>{budget.note}</p>
-        </div>
-
         <section className="budget-summary" aria-label="预算摘要">
           <div className="budget-summary__main budget-stat budget-stat--lead">
-            <span className="eyebrow">预算上限 · 2 人</span>
+            <span className="eyebrow">预算上限</span>
             {localCap != null ? (
               <strong>{formatCurrency(localCap)}</strong>
             ) : (
               <strong className="budget-stat__pending">待你们确认</strong>
             )}
             <form className="budget-cap-form" onSubmit={saveCap}>
-              <label htmlFor="budget-cap-input">本机试算上限</label>
+              <label htmlFor="budget-cap-input" className="sr-only">本机试算上限</label>
               <div>
                 <input
                   id="budget-cap-input"
@@ -169,7 +158,7 @@ export function BudgetPage() {
                   </button>
                 )}
               </div>
-              <small id="budget-cap-help">只保存在这台设备的 localStorage，不改 budget.json，也不等于已确认的官方预算。</small>
+              <small id="budget-cap-help">只保存在本机 · 不改 budget.json</small>
               {capError && <span className="form-error" role="alert">{capError}</span>}
             </form>
           </div>
@@ -180,24 +169,23 @@ export function BudgetPage() {
               <strong>
                 {formatCurrency(plannedMin)}–{formatCurrency(plannedMax)}
               </strong>
-              <small>{summary.plannedEstimateCount} 行估算 · {summary.plannedPendingCount} 行待核实未计入</small>
+              <small>{summary.plannedEstimateCount} 项估算 · {summary.plannedPendingCount} 项未计入</small>
             </div>
             <div className="budget-stat">
               <span className="eyebrow">已预订 / 实际</span>
               <strong>
                 {formatCurrency(summary.bookedTotal)} <span>/</span> {formatCurrency(summary.actualTotal)}
               </strong>
-              <small>{kindCounts.booked} 笔预订 · {kindCounts.actual} 笔实际</small>
             </div>
             <div className="budget-stat">
               <span className="eyebrow">人均 · {travelers} 人</span>
               <strong>{formatCurrency(perPersonMin)}–{formatCurrency(perPersonMax)}</strong>
-              <small>{localCap != null ? `人均上限 ${formatCurrency(localCap / travelers)}` : "按当前预留估算"}</small>
+              {localCap != null && <small>人均上限 {formatCurrency(localCap / travelers)}</small>}
             </div>
             <div className="budget-stat">
               <span className="eyebrow">日均 · {days} 天</span>
               <strong>{formatCurrency(perDayMin)}–{formatCurrency(perDayMax)}</strong>
-              <small>{localCap != null ? `日均上限 ${formatCurrency(localCap / days)}` : "按当前预留估算"}</small>
+              {localCap != null && <small>日均上限 {formatCurrency(localCap / days)}</small>}
             </div>
             <div className={cx("budget-stat", "budget-stat--remaining", mood && `is-${mood}`)}>
               <span className="eyebrow">剩余 · 本机试算</span>
@@ -217,10 +205,7 @@ export function BudgetPage() {
                   </small>
                 </>
               ) : (
-                <>
-                  <strong className="budget-stat__pending">设置上限后计算</strong>
-                  <small>目前预算上限仍为未确认；不展示假的剩余金额。</small>
-                </>
+                <strong className="budget-stat__pending">—</strong>
               )}
             </div>
           </div>
@@ -229,10 +214,8 @@ export function BudgetPage() {
         <section className="budget-breakdown" aria-labelledby="budget-breakdown-title">
           <div className="module-section-head">
             <div>
-              <p className="eyebrow">WHERE IT GOES</p>
               <h2 id="budget-breakdown-title">预计分布</h2>
             </div>
-            <p>条形按预估区间中值计算，只用于看结构，不是精确占比。待核实分类不参与比例。</p>
           </div>
           <div className="budget-chart-layout">
             <div className="budget-chart">
@@ -261,10 +244,7 @@ export function BudgetPage() {
                     />
                   ))}
               </div>
-              <div className="budget-chart__caption">
-                <span>0</span>
-                <span>按区间中值归一</span>
-              </div>
+              <div className="budget-chart__caption"><span>按区间中值</span></div>
             </div>
             <div className="budget-legend">
               {midpointByCategory.map((category) => (
@@ -291,10 +271,8 @@ export function BudgetPage() {
         <section className="budget-lines-section" aria-labelledby="budget-lines-title">
           <div className="module-section-head">
             <div>
-              <p className="eyebrow">LEDGER</p>
               <h2 id="budget-lines-title">预算行</h2>
             </div>
-            <p>当前没有任何已预订或实际消费记录；没有凭证或确认时不填假数字。</p>
           </div>
 
           <div className="budget-kind-tabs" role="tablist" aria-label="预算类型">
@@ -308,7 +286,7 @@ export function BudgetPage() {
                 onClick={() => setKind(item.id)}
               >
                 <span>{item.label}</span>
-                <small>{kindCounts[item.id]} 笔 · {item.helper}</small>
+                <small>{kindCounts[item.id]} 笔</small>
               </button>
             ))}
           </div>
@@ -339,16 +317,11 @@ export function BudgetPage() {
               <WalletCards size={22} strokeWidth={1.5} aria-hidden />
               <div>
                 <strong>还没有{kind === "booked" ? "已预订" : "实际"}消费。</strong>
-                <p>等你们完成预订或真实付款，再把有凭证的金额记进结构化数据；这里不会自行编造记录。</p>
+                <p>有真实凭证后再记入。</p>
               </div>
             </div>
           )}
         </section>
-
-        <p className="module-footnote">
-          预算上限（{budget.capStatus === "undecided" ? "未确认" : budget.capStatus}）：budget.json 的 cap = {budget.cap == null ? "null" : formatCurrency(budget.cap)}。
-          当前页面输入的上限仅保存在此浏览器；数据基准更新日期 {budget.updatedAt}。
-        </p>
       </div>
     </PlannerPageShell>
   );

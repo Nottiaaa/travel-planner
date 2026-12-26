@@ -27,15 +27,17 @@ npm run validate
 
 npm run build
 # tsc --noEmit && vite build ✓
-# dist JS 707.36 kB (gzip 214.06 kB), CSS 252.77 kB (gzip 73.30 kB)
+# dist JS 699.16 kB (gzip 211.03 kB), CSS 253.25 kB (gzip 73.41 kB)
 # Vite warning: one JS chunk > 500 kB (bundle size; not a failure)
 
 npx playwright test
 # Running 15 tests using 1 worker
-# 15 passed (23.4s)
+# 15 passed (23.8s)
 ```
 
-完整 Playwright 断言见 `tests/atlas.spec.ts`；截图复现见 `scripts/capture-screenshots.mjs` 与 `docs/screenshots/README.md`。
+完整 Playwright 断言见 `tests/atlas.spec.ts` 与 `tests/modules.spec.ts`；截图复现见 `scripts/capture-screenshots.mjs` 与 `docs/screenshots/README.md`。
+
+2026-12-26 晚（UI 文案精简后复跑）：`npm run validate` 0 errors / 0 warnings；`npm run build` 通过；`npx playwright test` 15 passed (23.8s)；`npm run screenshots` 16 张全部重拍。精简只调整四个模块页与手机更多页的说明文字、冗余按钮、留白和卡片标题点击提示；数据、来源状态与校验规则未变。
 
 ## 行为测试覆盖
 

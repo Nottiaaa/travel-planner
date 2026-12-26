@@ -39,17 +39,17 @@ const CATEGORY_ORDER = [
 
 type ChecklistCategory = (typeof CATEGORY_ORDER)[number];
 
-const CATEGORY_META: Record<ChecklistCategory, { label: string; icon: typeof BadgeCheck; hint: string }> = {
-  document: { label: "证件与签注", icon: BadgeCheck, hint: "只记录要检查的事项，不在站点存证件信息。" },
-  transport: { label: "交通预订", icon: TrainFront, hint: "车次、时间与退改规则以官方为准。" },
-  stay: { label: "酒店预订", icon: BedDouble, hint: "先选片区，再比较房价、退订与房型。" },
-  attraction: { label: "景点预约", icon: Ticket, hint: "节假日运营与预约要求要再核对。" },
-  restaurant: { label: "餐厅预约", icon: UtensilsCrossed, hint: "跨年夜可能需要等位或提前预约。" },
-  packing: { label: "衣物及行李", icon: Luggage, hint: "海边风大，步行路段多。" },
-  "network-payment": { label: "网络与支付", icon: Wifi, hint: "离线行程与手机电量也是准备。" },
-  weather: { label: "天气检查", icon: CloudSun, hint: "出发前 48 小时再看天气与风力。" },
-  emergency: { label: "紧急联系方式", icon: PhoneCall, hint: "110 / 120 与住宿前台；不存私人号码到仓库。" },
-  backup: { label: "备用交通方案", icon: Route, hint: "下雨、大风或晚点时，Plan B 是什么？" },
+const CATEGORY_META: Record<ChecklistCategory, { label: string; icon: typeof BadgeCheck }> = {
+  document: { label: "证件与签注", icon: BadgeCheck },
+  transport: { label: "交通预订", icon: TrainFront },
+  stay: { label: "酒店预订", icon: BedDouble },
+  attraction: { label: "景点预约", icon: Ticket },
+  restaurant: { label: "餐厅预约", icon: UtensilsCrossed },
+  packing: { label: "衣物及行李", icon: Luggage },
+  "network-payment": { label: "网络与支付", icon: Wifi },
+  weather: { label: "天气检查", icon: CloudSun },
+  emergency: { label: "紧急联系方式", icon: PhoneCall },
+  backup: { label: "备用交通方案", icon: Route },
 };
 
 const PRIORITY_LABELS: Record<ChecklistItem["priority"], string> = {
@@ -112,23 +112,16 @@ export function ChecklistPage() {
   return (
     <PlannerPageShell trip={trip} active="checklist">
       <div className="module-container">
-        <header className="module-hero checklist-hero">
+        <header className="module-hero module-hero--compact checklist-hero">
           <div>
-            <p className="eyebrow">BEFORE YOU GO / {total} 项可执行检查</p>
+            <p className="eyebrow">行前清单 · {total} 项</p>
             <h1>把未知，一件件变成已确认。</h1>
-          </div>
-          <div className="module-hero__side">
-            <p>
-              行前清单按 10 个类别组织。勾选会保存在这台设备，不修改仓库 JSON；它不会让一项未核实的事自动变成事实。
-              手机执行页另有更短的「今日待办」。
-            </p>
           </div>
         </header>
 
         <section className="checklist-progress-card" aria-label="准备进度">
           <div className="checklist-progress-card__top">
             <div>
-              <span className="eyebrow">YOUR PROGRESS</span>
               <strong>
                 {doneCount}
                 <span> / {total} 项完成</span>
@@ -154,7 +147,6 @@ export function ChecklistPage() {
           </div>
           <div className="checklist-progress-card__bottom">
             <span>{highOpen > 0 ? `${highOpen} 项高优先事项仍待完成` : "高优先事项已全部完成"}</span>
-            <span>状态只代表「本机已勾选」，不等于已向官方确认。</span>
           </div>
         </section>
 
@@ -182,7 +174,6 @@ export function ChecklistPage() {
               </button>
             ))}
           </div>
-          <span className="checklist-toolbar__hint">截止日期按拟定行程 2026-12-31 倒推，仍可调整。</span>
         </div>
 
         <div className="checklist-categories">
@@ -210,7 +201,6 @@ export function ChecklistPage() {
                   </span>
                   <span className="checklist-category__title">
                     <strong>{meta.label}</strong>
-                    <small>{meta.hint}</small>
                   </span>
                   <span className="checklist-category__count">
                     {catDone} / {categoryItems.length || 0}
@@ -272,11 +262,6 @@ export function ChecklistPage() {
             );
           })}
         </div>
-
-        <p className="module-footnote">
-          清单数据：checklist.json（{items.length} 项，{bundle.checklist.dayTasks.length} 条执行日待办）。这是公开规划数据，
-          不含任何私人证件号、具体订单号或私人电话号码；紧急联系方式只记录需要核对的事项。
-        </p>
       </div>
     </PlannerPageShell>
   );

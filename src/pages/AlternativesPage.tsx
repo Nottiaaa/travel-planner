@@ -6,7 +6,6 @@ import {
   Check,
   CircleHelp,
   RotateCcw,
-  SlidersHorizontal,
   TriangleAlert,
   X,
 } from "lucide-react";
@@ -152,46 +151,27 @@ export function AlternativesPage() {
   return (
     <PlannerPageShell trip={trip} active="alternatives">
       <div className="module-container">
-        <header className="module-hero alternatives-hero">
+        <header className="module-hero module-hero--compact alternatives-hero">
           <div>
-            <p className="eyebrow">ALTERNATIVES / 3 CANDIDATES · 可调权重</p>
+            <p className="eyebrow">候选方案 · {alternatives.length} 套 · AI 初评</p>
             <h1>没有完美方案，只有你们更在意的取舍。</h1>
-          </div>
-          <div className="module-hero__side">
-            <p>{bundle.alternatives.scoreNote}</p>
-            <div className="alt-hero-status">
-              <StatusBadge tone="forest">工作台 = A 海岸线慢行</StatusBadge>
-              {localPreferredId && (
-                <StatusBadge tone="warning">
-                  本机首选 = {alternatives.find((alt) => alt.id === localPreferredId)?.letter ?? "—"}
-                </StatusBadge>
-              )}
-            </div>
+            <p className="module-hero__lede">{bundle.alternatives.scoreNote}</p>
           </div>
         </header>
 
         <section className="alt-weight-panel" aria-labelledby="alt-weight-title">
           <div className="alt-weight-panel__head">
-            <div>
-              <p className="eyebrow">
-                <SlidersHorizontal size={13} strokeWidth={1.8} aria-hidden /> YOUR WEIGHTS
-              </p>
-              <h2 id="alt-weight-title">把你的偏好变成权重</h2>
-              <p>拖动 6 个滑杆，排名会实时变化。权重是相对重要性，页面按总和归一；不要求手动凑到 100。</p>
-            </div>
+            <h2 id="alt-weight-title">权重</h2>
             <button type="button" className="text-button" onClick={resetWeights}>
-              <RotateCcw size={14} strokeWidth={1.7} aria-hidden /> 恢复默认权重
+              <RotateCcw size={14} strokeWidth={1.7} aria-hidden /> 重置
             </button>
           </div>
           <div className="alt-weights">
             {bundle.alternatives.criteria.map((criterion) => (
-              <label className="alt-weight" key={criterion.id}>
+              <label className="alt-weight" key={criterion.id} title={criterion.description}>
                 <span className="alt-weight__top">
                   <strong>{criterion.label}</strong>
-                  <span>
-                    {weights[criterion.id]}
-                    <small>{total > 0 ? ` · ${Math.round((weights[criterion.id] / total) * 100)}%` : ""}</small>
-                  </span>
+                  <span>{weights[criterion.id]}</span>
                 </span>
                 <input
                   type="range"
@@ -202,13 +182,12 @@ export function AlternativesPage() {
                   aria-label={`${criterion.label}权重`}
                   onChange={(event) => changeWeight(criterion.id, Number(event.target.value))}
                 />
-                <small>{criterion.description}</small>
               </label>
             ))}
           </div>
           {total === 0 && (
             <p className="alt-weight-warning" role="status">
-              六项权重都是 0，排序暂时没有意义。请至少给一项权重，或恢复默认。
+              六项权重都是 0。请至少调高一项，或重置。
             </p>
           )}
         </section>
@@ -216,10 +195,8 @@ export function AlternativesPage() {
         <section aria-labelledby="alt-cards-title">
           <div className="module-section-head">
             <div>
-              <p className="eyebrow">RANKED BY YOUR WEIGHTS</p>
-              <h2 id="alt-cards-title">三套完整方案</h2>
+              <h2 id="alt-cards-title">三套方案</h2>
             </div>
-            <p>分数与排名是 AI 初评 + 你的权重，不是“正确答案”。点方案名查看完整路线，地图同步切换。</p>
           </div>
           <div className="alt-cards">
             {file.alternatives.map((alt) => {
@@ -245,6 +222,7 @@ export function AlternativesPage() {
                     aria-pressed={isSelected}
                   >
                     {alt.name}
+                    <ArrowRight className="alt-card__title-arrow" size={17} strokeWidth={1.7} aria-hidden />
                   </button>
                   <p className="alt-card__tagline">{alt.tagline}</p>
                   <div className="alt-card__score">
@@ -256,15 +234,6 @@ export function AlternativesPage() {
                     <div><dt>交通</dt><dd>{formatMinutes(altMetrics.transportMinutes)}</dd></div>
                     <div><dt>自由安排</dt><dd>{formatMinutes(altMetrics.freeWindowMinutes)}</dd></div>
                   </dl>
-                  <p className="alt-card__best">{alt.bestFor}</p>
-                  <button
-                    type="button"
-                    className={cx("btn", isSelected ? "btn--primary" : "btn--secondary", "btn--small")}
-                    onClick={() => selectAlt(alt)}
-                  >
-                    {isSelected ? "正在查看" : "查看完整路线"}
-                    <ArrowRight size={14} strokeWidth={1.8} aria-hidden />
-                  </button>
                 </article>
               );
             })}
@@ -275,7 +244,7 @@ export function AlternativesPage() {
           <div className="alt-detail-column">
             <div className="alt-detail-head">
               <div>
-                <p className="eyebrow">SELECTED PLAN / {selectedAlt.letter}</p>
+                <p className="eyebrow">方案 {selectedAlt.letter}</p>
                 <h2>{selectedAlt.name}</h2>
                 <p className="alt-detail-desc">{selectedAlt.description}</p>
               </div>
@@ -300,9 +269,8 @@ export function AlternativesPage() {
               </Link>
             </div>
             <p className="alt-budget-ref">
-              <CircleHelp size={13} strokeWidth={1.7} aria-hidden /> {selectedAlt.budgetRef}。所有方案共用同一预算预留，
-              没有按方案单独核价；详见
-              <Link to={`/trips/${trip.slug}/budget`}> 预算页</Link>。
+              <CircleHelp size={13} strokeWidth={1.7} aria-hidden /> 共用预算预留，未单独核价 ·
+              <Link to={`/trips/${trip.slug}/budget`}> 预算页</Link>
             </p>
 
             <div className="alt-days" role="tablist" aria-label="选择方案的日期">
@@ -379,8 +347,7 @@ export function AlternativesPage() {
           <aside className="alt-map-column" aria-label={`${selectedAlt.name} 路线地图`}>
             <div className="alt-map-head">
               <div>
-                <p className="eyebrow">ROUTE MAP / {selectedAlt.letter}</p>
-                <h2>切换方案，路线一起变</h2>
+                <h2>方案路线</h2>
               </div>
               <StatusBadge tone="warning">草案</StatusBadge>
             </div>
@@ -396,13 +363,9 @@ export function AlternativesPage() {
                 fitKeySuffix={`${selectedAlt.id}-${selectedDay?.date}`}
               />
             </div>
-            <p className="alt-map-note">
-              当前展示 {selectedAlt.letter} · {selectedDay?.date}，共 {selectedDay?.items.length ?? 0} 站、
-              {dayRoutes.length} 条本方案实际使用的连接。路线仍是 FOSSGIS / OSRM 真实几何；地图缩放、拖动与点选详情都可用。
-            </p>
-            <p className="alt-day-rule">{bundle.alternatives.freeTimeDefinition}</p>
           </aside>
         </section>
+        <p className="module-footnote">{bundle.alternatives.freeTimeDefinition}</p>
       </div>
 
       <Modal
@@ -414,11 +377,10 @@ export function AlternativesPage() {
       >
         <div className="alt-confirm">
           <p>
-            这会把这台设备上的首选记为 <strong>{selectedAlt.letter} · {selectedAlt.name}</strong>，并保存在本机浏览器。
-            它不会修改正式行程、不会改 GitHub JSON，也不会替你们确认日期、预算、酒店或预订。
+            把 <strong>{selectedAlt.letter} · {selectedAlt.name}</strong> 记为这台设备的首选。不会改正式行程或 GitHub 数据。
           </p>
           <p className="form-hint">
-            要把它变成真正的正式计划，需要你们确认决策，再由 AI 按 AGENTS.md 更新 `itinerary.json` 等数据并提交。
+            正式采用前，需要你们确认，再更新数据并提交。
           </p>
           <div className="modal__actions">
             <button type="button" className="btn btn--secondary" onClick={() => setConfirmOpen(false)}>取消</button>

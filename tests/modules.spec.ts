@@ -15,10 +15,9 @@ test.describe("desktop · expanded Phase 1 modules", () => {
     await expect(page.locator("h1")).toContainText("住哪里");
     await expect(page.locator(".hotel-table")).toBeVisible();
     await expect(page.locator(".hotel-table__name")).toHaveCount(3);
-    await expect(page.locator(".hotel-switcher__item")).toHaveCount(3);
     await expect(page.locator(".hotel-detail")).toHaveAttribute("data-hotel-detail", "zhuhai-marriott");
     await expect(page.locator(".hotel-detail__top")).toContainText("房价待核实");
-    await expect(page.locator(".module-note")).toContainText("周边环境 / 建筑照片已明确标注");
+    await expect(page.locator(".hotel-window")).toContainText("2 晚");
     await expect(page.locator(".hotel-table__pending")).toHaveCount(3);
     await expect(page.locator(".hotel-table")).toContainText("未预订");
     await expect(page.locator(".hotel-detail__actions a.btn--primary")).toHaveAttribute(
@@ -26,7 +25,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
       "https://www.marriott.com/en-us/hotels/zuhmc-zhuhai-marriott-hotel/rooms/",
     );
 
-    await page.locator(".hotel-switcher__item").nth(1).click();
+    await page.locator(".hotel-table__name").nth(1).click();
     await expect(page.locator(".hotel-detail")).toHaveAttribute("data-hotel-detail", "intercontinental-zhuhai");
     await expect(page.locator(".hotel-detail h3")).toHaveText("珠海仁恒洲际酒店");
     await expect(page.locator(".hotel-detail__actions a.btn--primary")).toHaveAttribute(
@@ -42,7 +41,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
       "href",
       "https://hotels.ctrip.com/hotels/371230.html",
     );
-    await expect(page.locator(".hotel-detail__action-note")).toContainText("非官方");
+    await expect(page.locator(".hotel-detail__actions a.btn--primary")).toContainText("OTA");
     await waitForTiles(page);
     await expect(page.locator(".atlas-pin.is-selected")).toHaveCount(1);
     await expectNoHorizontalOverflow(page);
@@ -59,7 +58,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
     await expect(page.getByRole("img", { name: /预计预算分布/ })).toBeVisible();
     await expect(page.locator(".budget-line")).toHaveCount(9);
     await expect(page.locator(".budget-line.is-pending, .budget-line").filter({ hasText: "待核实" })).toHaveCount(4);
-    await expect(page.locator(".budget-stat--remaining")).toContainText("设置上限后计算");
+    await expect(page.locator(".budget-stat--remaining strong")).toHaveText("—");
 
     await page.locator(".budget-kind-tab").nth(1).click();
     await expect(page.locator(".budget-empty")).toContainText("还没有已预订消费");
@@ -121,9 +120,8 @@ test.describe("desktop · expanded Phase 1 modules", () => {
     await expect(page.getByRole("dialog").locator(".modal__title")).toHaveText("设为本机第一选择？");
     await page.getByRole("button", { name: "确认本机首选" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.locator(".alt-hero-status")).toContainText("本机首选 = B");
+    await expect(page.locator(".alt-card").nth(1)).toContainText("本机首选");
     await page.reload();
-    await expect(page.locator(".alt-hero-status")).toContainText("本机首选 = B");
     await expect(page.locator(".alt-card").nth(1)).toContainText("本机首选");
     await expectNoHorizontalOverflow(page);
     expect(errors).toEqual([]);
@@ -166,7 +164,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
 
     const [download] = await Promise.all([
       page.waitForEvent("download"),
-      page.getByRole("button", { name: "下载当前行程 JSON" }).click(),
+      page.getByRole("button", { name: "下载 JSON" }).click(),
     ]);
     expect(download.suggestedFilename()).toContain("atlas-2027-new-year-itinerary-local.json");
     const exportPath = await download.path();
@@ -193,7 +191,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
     await page.locator(".itinerary-editor__times input").nth(1).fill("15:50");
     await expect(page.locator(".itinerary-editor__issues")).toContainText("路线需要 7 分钟");
     await expect(page.getByRole("button", { name: "保存本机调整" })).toBeDisabled();
-    await page.getByRole("button", { name: "恢复仓库草案" }).click();
+    await page.getByRole("button", { name: "恢复草案" }).click();
     await expect(page.locator(".itinerary-editor__times input").first()).toHaveValue("15:10");
     await page.locator(".itinerary-editor__actions-right").getByRole("button", { name: "取消" }).click();
     await expect(page.locator(".itinerary-editor")).toHaveCount(0);

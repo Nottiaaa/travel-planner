@@ -136,7 +136,7 @@ export function ItineraryEditorDialog({
       }
       setDraft(cloneDays(days as ItineraryDay[]));
       setImportError("");
-      setImportNotice("已读入导入的时间表。请检查后点击「保存本机调整」，才会写入这台设备的本地覆盖层。");
+      setImportNotice("已读入导入的时间表，保存后生效。");
       setSavedNotice(false);
     } catch {
       setImportError("无法读取这个文件：它不是有效的 JSON。");
@@ -159,17 +159,15 @@ export function ItineraryEditorDialog({
     <Modal
       open={open}
       onClose={onClose}
-      eyebrow="LOCAL TIME EDIT / DOES NOT TOUCH THE REPO"
       title="本机调整行程时间"
       size="lg"
     >
       <div className="itinerary-editor">
         <div className="itinerary-editor__intro">
           <p>
-            只改时间，不改地点、顺序或路线。这是本机覆盖层（localStorage）：不会写回 GitHub JSON，也不会替你们确认日期、酒店或预订。
-            必须满足每一段的真实路线缓冲，才能保存。
+            只改时间，不改地点、顺序或路线。保存在本机，不写回 GitHub；每段之间要留足路线缓冲。
           </p>
-          {isCustom && <p className="itinerary-editor__custom">当前显示的是本机调整版，不是仓库草案。</p>}
+          {isCustom && <p className="itinerary-editor__custom">当前为本机调整版。</p>}
         </div>
 
         <div className="itinerary-editor__days" role="tablist" aria-label="选择要调整的日期">
@@ -259,7 +257,7 @@ export function ItineraryEditorDialog({
         )}
         {savedNotice && (
           <p className="itinerary-editor__saved" role="status">
-            <Check size={15} strokeWidth={2} aria-hidden /> 已保存到这台设备。工作台与执行页会使用这份本机时间表。
+            <Check size={15} strokeWidth={2} aria-hidden /> 已保存到本机。
           </p>
         )}
         {importNotice && (
@@ -274,19 +272,19 @@ export function ItineraryEditorDialog({
           </div>
         )}
         {issues.length === 0 && changedCount > 0 && !savedNotice && (
-          <p className="itinerary-editor__hint">已改动 {changedCount} 个时间点；保存前可继续调整。</p>
+          <p className="itinerary-editor__hint">已改动 {changedCount} 个时间点。</p>
         )}
         {issues.length === 0 && changedCount === 0 && (
-          <p className="itinerary-editor__hint">还没有修改时间。当前时间表与已保存的版本一致。</p>
+          <p className="itinerary-editor__hint">还没有修改时间。</p>
         )}
 
         <div className="itinerary-editor__actions">
           <div className="itinerary-editor__actions-left">
             <button type="button" className="btn btn--quiet btn--small" onClick={handleDownload}>
-              <Download size={14} strokeWidth={1.7} aria-hidden /> 下载当前行程 JSON
+              <Download size={14} strokeWidth={1.7} aria-hidden /> 下载 JSON
             </button>
             <button type="button" className="btn btn--quiet btn--small" onClick={() => fileInputRef.current?.click()}>
-              <Upload size={14} strokeWidth={1.7} aria-hidden /> 导入行程 JSON
+              <Upload size={14} strokeWidth={1.7} aria-hidden /> 导入 JSON
             </button>
             <input
               ref={fileInputRef}
@@ -299,7 +297,7 @@ export function ItineraryEditorDialog({
             />
             {isCustom && (
               <button type="button" className="btn btn--quiet btn--small" onClick={handleReset}>
-                <RotateCcw size={14} strokeWidth={1.7} aria-hidden /> 恢复仓库草案
+                <RotateCcw size={14} strokeWidth={1.7} aria-hidden /> 恢复草案
               </button>
             )}
           </div>
@@ -311,8 +309,7 @@ export function ItineraryEditorDialog({
           </div>
         </div>
         <p className="itinerary-editor__footnote">
-          下载的 JSON 是你当前（含本机改动）的行程快照，可用于交给 AI 生成一次明确的仓库更新。下载本身不会提交或部署。
-          本轮编辑入口只修改时间；调整顺序、增删节点与正式方案切换仍需要数据层更新。
+          下载的 JSON 含本机改动，可交给 AI 更新仓库；下载本身不会提交或部署。
         </p>
       </div>
     </Modal>

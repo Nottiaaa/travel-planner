@@ -6,7 +6,7 @@ Editorial Atlas — 高级旅行杂志的视觉、真实地图的交互、专业
 [在线访问](https://nottiaaa.github.io/travel-planner/) · [在线 Design System](https://nottiaaa.github.io/travel-planner/#/design) · [GitHub 仓库](https://github.com/Nottiaaa/travel-planner)
 
 > **当前状态（2026-12-26）：Editorial Atlas 视觉方向已由用户确认，Phase 1 功能扩展已上线。**  
-> 首轮三张核心页面与 Design System 保持不变；随后在同一仓库补齐住宿横向比较、预算、候选方案、完整行前清单，以及本机时间编辑与 JSON 交换。
+> 首轮三张核心页面与 Design System 保持不变；随后在同一仓库补齐住宿横向比较、预算、候选方案、完整行前清单，以及本机时间编辑与 JSON 交换。2026-12-26 晚又按反馈精简了四个模块页的冗余说明文字与重复按钮，数据、来源状态与校验规则未变。
 
 ![旅行项目首页](docs/screenshots/home-desktop.png)
 

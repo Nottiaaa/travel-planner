@@ -711,36 +711,34 @@ function MoreView({
 }) {
   return (
     <div className="m-more">
-      <p className="eyebrow">MORE</p>
       <h1>更多</h1>
-      <p className="m-more__lead">这是 Atlas 的第一阶段设计预览。当前只围绕“行程、地图、执行”三段体验。</p>
 
       <div className="m-more__group">
         <span className="eyebrow">PLAN DEEPER</span>
         <Link to={`/trips/${trip.slug}/alternatives`} className="m-more-row">
           <span className="m-more-row__icon"><Columns3 size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>候选方案对比</strong><small>三套路线 · 可调权重 · 地图切换</small></span>
+          <span><strong>候选方案对比</strong><small>三套方案 · 可调权重</small></span>
           <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
         </Link>
         <Link to={`/trips/${trip.slug}/hotels`} className="m-more-row">
           <span className="m-more-row__icon"><BedDouble size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>住宿对比</strong><small>三家真实候选 · 海岸线位置</small></span>
+          <span><strong>住宿对比</strong><small>3 家候选 · 海岸线位置</small></span>
           <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
         </Link>
         <Link to={`/trips/${trip.slug}/budget`} className="m-more-row">
           <span className="m-more-row__icon"><WalletCards size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>预算管理</strong><small>预计 / 已预订 / 实际，分类与试算</small></span>
+          <span><strong>预算管理</strong><small>预留 · 已预订 · 实际</small></span>
           <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
         </Link>
         <Link to={`/trips/${trip.slug}/checklist`} className="m-more-row">
           <span className="m-more-row__icon"><ListChecks size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>行前准备清单</strong><small>10 类待办 · 截止日 · 进度</small></span>
+          <span><strong>行前准备清单</strong><small>10 类 · 进度</small></span>
           <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
         </Link>
         {onEditItinerary && (
           <button type="button" className="m-more-row" onClick={onEditItinerary}>
             <span className="m-more-row__icon"><SlidersHorizontal size={18} strokeWidth={1.7} aria-hidden /></span>
-            <span><strong>本机调整行程时间</strong><small>改时间并自动检查路线缓冲 · 不改仓库</small></span>
+            <span><strong>本机调整行程时间</strong><small>只改时间 · 存本机</small></span>
             <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
           </button>
         )}
@@ -750,7 +748,7 @@ function MoreView({
         <span className="eyebrow">TRIP</span>
         <Link to={`/trips/${trip.slug}`} className="m-more-row">
           <span className="m-more-row__icon"><Route size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>打开完整规划工作台</strong><small>在桌面宽度下查看三栏地图与时间轴</small></span>
+          <span><strong>打开完整规划工作台</strong><small>三栏地图与时间轴</small></span>
           <ArrowUpRight size={16} strokeWidth={1.7} aria-hidden />
         </Link>
         <Link to="/" className="m-more-row">
@@ -764,17 +762,17 @@ function MoreView({
         <span className="eyebrow">DATA & DESIGN</span>
         <button type="button" className="m-more-row" onClick={onOpenSources}>
           <span className="m-more-row__icon"><Database size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>数据状态与来源</strong><small>官网、OSM 与图片授权</small></span>
+          <span><strong>数据状态与来源</strong><small>来源与图片授权</small></span>
           <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
         </button>
         <Link to="/design" className="m-more-row">
           <span className="m-more-row__icon"><Sparkles size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>Design System</strong><small>Editorial Atlas 的颜色、字体与组件</small></span>
+          <span><strong>Design System</strong><small>颜色、字体与组件</small></span>
           <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
         </Link>
         <div className="m-more-row m-more-row--static">
           <span className="m-more-row__icon"><SunMoon size={18} strokeWidth={1.7} aria-hidden /></span>
-          <span><strong>外观</strong><small>浅色更适合白天路上的地图；深色适合夜间查看。</small></span>
+          <span><strong>外观</strong><small>浅色 / 深色</small></span>
           <ThemeToggle />
         </div>
       </div>
