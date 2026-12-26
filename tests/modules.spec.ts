@@ -70,7 +70,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
     await page.locator(".budget-cap-form").getByRole("button", { name: "保存" }).click();
     await expect(page.locator(".budget-stat--lead > strong")).toHaveText("¥5,000");
     await expect(page.locator(".budget-stat--remaining")).toContainText("¥2,010–¥3,170");
-    await expect(page.locator(".budget-stat--remaining")).toContainText("还有余量");
+    await expect(page.locator(".budget-stat--remaining")).toContainText("余量充足");
     await page.reload();
     await expect(page.locator(".budget-stat--lead > strong")).toHaveText("¥5,000");
     await page.getByRole("button", { name: "清除本机预算上限" }).click();

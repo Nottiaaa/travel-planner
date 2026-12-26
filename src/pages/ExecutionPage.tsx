@@ -94,23 +94,14 @@ export function ExecutionPage() {
               <br />
               只留下此刻。
             </h1>
-            <p>
-              旅行开始后，执行模式按手机重新组织：当前活动、下一站、倒计时、一键导航、今日待办和备用活动，都放在单手可触达的位置。
-            </p>
-            <ul>
-              <li>当前日期与时间始终在最上面。</li>
-              <li>下一站地址和导航是拇指区的主要动作。</li>
-              <li>只显示今天的执行信息，不把酒店比较和调研过程塞进手机。</li>
-              <li>首次加载后，核心行程由 Service Worker 缓存；断网时仍能查看已加载的地址、时间与待办。</li>
-            </ul>
           </div>
           <div className="execution-stage__footer">
             <p>
               {executionClock?.isPreview
-                ? "当前显示的是演示时钟：2026 年 12 月 31 日 17:20。它用来确认设计，不代表实时状态。"
+                ? "演示时钟 · 2026 年 12 月 31 日 17:20（非实时）"
                 : executionClock
-                  ? "执行模式正在使用亚洲/上海时区的当前时间。"
-                  : "当前日期不在旅行日期内。执行模式会等旅行开始后自动接管，现在可以先预览草案。"}
+                  ? "当前时间 · 亚洲/上海"
+                  : "当前不在旅行日期内，可预览草案。"}
             </p>
             <div className="execution-stage__links">
               <Link to={`/trips/${slug}`} className="text-button">

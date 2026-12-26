@@ -118,7 +118,7 @@ function NextRouteLine({ route, color }: { route: RouteSegment | null; color: st
       <div className="m-route m-route--pending">
         <span className="m-route__line" style={{ background: color }} aria-hidden />
         <span className="m-route__icon">?</span>
-        <span>交通方式待核实 · 不绘制未核实路线</span>
+        <span>交通方式待核实</span>
       </div>
     );
   }
@@ -259,7 +259,6 @@ function ExecutionView({ trip, bundle, day, clock, onOpenPlace, onOpenAdjust }: 
         <div className="exec-done">
           <span className="eyebrow">DAY COMPLETE</span>
           <h2>今天的硬性安排到这里。</h2>
-          <p>把剩下的时间留给海风和临时起意。下面是今天的事实信息。</p>
         </div>
       )}
 
@@ -297,7 +296,7 @@ function ExecutionView({ trip, bundle, day, clock, onOpenPlace, onOpenAdjust }: 
                 </small>
               </>
             ) : (
-              <span>交通方式待核实，不绘制未核实的路线。</span>
+              <span>交通方式待核实</span>
             )}
           </div>
           <a
@@ -391,7 +390,7 @@ function ExecutionView({ trip, bundle, day, clock, onOpenPlace, onOpenAdjust }: 
 
       {clock.isPreview && (
         <p className="exec-preview-note">
-          <Info size={13} strokeWidth={1.7} aria-hidden /> 这是执行界面的演示预览；时钟、日期与状态都来自 URL 中的预览参数，不是实时状态。
+          <Info size={13} strokeWidth={1.7} aria-hidden /> 演示预览 · 非实时
         </p>
       )}
     </div>
@@ -501,16 +500,13 @@ function PreTripExecution({
     <div className="m-pretrip">
       <p className="eyebrow">EXECUTION MODE · 旅行未开始</p>
       <h1>执行模式，<br />还没到时间。</h1>
-      <p className="m-pretrip__lede">
-        旅行开始后，这里会自动切换到“此刻 / 下一站 / 一键导航”。现在仍在规划阶段，先把草案看清楚。
-      </p>
+      <p className="m-pretrip__lede">旅行开始后，这里显示此刻与下一站。</p>
       <div className="m-pretrip__count">
         <strong>{past ? "—" : Math.max(0, days)}</strong>
         <span>{past ? "计划日期已经过去" : "天后出发（按拟定日期）"}</span>
       </div>
       <div className="m-pretrip__notice">
         <StatusBadge tone="warning">日期、住宿与路线仍为草案</StatusBadge>
-        <p>执行界面只展示已经写进结构化数据的内容；未核实的活动不会出现在“接下来”。</p>
       </div>
       <div className="m-pretrip__actions">
         <Link to={previewHref} className="btn btn--primary">
@@ -524,9 +520,7 @@ function PreTripExecution({
           打开规划工作台
         </Link>
       </div>
-      <p className="m-pretrip__note">
-        “演示时钟”只用于确认界面，不是实际时间。它不会把草案标成已确认。
-      </p>
+      <p className="m-pretrip__note">演示时钟仅用于预览。</p>
     </div>
   );
 }
@@ -634,7 +628,7 @@ function MobileItinerary({
         </ul>
       </aside>
       <p className="m-itinerary__source">
-        路线来自 FOSSGIS / OSRM 路网服务，已静态保存。点线表示这是草案。
+        路线：FOSSGIS / OSRM · 点线为草案
       </p>
     </div>
   );
@@ -656,16 +650,12 @@ function SavedView({
     <div className="m-saved">
       <p className="eyebrow">SAVED PLACES</p>
       <h1>收藏的地点</h1>
-      <p className="m-saved__lead">
-        {saved.length > 0
-          ? `${saved.length} 个地点 · 收藏只保存在这台设备，不会写回仓库。`
-          : "还没有收藏。打开任意地点详情，点书本图标就能留在这里。"}
-      </p>
+      {saved.length > 0 && <p className="m-saved__lead">{saved.length} 个地点 · 仅存本机</p>}
       {saved.length === 0 ? (
         <div className="m-empty">
           <span className="m-empty__icon"><Bookmark size={22} strokeWidth={1.5} aria-hidden /></span>
-          <strong>先把想再去一次的地方留下。</strong>
-          <p>地图与每日行程里的地点详情都可以收藏。</p>
+          <strong>还没有收藏。</strong>
+          <p>在地点详情里点书本图标收藏。</p>
         </div>
       ) : (
         <div className="m-saved-list">
@@ -954,9 +944,7 @@ export function MobileTripApp({
         size="sm"
       >
         <div className="m-adjust-dialog">
-          <p>
-            执行模式按设计先只读：当前草案里的时间、顺序、住宿和跨年活动都还没有经过你们确认。临时调整入口不假装能改动已锁定的计划。
-          </p>
+          <p>执行模式先只读；调整时间请到工作台。</p>
           <Link to={`/trips/${trip.slug}`} className="btn btn--primary" onClick={() => setAdjustOpen(false)}>
             打开规划工作台
             <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden />
@@ -971,7 +959,6 @@ export function MobileTripApp({
           >
             查看今日完整时间轴
           </button>
-          <p className="form-hint">等你确认正式方案后，行程编辑、顺序调整与冲突计算再接入这里。</p>
         </div>
       </Modal>
     </div>

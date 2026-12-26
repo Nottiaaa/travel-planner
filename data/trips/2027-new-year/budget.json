@@ -47,7 +47,7 @@
       "amountMin": 300,
       "amountMax": 400,
       "currency": "CNY",
-      "note": "广州 / 唐家湾往返珠海的粗略预留；未在 12306 核实班次票价，不是报价。"
+      "note": "2 人往返预留 · 票价未核实"
     },
     {
       "id": "b-local",
@@ -58,7 +58,7 @@
       "amountMin": 150,
       "amountMax": 250,
       "currency": "CNY",
-      "note": "按路线里程预留，不是平台实时计价；不含赴港交通。"
+      "note": "按路线里程估算 · 不含赴港交通"
     },
     {
       "id": "b-stay",
@@ -69,7 +69,7 @@
       "amountMin": 1000,
       "amountMax": 1800,
       "currency": "CNY",
-      "note": "2 晚 × ¥500–900 的预算预留，不是任何候选酒店的房价；酒店未选定。"
+      "note": "2 晚预留 · 未选酒店"
     },
     {
       "id": "b-food-d1",
@@ -80,7 +80,7 @@
       "amountMin": 240,
       "amountMax": 320,
       "currency": "CNY",
-      "note": "来自 DAY 01 跨年夜晚餐预留（2 人）；餐厅未定，不是报价。"
+      "note": "2 人 · 餐厅未定"
     },
     {
       "id": "b-food-d2",
@@ -91,7 +91,7 @@
       "amountMin": 140,
       "amountMax": 220,
       "currency": "CNY",
-      "note": "来自 DAY 02 午餐预留（2 人）；餐厅未定，不是报价。"
+      "note": "2 人 · 餐厅未定"
     },
     {
       "id": "b-cable",
@@ -102,7 +102,7 @@
       "amountMin": null,
       "amountMax": null,
       "currency": "CNY",
-      "note": "是否乘坐、票价均待核实，未计入预估合计。"
+      "note": "票价待核实 · 未计入"
     },
     {
       "id": "b-entertainment",
@@ -113,7 +113,7 @@
       "amountMin": null,
       "amountMax": null,
       "currency": "CNY",
-      "note": "未核实任何跨年活动、演出或烟花；未知不预估。"
+      "note": "活动待核实 · 未计入"
     },
     {
       "id": "b-shopping",
@@ -124,7 +124,7 @@
       "amountMin": null,
       "amountMax": null,
       "currency": "CNY",
-      "note": "未设购物预留。"
+      "note": "未设预留"
     },
     {
       "id": "b-other",
@@ -135,7 +135,7 @@
       "amountMin": null,
       "amountMax": null,
       "currency": "CNY",
-      "note": "应急备用未计入合计；可以之后补充。"
+      "note": "应急备用 · 未计入"
     }
   ]
 }

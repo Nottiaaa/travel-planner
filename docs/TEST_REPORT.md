@@ -27,17 +27,19 @@ npm run validate
 
 npm run build
 # tsc --noEmit && vite build ✓
-# dist JS 699.16 kB (gzip 211.03 kB), CSS 253.25 kB (gzip 73.41 kB)
+# dist JS 694.02 kB (gzip 208.97 kB), CSS 253.33 kB (gzip 73.43 kB)
 # Vite warning: one JS chunk > 500 kB (bundle size; not a failure)
 
 npx playwright test
 # Running 15 tests using 1 worker
-# 15 passed (23.8s)
+# 15 passed (25.5s)
 ```
 
 完整 Playwright 断言见 `tests/atlas.spec.ts` 与 `tests/modules.spec.ts`；截图复现见 `scripts/capture-screenshots.mjs` 与 `docs/screenshots/README.md`。
 
-2026-12-26 晚（UI 文案精简后复跑）：`npm run validate` 0 errors / 0 warnings；`npm run build` 通过；`npx playwright test` 15 passed (23.8s)；`npm run screenshots` 16 张全部重拍。精简只调整四个模块页与手机更多页的说明文字、冗余按钮、留白和卡片标题点击提示；数据、来源状态与校验规则未变。
+2026-12-26 晚（第一轮 UI 文案精简后复跑）：`npm run validate` 0 errors / 0 warnings；`npm run build` 通过；`npx playwright test` 15 passed (23.8s)；`npm run screenshots` 16 张全部重拍。第一轮只调整四个模块页与手机更多页的说明文字、冗余按钮、留白和卡片标题点击提示；数据、来源状态与校验规则未变。
+
+2026-12-26 晚（第二轮全站文案精简后复跑）：`npm run validate` 0 errors / 0 warnings；`npm run build` 通过；`npx playwright test` 15 passed (25.5s)；`npm run screenshots` 16 张全部重拍。第二轮继续删减首页、工作台、执行页与手机执行端的旁白式说明和重复按钮，并把预算行备注缩为短语；来源、待核实状态、安全提醒和操作标注保留。
 
 ## 行为测试覆盖
 
@@ -77,7 +79,7 @@ npx playwright test
 
 ### 桌面 · Phase 1 扩展（5 条）
 
-1. **住宿对比**：3 列表格 + 3 个切换器；初始万豪详情、3 个「指定日期房价待核实」、全部「未预订」；切换洲际后官方 IHG 链接、`target="_blank"`；切换怡景湾后说明正对海滨泳场、地图只剩 1 个选中酒店 marker；1440 宽无横向溢出；0 console / page errors。
+1. **住宿对比**：3 列表格与候选名称切换；初始万豪详情、3 个「指定日期房价待核实」、全部「未预订」；切换洲际后官方 IHG 链接、`target="_blank"`；切换怡景湾后说明正对海滨泳场、地图只剩 1 个选中酒店 marker；1440 宽无横向溢出；0 console / page errors。
 2. **预算**：默认上限「待你们确认」、预计 ¥1,830–¥2,990、已预订 ¥0 / 实际 ¥0；7 个分类图例；9 个预计行（4 个待核实）；已预订 / 实际空态；本机输入 5000 → 余量 ¥2,010–¥3,170 → reload 仍保留 → 清除后回到未确认；无横向溢出。
 3. **候选方案**：3 张方案卡 + 6 个权重滑杆；初始 A 详情 6 站 / 5 条真实路线 / 1 小时 41 分钟 / 12 小时；将「景色」权重滑到 0 后分数与排名变化；切 B → 6 站仍匹配，DAY 03 → 1 站 / 0 条路线；选择本机首选 B 后 reload 仍显示；无横向溢出；0 errors。
 4. **行前清单**：10 个类别、11 项待办、进度 0/11、3 个高优先事项；勾选第 1 项 → 1/11、待办 10 项；筛选已完成 → 1 项；reload 后进度保留；第 1 项为「若后续赴港，核对签注与口岸」。
@@ -116,7 +118,7 @@ npx playwright test
 
 - GitHub Actions run [51951489027](https://github.com/Nottiaaa/travel-planner/actions/runs/51951489027)：Validate → Build → Configure Pages → Upload → Deploy 全部 **success**。
 - 线上 Chrome（1440×1000）直接打开：
-  - `/#/trips/2027-new-year/hotels`：H1「住哪里，先看它和海岸线的关系。」、3 个切换器、0 横向溢出；
+  - `/#/trips/2027-new-year/hotels`：H1「住哪里，先看它和海岸线的关系。」、3 列候选、0 横向溢出；
   - `/#/trips/2027-new-year/budget`：H1「先把钱花在哪里，说清楚。」、9 个预算行、0 横向溢出；
   - `/#/trips/2027-new-year/alternatives`：H1「没有完美方案，只有你们更在意的取舍。」、3 张卡；地图 6 个编号钉 / 5 条 DAY 01 路线 / 12 张瓦片；
   - `/#/trips/2027-new-year/checklist`：10 类、11 个清单项、0 横向溢出；
@@ -128,6 +130,13 @@ npx playwright test
 - GitHub Actions run [51953074657](https://github.com/Nottiaaa/travel-planner/actions/runs/51953074657)：Validate → Build → Configure Pages → Upload → Deploy 全部 **success**。
 - 线上 Chrome（1440×1000，`?v=975db5d` 防缓存）检查四个模块：`hotels` H1「住哪里，先看它和海岸线的关系。」/ 1377 字 / 3 按钮；`budget` H1「先把钱花在哪里，说清楚。」/ 782 字 / 4 按钮 / 剩余显示 `—`；`alternatives` H1「没有完美方案，只有你们更在意的取舍。」/ 1605 字 / 10 按钮 / 默认详情「海岸线慢行」；`checklist` H1「把未知，一件件变成已确认。」/ 868 字 / 13 按钮。四处均 `scrollWidth` 无横向溢出、`.module-note` 为 0、0 console / page errors。
 - 精简前后字数为 hotels 1947→1377、budget 1240→782、alternatives 2217→1605、checklist 1151→868；保留房价 pending、未预订、AI 初评、非实拍标注与来源链接。
+
+### 第二轮全站文案精简
+
+- 按“没必要的解释性文字”的反馈，继续处理首页、工作台、执行页、手机执行端、预算页、候选方案页与酒店详情：删掉旁白式说明段落，保留决策、风险、来源、待核实、时间和费用等操作所需信息。
+- 预算行的 9 条备注改为短语；酒店卡 / 详情、候选方案卡、首页提醒等处的重复解释缩短；候选方案卡恢复为“点标题看路线”的单一入口，并加箭头提示；首页提醒区改为直接列风险，不再配深绿口号区与页脚品牌口号。
+- 手机端执行页删去首段介绍、列表与说明脚注；执行模式仍保留演示时钟、草案、未核实等必要状态。所有数据中的 `scoreNote` / `freeTimeDefinition` 保留，候选方案用 `title` 提示指标口径，评测分数与路线数字未变。
+- 复跑结果：`npm run validate` 0 errors / 0 warnings；`npm run build` 通过；`npx playwright test` 15 passed (25.5s)；`npm run screenshots` 16 张全部重拍。`budget` 单测按新文案改为断言“余量充足”；其余 15 项行为断言通过。
 
 ### 第一设计里程碑（首轮，保留记录）
 

@@ -90,7 +90,7 @@ JSON Schema 版本：draft 2020-12（`https://json-schema.org/draft/2020-12/sche
 
 - 方案用 `days[].itemIds` 复用 `itinerary.json` 的 item，不复制、不另编节点。界面 `resolveAlternativeDays` 解析时，把每天第一条的 `incomingRouteId` 变为 `null`（不能沿用来自被删节点的路线），其余 item 仍用 base 的 incoming route。
 - 校验器检查：item 存在、属于对应日期、顺序保留、非第一条能通过真实路线从上一保留节点连上；`current` 只能一套（目前 A），且必须覆盖所有日期。B/C 的交通 / 有效游玩由 helper 从实际保留的 items 与 routes 算出。
-- 评分 `scores` 是 AI 初评（scenery / lodging / transit / night / value / reliability），不是客观测量；`defaultWeights` 30/20/15/10/15/10，界面权重存在本机并归一（总和可为任意 >0）。`getAlternativeMetrics` 的自由时间是 08:00–22:00 窗口 − 已排活动 − 已计算交通，页面写明口径。
+- 评分 `scores` 是 AI 初评（scenery / lodging / transit / night / value / reliability），不是客观测量；`defaultWeights` 30/20/15/10/15/10，界面权重存在本机并归一（总和可为任意 >0）。`getAlternativeMetrics` 的自由时间是 08:00–22:00 窗口 − 已排活动 − 已计算交通；口径保留在 `freeTimeDefinition`，界面用指标 `title` 提示。
 - 当前不支持把候选方案直接写为正式 plan；「本机首选」仅写 localStorage。
 
 ### 本机覆盖层（不属于仓库数据）

@@ -220,7 +220,7 @@ src/
 
 用户确认 Editorial Atlas 后新增四页与本机编辑：
 
-- `HotelsPage`：3 家真实候选用 **横向对比表**（位置 / 面积 / 景观 / 设施 / 交通 / 夜间 / 价格状态 / 退订 / 预订状态）+ 切换详情（周边 / 建筑照片明确标注非房型实拍）+ `MapCanvas` 仅显示酒店 3 点的真实位置；表头酒店名 / 切换器与地图选中联动。价格与房态保持 pending，不显示假数字；万豪 / IHG 官方链接与怡景湾的携程参考链接真实可达，OTA 明确标注为非官方（官方酒店站 2026-12-26 连接超时）。酒店地理信息另存入 `places.json` 的 3 个 layer=`stay` 地点，因此工作台的「住宿」图层自然有 3 个真实 marker。
+- `HotelsPage`：3 家真实候选用 **横向对比表**（位置 / 面积 / 景观 / 设施 / 交通 / 夜间 / 价格状态 / 退订 / 预订状态）+ 切换详情（周边 / 建筑照片明确标注非房型实拍）+ `MapCanvas` 仅显示酒店 3 点的真实位置；点击表头酒店名切换详情，并与地图选中联动。价格与房态保持 pending，不显示假数字；万豪 / IHG 官方链接与怡景湾的携程参考链接真实可达，OTA 明确标注为非官方（官方酒店站 2026-12-26 连接超时）。酒店地理信息另存入 `places.json` 的 3 个 layer=`stay` 地点，因此工作台的「住宿」图层自然有 3 个真实 marker。
 - `BudgetPage`：`summarizeBudget` 从 `budget.json` 计算预计 / 已预订 / 实际、分类分布（CSS 横向堆叠条，按区间中值归一）、7 类图例；预算上限只存本机 `atlas.budget.cap.v1.<slug>` 用于试算，不写入 `budget.json`。空 booked / actual 显示诚实空态。
 - `AlternativesPage`：`resolveAlternativeDays` 把 `alternatives.json` 的 itemIds 配方解析成 ItineraryDay（每个方案第一条不继承已删前驱的 incoming 路线）；`getAlternativeMetrics` 算交通 / 有效游玩 / 自由时间（标为 08:00–22:00 窗口，不是精确预测）；6 个权重滑杆 + `useStoredState` 实时重算 weighted score 与排名；切换方案 / 日期时 MapSurface 收到只包含该方案实际使用路线与节点的 bundle；本机首选只存 localStorage 并明确不等于正式计划。
 - `ChecklistPage`：10 个类别、11 项（数据来自 checklist.items），支持折叠、勾选、进度环、待办 / 全部 / 已完成筛选；勾选状态存 `atlas.checklist.v1.<slug>`，不影响仓库。

@@ -633,15 +633,11 @@ export function WorkbenchPage() {
               <DayStatsRow stats={stats} />
             </header>
 
-            <div className="draft-banner">
-              <span className="draft-banner__mark" aria-hidden>
-                i
-              </span>
-              <p>
-                这是草案 A，不是最终预订。时间缓冲校验{stats.warningCount === 0 ? "通过" : `有 ${stats.warningCount} 处待确认`}
-                ；住宿与返程尚未落定。点时间轴卡片，可在地图定位。
-              </p>
-            </div>
+            {stats.warningCount > 0 && (
+              <div className="draft-banner" role="status">
+                <p>时间缓冲有 {stats.warningCount} 处待确认。</p>
+              </div>
+            )}
 
             <div className="timeline" role="list" aria-label={`${currentDay.label} 行程时间轴`}>
               {currentDay.items.map((item, index) => {
@@ -671,7 +667,7 @@ export function WorkbenchPage() {
             <aside className="day-reminders" aria-labelledby="day-reminders-title">
               <div className="day-reminders__intro">
                 <span className="eyebrow">TAKE NOTE</span>
-                <h2 id="day-reminders-title">先别急着排满。</h2>
+                <h2 id="day-reminders-title">提醒</h2>
               </div>
               <ul>
                 {currentDay.reminders.map((reminder) => (

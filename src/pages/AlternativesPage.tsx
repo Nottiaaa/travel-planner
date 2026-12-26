@@ -39,7 +39,13 @@ function stopName(index: number): string {
   return String(index + 1).padStart(2, "0");
 }
 
-function AlternativeMetricsRow({ alternative }: { alternative: ReturnType<typeof getAlternativeMetrics> }) {
+function AlternativeMetricsRow({
+  alternative,
+  freeTimeDefinition,
+}: {
+  alternative: ReturnType<typeof getAlternativeMetrics>;
+  freeTimeDefinition: string;
+}) {
   return (
     <dl className="alt-metrics">
       <div>
@@ -51,7 +57,7 @@ function AlternativeMetricsRow({ alternative }: { alternative: ReturnType<typeof
         <dd>{formatMinutes(alternative.stayMinutes)}</dd>
       </div>
       <div>
-        <dt>自由安排 · 08–22 时</dt>
+        <dt title={freeTimeDefinition}>自由安排</dt>
         <dd>{formatMinutes(alternative.freeWindowMinutes)}</dd>
       </div>
       <div>
@@ -153,9 +159,8 @@ export function AlternativesPage() {
       <div className="module-container">
         <header className="module-hero module-hero--compact alternatives-hero">
           <div>
-            <p className="eyebrow">候选方案 · {alternatives.length} 套 · AI 初评</p>
+            <p className="eyebrow">候选方案 · {alternatives.length} 套 · AI 初评，非客观评分</p>
             <h1>没有完美方案，只有你们更在意的取舍。</h1>
-            <p className="module-hero__lede">{bundle.alternatives.scoreNote}</p>
           </div>
         </header>
 
@@ -232,7 +237,7 @@ export function AlternativesPage() {
                   <dl className="alt-card__quick">
                     <div><dt>停留</dt><dd>{formatStay(altMetrics.stayMinutes)}</dd></div>
                     <div><dt>交通</dt><dd>{formatMinutes(altMetrics.transportMinutes)}</dd></div>
-                    <div><dt>自由安排</dt><dd>{formatMinutes(altMetrics.freeWindowMinutes)}</dd></div>
+                    <div><dt title={file.freeTimeDefinition}>自由安排</dt><dd>{formatMinutes(altMetrics.freeWindowMinutes)}</dd></div>
                   </dl>
                 </article>
               );
@@ -246,7 +251,6 @@ export function AlternativesPage() {
               <div>
                 <p className="eyebrow">方案 {selectedAlt.letter}</p>
                 <h2>{selectedAlt.name}</h2>
-                <p className="alt-detail-desc">{selectedAlt.description}</p>
               </div>
               <button
                 type="button"
@@ -257,7 +261,7 @@ export function AlternativesPage() {
               </button>
             </div>
 
-            <AlternativeMetricsRow alternative={metrics} />
+            <AlternativeMetricsRow alternative={metrics} freeTimeDefinition={file.freeTimeDefinition} />
 
             <div className="alt-facts-line">
               <span>
@@ -268,11 +272,6 @@ export function AlternativesPage() {
                 <ArrowRight size={14} strokeWidth={1.8} aria-hidden />
               </Link>
             </div>
-            <p className="alt-budget-ref">
-              <CircleHelp size={13} strokeWidth={1.7} aria-hidden /> 共用预算预留，未单独核价 ·
-              <Link to={`/trips/${trip.slug}/budget`}> 预算页</Link>
-            </p>
-
             <div className="alt-days" role="tablist" aria-label="选择方案的日期">
               {metrics.days.map((day, index) => (
                 <button
@@ -365,7 +364,6 @@ export function AlternativesPage() {
             </div>
           </aside>
         </section>
-        <p className="module-footnote">{bundle.alternatives.freeTimeDefinition}</p>
       </div>
 
       <Modal
@@ -377,10 +375,7 @@ export function AlternativesPage() {
       >
         <div className="alt-confirm">
           <p>
-            把 <strong>{selectedAlt.letter} · {selectedAlt.name}</strong> 记为这台设备的首选。不会改正式行程或 GitHub 数据。
-          </p>
-          <p className="form-hint">
-            正式采用前，需要你们确认，再更新数据并提交。
+            把 <strong>{selectedAlt.letter} · {selectedAlt.name}</strong> 记为本机首选。不会改正式行程或 GitHub 数据。
           </p>
           <div className="modal__actions">
             <button type="button" className="btn btn--secondary" onClick={() => setConfirmOpen(false)}>取消</button>

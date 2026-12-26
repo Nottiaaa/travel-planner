@@ -175,7 +175,6 @@ export function HomePage() {
                   ))}
                 </h1>
                 <p className="home-hero__english">{overview.englishSubtitle}</p>
-                <p className="home-hero__lede">{overview.intro}</p>
                 <div className="home-hero__actions">
                   <Link className="btn btn--primary btn--hero" to={`/trips/${featured.slug}`}>
                     打开规划工作台
@@ -249,9 +248,6 @@ export function HomePage() {
                   <p className="eyebrow">OPEN DECISIONS · 04</p>
                   <h2 id="decisions-title">出发之前，先把这四件事说清楚。</h2>
                 </div>
-                <p className="section-heading__lead">
-                  网站不替你们做决定，只把选项、代价与待核实的事摆在桌面上。
-                </p>
               </header>
               <div className="decision-strip">
                 {overview.decisions.map((decision, index) => (
@@ -352,7 +348,7 @@ export function HomePage() {
                   <span>
                     <span className="eyebrow">A NEW PAGE</span>
                     <strong>开始下一趟旅行</strong>
-                    <small>新建项目只保存在当前设备，不会同步到别处。</small>
+                    <small>仅存本机</small>
                   </span>
                 </button>
               </div>
@@ -388,18 +384,7 @@ export function HomePage() {
               )}
             </section>
 
-            <section className="home-notes container" aria-label="提醒与后续">
-              <div className="home-note home-note--dark">
-                <div className="home-note__eyebrow eyebrow">BEFORE YOU BOOK</div>
-                <h2>没有被核实的事，不会被写成事实。</h2>
-                <p>
-                  本页没有把倒计时、烟花、演出、酒店价格或交通班次当成已确认的信息。地图上的路线来自真实路网服务，尚未确认的部分只保留为待核实提示。
-                </p>
-                <Link to={`/trips/${featured.slug}`} className="home-note__link">
-                  逐日检查草案
-                  <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
-                </Link>
-              </div>
+            <section className="home-notes home-notes--risks container" aria-label="风险提醒">
               <div className="home-risk-list">
                 {overview.risks.slice(0, 3).map((risk) => (
                   <article key={risk.id} className="home-risk">
@@ -424,7 +409,7 @@ export function HomePage() {
               <br />
               还没有被写下来。
             </h1>
-            <p>创建一趟旅行，或者恢复一份已归档的档案。旅行框架已经在这里，接下来由数据和你们做决定。</p>
+            <p>创建一趟旅行，或恢复已归档的档案。</p>
             <div className="home-empty__actions">
               <button type="button" className="btn btn--primary" onClick={openCreate}>
                 <Plus size={16} strokeWidth={2} aria-hidden />
@@ -468,7 +453,6 @@ export function HomePage() {
         <div className="container site-footer__inner">
           <div className="site-footer__brand">
             <Brand compact />
-            <p>一个由 AI 协助维护的私人旅行决策中心。<br />框架与数据分离，重要信息有来源。</p>
           </div>
           <div className="site-footer__links">
             <button type="button" onClick={() => setShowLocalHelp(true)}>

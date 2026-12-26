@@ -731,6 +731,14 @@
   padding-bottom: 70px;
 }
 
+.home-notes--risks {
+  display: block;
+}
+
+.home-notes--risks .home-risk-list {
+  max-width: 960px;
+}
+
 .home-note--dark {
   display: flex;
   flex-direction: column;

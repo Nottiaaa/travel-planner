@@ -158,14 +158,14 @@ export function BudgetPage() {
                   </button>
                 )}
               </div>
-              <small id="budget-cap-help">只保存在本机 · 不改 budget.json</small>
+              <small id="budget-cap-help">只保存在本机</small>
               {capError && <span className="form-error" role="alert">{capError}</span>}
             </form>
           </div>
 
           <div className="budget-summary__grid">
             <div className="budget-stat">
-              <span className="eyebrow">预计预留 · 已知估算</span>
+              <span className="eyebrow">预计预留</span>
               <strong>
                 {formatCurrency(plannedMin)}–{formatCurrency(plannedMax)}
               </strong>
@@ -197,11 +197,7 @@ export function BudgetPage() {
                     {formatCurrency(remaining.max)}
                   </strong>
                   <small>
-                    {mood === "safe"
-                      ? "即使按预留上限也还有余量"
-                      : mood === "tight"
-                        ? "上限落在预留区间内，可能刚好或超支"
-                        : "上限低于当前预留下限，需要压下某项支出"}
+                    {mood === "safe" ? "余量充足" : mood === "tight" ? "处于预留区间内" : "低于预留下限"}
                   </small>
                 </>
               ) : (
@@ -317,7 +313,6 @@ export function BudgetPage() {
               <WalletCards size={22} strokeWidth={1.5} aria-hidden />
               <div>
                 <strong>还没有{kind === "booked" ? "已预订" : "实际"}消费。</strong>
-                <p>有真实凭证后再记入。</p>
               </div>
             </div>
           )}
