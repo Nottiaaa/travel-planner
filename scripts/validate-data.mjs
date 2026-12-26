@@ -19,7 +19,7 @@ const ajv = new Ajv2020({ allErrors: true, strict: false, allowUnionTypes: true 
 addFormats(ajv);
 
 const schemas = {};
-for (const name of ["trips", "overview", "places", "routes", "itinerary", "checklist"]) {
+for (const name of ["trips", "overview", "places", "routes", "itinerary", "checklist", "hotels", "budget", "alternatives"]) {
   schemas[name] = JSON.parse(await fs.readFile(path.join(root, `schemas/${name}.schema.json`), "utf8"));
   ajv.addSchema(schemas[name], name);
 }
@@ -79,11 +79,17 @@ for (const slug of slugs) {
   const routes = await read(`${prefix}routes.json`);
   const itinerary = await read(`${prefix}itinerary.json`);
   const checklist = await read(`${prefix}checklist.json`);
+  const hotels = await read(`${prefix}hotels.json`);
+  const budget = await read(`${prefix}budget.json`);
+  const alternatives = await read(`${prefix}alternatives.json`);
   schemaCheck("overview", overview, `${prefix}overview.json`);
   schemaCheck("places", places, `${prefix}places.json`);
   schemaCheck("routes", routes, `${prefix}routes.json`);
   schemaCheck("itinerary", itinerary, `${prefix}itinerary.json`);
   schemaCheck("checklist", checklist, `${prefix}checklist.json`);
+  schemaCheck("hotels", hotels, `${prefix}hotels.json`);
+  schemaCheck("budget", budget, `${prefix}budget.json`);
+  schemaCheck("alternatives", alternatives, `${prefix}alternatives.json`);
 
   const placeById = new Map();
   if (places.tripId !== slug) err(`${prefix}places.json`, "tripId does not match directory slug");
@@ -210,13 +216,170 @@ for (const slug of slugs) {
   if (overview.dates?.start && !dayDates.has(overview.dates.start)) warn(`${prefix}overview.json`, "overview.dates.start is not an itinerary day");
   if (overview.tripsId && overview.tripsId !== slug) err(`${prefix}overview.json`, "unexpected tripsId");
 
-  summaryRows.push({ slug, totals: { days: itinerary.days.length, places: places.places.length, routes: routes.segments.length, transportMinutes: totalTransportMinutes, placeMinutes: totalPlaceMinutes, estimateMin: tripEstimateMin, estimateMax: tripEstimateMax } });
+  // Hotels: real candidate places, linked sources, explicit unknown prices.
+  if (hotels.tripId !== slug) err(`${prefix}hotels.json`, "tripId does not match directory slug");
+  const hotelById = new Map();
+  for (const hotel of hotels.hotels ?? []) {
+    if (hotelById.has(hotel.id)) err(`${prefix}hotels.json`, `duplicate hotel id: ${hotel.id}`);
+    hotelById.set(hotel.id, hotel);
+    const place = placeById.get(hotel.placeId);
+    if (!place) err(`${prefix}hotels.json`, `${hotel.id}: placeId not found (${hotel.placeId})`);
+    else if (place.layer !== "stay") err(`${prefix}hotels.json`, `${hotel.id}: place ${hotel.placeId} must use layer "stay"`);
+    const sourceIds = new Set((hotel.sources ?? []).map((source) => source.id));
+    for (const [field, fact] of [
+      ["roomInfo", hotel.roomInfo],
+      ["view", hotel.view],
+      ["facilities", hotel.facilities],
+    ]) {
+      for (const sourceId of fact?.sourceIds ?? []) {
+        if (!sourceIds.has(sourceId)) err(`${prefix}hotels.json`, `${hotel.id}: ${field} sourceId not found: ${sourceId}`);
+      }
+    }
+    if (hotel.areaPhoto?.src && !(await exists(`public/${hotel.areaPhoto.src}`))) {
+      err(`${prefix}hotels.json`, `${hotel.id}: areaPhoto file missing: ${hotel.areaPhoto.src}`);
+    }
+    if (hotel.areaPhoto?.credit && !hotel.areaPhoto.credit.sourceUrl) {
+      err(`${prefix}hotels.json`, `${hotel.id}: areaPhoto has no credit source`);
+    }
+    if (hotel.price?.status === "pending") {
+      if (hotel.price.min != null || hotel.price.max != null) err(`${prefix}hotels.json`, `${hotel.id}: pending price must not carry amount`);
+      if (hotel.price.checkedAt != null) warn(`${prefix}hotels.json`, `${hotel.id}: pending price has a checkedAt date`);
+    } else {
+      if (typeof hotel.price?.min !== "number" || typeof hotel.price?.max !== "number" || hotel.price.min > hotel.price.max) {
+        err(`${prefix}hotels.json`, `${hotel.id}: priced hotel needs an ordered min/max`);
+      }
+      if (!hotel.price?.checkedAt) err(`${prefix}hotels.json`, `${hotel.id}: priced hotel needs checkedAt`);
+    }
+  }
+  if (hotels.stayWindow?.checkIn !== overview.dates?.start || hotels.stayWindow?.checkOut !== overview.dates?.end) {
+    err(`${prefix}hotels.json`, "stayWindow must match overview.dates start/end");
+  }
+  const hotelNights = Math.round(
+    (new Date(`${hotels.stayWindow?.checkOut}T00:00:00Z`).getTime() - new Date(`${hotels.stayWindow?.checkIn}T00:00:00Z`).getTime()) / 86400000,
+  );
+  if (hotelNights !== hotels.stayWindow?.nights) err(`${prefix}hotels.json`, `stayWindow.nights is ${hotels.stayWindow?.nights}, expected ${hotelNights}`);
+
+  // Budget: explicitly pending lines stay out of the sum; booked / actual need confirmed amounts.
+  if (budget.tripId !== slug) err(`${prefix}budget.json`, "tripId does not match directory slug");
+  const budgetCategoryIds = new Set((budget.categories ?? []).map((category) => category.id));
+  if (budgetCategoryIds.size !== 7) err(`${prefix}budget.json`, "budget must define all seven categories exactly once");
+  const budgetLineIds = new Set();
+  let plannedMin = 0;
+  let plannedMax = 0;
+  let plannedPending = 0;
+  let plannedLineCount = 0;
+  for (const line of budget.lines ?? []) {
+    if (budgetLineIds.has(line.id)) err(`${prefix}budget.json`, `duplicate budget line id: ${line.id}`);
+    budgetLineIds.add(line.id);
+    if (!budgetCategoryIds.has(line.category)) err(`${prefix}budget.json`, `${line.id}: unknown category ${line.category}`);
+    const hasAmounts = typeof line.amountMin === "number" && typeof line.amountMax === "number";
+    if (hasAmounts && line.amountMin > line.amountMax) err(`${prefix}budget.json`, `${line.id}: amountMin is greater than amountMax`);
+    if (line.kind === "planned" && line.status === "estimate") {
+      if (!hasAmounts) err(`${prefix}budget.json`, `${line.id}: planned estimate needs both amountMin and amountMax`);
+      else {
+        plannedMin += line.amountMin;
+        plannedMax += line.amountMax;
+      }
+      plannedLineCount += 1;
+    } else if (line.kind === "planned" && line.status === "pending") {
+      if (line.amountMin != null || line.amountMax != null) err(`${prefix}budget.json`, `${line.id}: pending line must not carry amounts`);
+      plannedPending += 1;
+    } else if (line.kind === "booked" || line.kind === "actual") {
+      if (line.status !== "confirmed" || !hasAmounts || line.amountMin !== line.amountMax) {
+        err(`${prefix}budget.json`, `${line.id}: booked / actual line needs a confirmed single amount`);
+      }
+    } else {
+      err(`${prefix}budget.json`, `${line.id}: inconsistent kind / status (${line.kind}/${line.status})`);
+    }
+  }
+  if (budget.capStatus === "undecided" && budget.cap != null) err(`${prefix}budget.json`, "undecided cap must be null");
+  if (budget.capStatus !== "undecided" && (typeof budget.cap !== "number" || budget.cap <= 0)) err(`${prefix}budget.json`, "confirmed / proposed cap needs a positive number");
+
+  // Alternatives: all referenced items exist, keep base order, and any retained
+  // non-first item is still connected by its real route from the previous item.
+  if (alternatives.tripId !== slug) err(`${prefix}alternatives.json`, "tripId does not match directory slug");
+  const baseItemById = new Map(itinerary.days.flatMap((day) => day.items.map((item) => [item.id, item])));
+  const baseDayByDate = new Map(itinerary.days.map((day) => [day.date, day]));
+  const criterionIds = new Set((alternatives.criteria ?? []).map((criterion) => criterion.id));
+  if (criterionIds.size !== 6) err(`${prefix}alternatives.json`, "alternatives must define all six criteria exactly once");
+  const weightTotal = Object.values(alternatives.defaultWeights ?? {}).reduce((sum, value) => sum + (typeof value === "number" ? value : 0), 0);
+  if (weightTotal <= 0) err(`${prefix}alternatives.json`, "defaultWeights must have a positive total");
+  const altIds = new Set();
+  const altLetters = new Set();
+  const altSummary = [];
+  for (const alt of alternatives.alternatives ?? []) {
+    if (altIds.has(alt.id)) err(`${prefix}alternatives.json`, `duplicate alternative id: ${alt.id}`);
+    altIds.add(alt.id);
+    if (altLetters.has(alt.letter)) err(`${prefix}alternatives.json`, `duplicate alternative letter: ${alt.letter}`);
+    altLetters.add(alt.letter);
+    for (const hotelId of alt.hotelIds ?? []) if (!hotelById.has(hotelId)) err(`${prefix}alternatives.json`, `${alt.id}: hotelId not found (${hotelId})`);
+    const usedAlternativeItems = new Set();
+    let altTransport = 0;
+    let altStay = 0;
+    let altSlack = 0;
+    const altDates = new Set();
+    for (const altDay of alt.days ?? []) {
+      if (altDates.has(altDay.date)) err(`${prefix}alternatives.json`, `${alt.id}: duplicate day ${altDay.date}`);
+      altDates.add(altDay.date);
+      const baseDay = baseDayByDate.get(altDay.date);
+      if (!baseDay) {
+        err(`${prefix}alternatives.json`, `${alt.id}: day ${altDay.date} not present in base itinerary`);
+        continue;
+      }
+      let previousItem = null;
+      const starts = [];
+      const ends = [];
+      for (const itemId of altDay.itemIds ?? []) {
+        const baseItem = baseItemById.get(itemId);
+        if (!baseItem) {
+          err(`${prefix}alternatives.json`, `${alt.id}/${altDay.date}: unknown itemId ${itemId}`);
+          continue;
+        }
+        if (usedAlternativeItems.has(itemId)) err(`${prefix}alternatives.json`, `${alt.id}: item ${itemId} used more than once`);
+        usedAlternativeItems.add(itemId);
+        if (!baseDay.items.some((item) => item.id === itemId)) {
+          err(`${prefix}alternatives.json`, `${alt.id}/${altDay.date}: item ${itemId} belongs to another base day`);
+        }
+        if (previousItem) {
+          const route = baseItem.incomingRouteId ? routeById.get(baseItem.incomingRouteId) : null;
+          if (!route || route.fromPlaceId !== previousItem.placeId || route.toPlaceId !== baseItem.placeId || route.day !== altDay.date) {
+            err(`${prefix}alternatives.json`, `${alt.id}/${altDay.date}: ${itemId} is not connected by a real route from previous kept item`);
+          } else {
+            altTransport += route.durationMinutes ?? 0;
+          }
+        }
+        starts.push(toMinutes(baseItem.start));
+        ends.push(toMinutes(baseItem.end));
+        altStay += toMinutes(baseItem.end) - toMinutes(baseItem.start);
+        previousItem = baseItem;
+      }
+      if (starts.length) {
+        const dayMin = Math.min(...starts);
+        const dayMax = Math.max(...ends);
+        const windowStart = 8 * 60;
+        const windowEnd = 22 * 60;
+        altSlack += Math.max(0, Math.min(dayMax, windowEnd) - Math.max(dayMin, windowStart));
+      }
+    }
+    if (alt.status === "current" && altDates.size !== dayDates.size) err(`${prefix}alternatives.json`, `${alt.id}: current alternative must cover every itinerary day`);
+    altSummary.push(`${alt.letter} ${alt.name}: ${(altStay / 60).toFixed(1)}h stay / ${altTransport}min transport`);
+  }
+  if (![...(alternatives.alternatives ?? [])].some((alt) => alt.status === "current")) {
+    warn(`${prefix}alternatives.json`, "no alternative is marked as the current draft");
+  }
+
+  summaryRows.push({ slug, totals: { days: itinerary.days.length, places: places.places.length, routes: routes.segments.length, transportMinutes: totalTransportMinutes, placeMinutes: totalPlaceMinutes, estimateMin: tripEstimateMin, estimateMax: tripEstimateMax, hotels: hotels.hotels.length, plannedMin, plannedMax, plannedPending, plannedLineCount } });
+  summaryRows.push({ slug, alternatives: altSummary });
 }
 
 for (const row of summaryRows) {
   if (row.totals) {
     console.log(`\n${row.slug}: ${row.totals.days} days · ${row.totals.places} places · ${row.totals.routes} routed segments`);
     console.log(`  on-site ${Math.round((row.totals.placeMinutes / 60) * 10) / 10}h · transport ${row.totals.transportMinutes}min · estimated meals ¥${row.totals.estimateMin}–${row.totals.estimateMax} for two · unverified/pending costs excluded`);
+    console.log(`  ${row.totals.hotels} hotel candidates · planned budget ¥${row.totals.plannedMin}–${row.totals.plannedMax} across ${row.totals.plannedLineCount} estimate lines · ${row.totals.plannedPending} pending lines excluded`);
+  }
+  if (row.alternatives) {
+    for (const line of row.alternatives) console.log(`  alternative ${line}`);
   }
 }
 if (warnings.length) {
@@ -228,4 +391,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  ✗ ${e}`);
   process.exit(1);
 }
-console.log(`\nData validation passed — 6 schemas, ${slugs.size} trip(s), 0 errors, ${warnings.length} warning(s).`);
+console.log(`\nData validation passed — 9 schemas, ${slugs.size} trip(s), 0 errors, ${warnings.length} warning(s).`);

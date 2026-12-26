@@ -20,8 +20,13 @@
 | `public/images/places/haibin-park.webp` | 海滨公园 | Popolon | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [Zhuhai-海滨公园.jpg](https://commons.wikimedia.org/wiki/File:Zhuhai-%E6%B5%B7%E6%BB%A8%E5%85%AC%E5%9B%AD.jpg) |
 | `public/images/places/xianglu-bay-aerial.webp` | 备用：香炉湾航拍 | Shasha Zhuhai | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Xianglu Bay in Zhuhai.jpg](https://commons.wikimedia.org/wiki/File:Xianglu_Bay_in_Zhuhai.jpg) |
 | `public/images/places/lovers-road.webp` | 备用：情侣中路海滨长廊 | TWMEAU rOEPPOUL | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Qinglv Zhong Road waterfront promenade November 2024 R12S 20.jpg](https://commons.wikimedia.org/wiki/File:GD_%E5%BB%A3%E6%9D%B1_Guangdong_%E7%8F%A0%E6%B5%B7_Zhuhai_%E9%A6%99%E6%B4%B2_Xiangzhou_%E6%83%85%E4%BE%B6%E4%B8%AD%E8%B7%AF_Qinglv_Zhong_Road_%E6%B5%B7%E6%BF%B1%E9%95%B7%E5%BB%8A_waterfront_promenade_November_2024_R12S_20.jpg) |
+| `public/images/hotels/marriott-area.webp` | 住宿对比 · 万豪周边环境（吉大街区九洲城一带，**非酒店 / 房型实拍**） | ufoismey3k | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | [吉大（九洲城） - panoramio.jpg](https://commons.wikimedia.org/wiki/File:%E5%90%89%E5%A4%A7%EF%BC%88%E4%B9%9D%E6%B4%B2%E5%9F%8E%EF%BC%89_-_panoramio.jpg) |
+| `public/images/hotels/intercontinental-building.webp` | 住宿对比 · 洲际所在建筑仁恒滨海中心外景（**非房型实拍**） | 瑞丽江的河水 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [仁恒滨海中心 - 2026-05-10.jpg](https://commons.wikimedia.org/wiki/File:%E4%BB%81%E6%81%92%E6%BB%A8%E6%B5%B7%E4%B8%AD%E5%BF%83_-_2026-05-10.jpg) |
+| `public/images/hotels/intercontinental-road.webp` | 住宿对比 · 洲际周边情侣南路（**非酒店 / 房型实拍**） | Jayden Chao | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [2026年的情侶南路.jpg](https://commons.wikimedia.org/wiki/File:2026%E5%B9%B4%E7%9A%84%E6%83%85%E4%BE%B6%E5%8D%97%E8%B7%AF.jpg) |
 
 详情抽屉与「数据与来源」对话框也在运行时展示作者与许可链接。`珠海站`、`九洲港` 没有可用实拍图 → 页面显示“实景照片待补”，不使用替代图片。
+
+**酒店与房型实拍图尚未取得可用授权**：住宿对比页使用的三张有许可图片都只是周边环境或建筑外景，界面 `areaPhoto.label` 逐张标注「非酒店 / 房型实拍」；怡景湾大酒店复用已有的海滨泳场灯塔周边照。没有使用库存图、生成图或把周边照冒充实拍。若以后拿到酒店官方授权图，应替换 `hotels.json` 的 `areaPhoto` 并在本表登记。
 
 ## 字体
 

@@ -207,7 +207,7 @@ export function MapSurface({
         <div className="map-empty-layer" role="status">
           <span className="eyebrow">NO PLACES YET</span>
           <strong>这个图层还是空的</strong>
-          <p>{layer === "stay" ? "住宿候选尚未加入。设计阶段不虚构酒店；下一步确认后再比较。" : "当前筛选没有地点，换一个图层看看。"}</p>
+          <p>{layer === "stay" ? "这个图层还没有住宿候选。没有核实过的酒店，不会用占位数据填满。" : "当前筛选没有地点，换一个图层看看。"}</p>
           <button type="button" className="btn btn--secondary btn--small" onClick={() => changeLayer("all")}>
             看全部地点
           </button>

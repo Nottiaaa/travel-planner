@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/schemas/budget.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tripId",
+    "updatedAt",
+    "currency",
+    "cap",
+    "capStatus",
+    "note",
+    "categories",
+    "lines"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "tripId": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "currency": {
+      "type": "string"
+    },
+    "cap": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "capStatus": {
+      "enum": [
+        "undecided",
+        "proposed",
+        "confirmed"
+      ]
+    },
+    "capNote": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "transport",
+              "stay",
+              "food",
+              "tickets",
+              "entertainment",
+              "shopping",
+              "other"
+            ]
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "title",
+          "kind",
+          "status",
+          "amountMin",
+          "amountMax",
+          "currency",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "transport",
+              "stay",
+              "food",
+              "tickets",
+              "entertainment",
+              "shopping",
+              "other"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "planned",
+              "booked",
+              "actual"
+            ]
+          },
+          "status": {
+            "enum": [
+              "estimate",
+              "pending",
+              "confirmed"
+            ]
+          },
+          "amountMin": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "amountMax": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

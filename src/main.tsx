@@ -10,6 +10,7 @@ import "./styles/map.css";
 import "./styles/workbench.css";
 import "./styles/mobile.css";
 import "./styles/execution.css";
+import "./styles/modules.css";
 import "./styles/design-system.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(

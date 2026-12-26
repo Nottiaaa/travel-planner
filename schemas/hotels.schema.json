@@ -1,0 +1,483 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/schemas/hotels.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tripId",
+    "updatedAt",
+    "stayWindow",
+    "disclaimer",
+    "hotels"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "tripId": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "stayWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkIn",
+        "checkOut",
+        "nights",
+        "status"
+      ],
+      "properties": {
+        "checkIn": {
+          "type": "string",
+          "format": "date"
+        },
+        "checkOut": {
+          "type": "string",
+          "format": "date"
+        },
+        "nights": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "confirmed",
+            "undecided"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "hotels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/hotel"
+      }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "publisher",
+        "type",
+        "url",
+        "accessedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "official",
+            "osm",
+            "secondary",
+            "photo",
+            "other"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "hotel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "placeId",
+        "name",
+        "englishName",
+        "brand",
+        "tier",
+        "area",
+        "roomInfo",
+        "view",
+        "facilities",
+        "transit",
+        "nightlife",
+        "price",
+        "cancellation",
+        "booking",
+        "reservationStatus",
+        "pros",
+        "cons",
+        "bestFor",
+        "areaPhoto",
+        "sources",
+        "lastVerifiedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "placeId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "englishName": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "premium",
+            "upscale",
+            "midscale",
+            "budget"
+          ]
+        },
+        "area": {
+          "type": "string"
+        },
+        "roomInfo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status",
+            "sourceIds"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "secondary",
+                "pending"
+              ]
+            },
+            "sourceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "view": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status",
+            "sourceIds"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "secondary",
+                "pending"
+              ]
+            },
+            "sourceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "facilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status",
+            "sourceIds"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "secondary",
+                "pending"
+              ]
+            },
+            "sourceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "transit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "secondary",
+                "pending"
+              ]
+            }
+          }
+        },
+        "nightlife": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "secondary",
+                "pending"
+              ]
+            }
+          }
+        },
+        "price": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "min",
+            "max",
+            "currency",
+            "status",
+            "checkedAt"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "pending",
+                "estimate",
+                "confirmed"
+              ]
+            },
+            "checkedAt": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "cancellation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "secondary",
+                "pending"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "booking": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "label",
+            "type"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "label": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "official",
+                "ota"
+              ]
+            }
+          }
+        },
+        "reservationStatus": {
+          "enum": [
+            "not_booked",
+            "considering",
+            "reserved",
+            "confirmed",
+            "cancelled"
+          ]
+        },
+        "pros": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "cons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "bestFor": {
+          "type": "string"
+        },
+        "areaPhoto": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "src",
+                "alt",
+                "credit",
+                "label"
+              ],
+              "properties": {
+                "src": {
+                  "type": "string"
+                },
+                "alt": {
+                  "type": "string"
+                },
+                "credit": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "additionalProperties": false,
+                  "required": [
+                    "author",
+                    "license",
+                    "licenseUrl",
+                    "sourceUrl"
+                  ],
+                  "properties": {
+                    "author": {
+                      "type": "string"
+                    },
+                    "license": {
+                      "type": "string"
+                    },
+                    "licenseUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "sourceUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  }
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "lastVerifiedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

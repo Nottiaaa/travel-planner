@@ -284,12 +284,132 @@ export interface ChecklistFile {
   dayTasks: DayTask[];
 }
 
+export interface HotelsFile {
+  schemaVersion: string;
+  tripId: string;
+  updatedAt: string;
+  stayWindow: {
+    checkIn: string;
+    checkOut: string;
+    nights: number;
+    status: PlanningState;
+    note?: string;
+  };
+  disclaimer: string;
+  hotels: HotelCandidate[];
+}
+
+export interface HotelCandidate {
+  id: string;
+  placeId: string;
+  name: string;
+  englishName: string;
+  brand: string;
+  tier: "premium" | "upscale" | "midscale" | "budget";
+  area: string;
+  roomInfo: { text: string; status: FactStatus; sourceIds: string[] };
+  view: { text: string; status: FactStatus; sourceIds: string[] };
+  facilities: { text: string; status: FactStatus; sourceIds: string[] };
+  transit: { text: string; status: FactStatus };
+  nightlife: { text: string; status: FactStatus };
+  price: {
+    text: string;
+    min: number | null;
+    max: number | null;
+    currency: string;
+    status: "pending" | "estimate" | "confirmed";
+    checkedAt: string | null;
+    note?: string;
+  };
+  cancellation: { text: string; status: FactStatus; note?: string };
+  booking: { url: string; label: string; type: "official" | "ota" };
+  reservationStatus: "not_booked" | "considering" | "reserved" | "confirmed" | "cancelled";
+  pros: string[];
+  cons: string[];
+  bestFor: string;
+  areaPhoto: (Photo & { label: string }) | null;
+  sources: SourceItem[];
+  lastVerifiedAt: string;
+}
+
+export type BudgetCategoryId = "transport" | "stay" | "food" | "tickets" | "entertainment" | "shopping" | "other";
+export type BudgetKind = "planned" | "booked" | "actual";
+
+export interface BudgetLine {
+  id: string;
+  category: BudgetCategoryId;
+  title: string;
+  kind: BudgetKind;
+  status: "estimate" | "pending" | "confirmed";
+  amountMin: number | null;
+  amountMax: number | null;
+  currency: string;
+  note: string;
+}
+
+export interface BudgetFile {
+  schemaVersion: string;
+  tripId: string;
+  updatedAt: string;
+  currency: string;
+  cap: number | null;
+  capStatus: PlanningState | string;
+  capNote?: string;
+  note: string;
+  categories: { id: BudgetCategoryId; label: string }[];
+  lines: BudgetLine[];
+}
+
+export type AlternativeCriterionId = "scenery" | "lodging" | "transit" | "night" | "value" | "reliability";
+export type AlternativeWeights = Record<AlternativeCriterionId, number>;
+
+export interface AlternativeDaySpec {
+  date: string;
+  title: string;
+  summary: string;
+  itemIds: string[];
+  reminders?: string[];
+}
+
+export interface Alternative {
+  id: string;
+  letter: "A" | "B" | "C";
+  name: string;
+  tagline: string;
+  status: "current" | "candidate";
+  description: string;
+  bestFor: string;
+  stayArea: string;
+  hotelIds: string[];
+  budgetRef: string;
+  days: AlternativeDaySpec[];
+  scores: Record<AlternativeCriterionId, number>;
+  pros: string[];
+  cons: string[];
+  risks: string[];
+  pending: string[];
+}
+
+export interface AlternativesFile {
+  schemaVersion: string;
+  tripId: string;
+  updatedAt: string;
+  scoreNote: string;
+  freeTimeDefinition: string;
+  defaultWeights: AlternativeWeights;
+  criteria: { id: AlternativeCriterionId; label: string; description: string }[];
+  alternatives: Alternative[];
+}
+
 export interface TripBundle {
   overview: Overview;
   places: PlacesFile;
   routes: RoutesFile;
   itinerary: Itinerary;
   checklist: ChecklistFile;
+  hotels: HotelsFile;
+  budget: BudgetFile;
+  alternatives: AlternativesFile;
 }
 
 export interface TripDraftInput {

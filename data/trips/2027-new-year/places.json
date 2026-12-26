@@ -793,6 +793,208 @@
         }
       ],
       "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "hotel-marriott",
+      "name": "珠海新骏景万豪酒店（候选）",
+      "englishName": "Zhuhai Marriott Hotel",
+      "layer": "stay",
+      "category": "hotel",
+      "coordinates": {
+        "lat": 22.2597653,
+        "lng": 113.5717489,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区吉大景山路177号9栋",
+      "addressStatus": "secondary",
+      "addressNote": "酒店候选位置来自 OSM；仅用于比较地理关系，尚未选定或预订。",
+      "photo": null,
+      "photoNote": "酒店及房型实拍图尚未取得可用授权；酒店对比页另行展示已标注的周边环境 / 建筑实景。",
+      "why": "位于吉大景山路，官方页面显示有室外泳池、健身房与停车；作为“市区舒适 + 位置居中”候选。",
+      "watchouts": [
+        "指定日期房价与退订规则未核实；目前未预订。",
+        "酒店及房型实拍图待官方授权补充，不用库存图冒充。"
+      ],
+      "hours": {
+        "text": "入住 / 退房时间以酒店预订确认单为准。",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "没有查到可用于公布的官方前台 / 入住时间。",
+        "sourceIds": []
+      },
+      "cost": {
+        "text": "指定日期房价待核实",
+        "status": "pending",
+        "amountMin": null,
+        "amountMax": null,
+        "currency": "CNY",
+        "note": "日期未确认，未查询实时房价。"
+      },
+      "suggestedStayMinutes": 0,
+      "bookingRequired": "required",
+      "tags": [
+        "住宿候选",
+        "酒店"
+      ],
+      "sources": [
+        {
+          "id": "marriott-official",
+          "title": "Rooms & Suites | Zhuhai Marriott Hotel",
+          "publisher": "Marriott International",
+          "type": "official",
+          "url": "https://www.marriott.com/en-us/hotels/zuhmc-zhuhai-marriott-hotel/rooms/",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "marriott-wingon",
+          "title": "珠海新駿景萬豪酒店 — 房型与地址",
+          "publisher": "永安旅游",
+          "type": "secondary",
+          "url": "https://www.wingontravel.com/hotel/detail?CityID=31&HotelID=3742268",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-hotel-marriott",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2597653&mlon=113.5717489#map=18/22.2597653/113.5717489",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "hotel-intercontinental",
+      "name": "珠海仁恒洲际酒店（候选）",
+      "englishName": "InterContinental Zhuhai",
+      "layer": "stay",
+      "category": "hotel",
+      "coordinates": {
+        "lat": 22.2216657,
+        "lng": 113.5535491,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区情侣南路1号",
+      "addressStatus": "verified",
+      "addressNote": "酒店候选位置来自 OSM；仅用于比较地理关系，尚未选定或预订。",
+      "photo": null,
+      "photoNote": "酒店及房型实拍图尚未取得可用授权；酒店对比页另行展示已标注的周边环境 / 建筑实景。",
+      "why": "IHG 官方页面明确面海并有无边际海景室外泳池；靠近拱北 / 珠海站，适合把后续赴港衔接放在优先位置的方案。",
+      "watchouts": [
+        "指定日期房价与退订规则未核实；目前未预订。",
+        "酒店及房型实拍图待官方授权补充，不用库存图冒充。"
+      ],
+      "hours": {
+        "text": "入住 / 退房时间以酒店预订确认单为准。",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "没有查到可用于公布的官方前台 / 入住时间。",
+        "sourceIds": []
+      },
+      "cost": {
+        "text": "指定日期房价待核实",
+        "status": "pending",
+        "amountMin": null,
+        "amountMax": null,
+        "currency": "CNY",
+        "note": "日期未确认，未查询实时房价。"
+      },
+      "suggestedStayMinutes": 0,
+      "bookingRequired": "required",
+      "tags": [
+        "住宿候选",
+        "酒店"
+      ],
+      "sources": [
+        {
+          "id": "ic-official",
+          "title": "InterContinental Zhuhai — Hotel Detail",
+          "publisher": "IHG Hotels & Resorts",
+          "type": "official",
+          "url": "https://www.ihg.com.cn/intercontinental/hotels/cn/zh/zhuhai/zuhzh/hoteldetail",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "ic-room",
+          "title": "珠海仁恒洲际酒店 — 房型与面积",
+          "publisher": "携程旅行",
+          "type": "secondary",
+          "url": "https://hotels.ctrip.com/hotels/25212373.html",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-hotel-intercontinental",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2216657&mlon=113.5535491#map=18/22.2216657/113.5535491",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "hotel-yijingwan",
+      "name": "珠海怡景湾大酒店（候选）",
+      "englishName": "Harbor View Hotel Zhuhai",
+      "layer": "stay",
+      "category": "hotel",
+      "coordinates": {
+        "lat": 22.2556125,
+        "lng": 113.5851175,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区吉大情侣中路47号（海滨泳场对面）",
+      "addressStatus": "secondary",
+      "addressNote": "酒店候选位置来自 OSM；仅用于比较地理关系，尚未选定或预订。",
+      "photo": null,
+      "photoNote": "酒店及房型实拍图尚未取得可用授权；酒店对比页另行展示已标注的周边环境 / 建筑实景。",
+      "why": "正对海滨泳场，步行去爱情邮局、香炉湾和珠海渔女最顺；适合把“每天走回海边”放在第一位的方案。",
+      "watchouts": [
+        "指定日期房价与退订规则未核实；目前未预订。",
+        "酒店及房型实拍图待官方授权补充，不用库存图冒充。"
+      ],
+      "hours": {
+        "text": "入住 / 退房时间以酒店预订确认单为准。",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "没有查到可用于公布的官方前台 / 入住时间。",
+        "sourceIds": []
+      },
+      "cost": {
+        "text": "指定日期房价待核实",
+        "status": "pending",
+        "amountMin": null,
+        "amountMax": null,
+        "currency": "CNY",
+        "note": "日期未确认，未查询实时房价。"
+      },
+      "suggestedStayMinutes": 0,
+      "bookingRequired": "required",
+      "tags": [
+        "住宿候选",
+        "酒店"
+      ],
+      "sources": [
+        {
+          "id": "yijingwan-wingon",
+          "title": "珠海怡景灣大酒店 — 房型与地址",
+          "publisher": "永安旅游",
+          "type": "secondary",
+          "url": "https://www.wingontravel.com/hotel/detail?HotelID=371230",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-hotel-yijingwan",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2556125&mlon=113.5851175#map=18/22.2556125/113.5851175",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
     }
   ]
 }

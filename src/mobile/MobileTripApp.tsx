@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowUpRight,
+  BedDouble,
   Bookmark,
   BookmarkCheck,
   CalendarRange,
@@ -11,6 +12,7 @@ import {
   ChevronRight,
   Compass,
   Database,
+  Columns3,
   Ellipsis,
   ExternalLink,
   Footprints,
@@ -18,11 +20,13 @@ import {
   Info,
   Map as MapIcon,
   MapPin,
+  ListChecks,
   Navigation,
   Route,
   SlidersHorizontal,
   Sparkles,
   SunMoon,
+  WalletCards,
 } from "lucide-react";
 import { Brand } from "../components/Brand";
 import { Modal } from "../components/Modal";
@@ -77,6 +81,7 @@ interface MobileTripAppProps {
   initialTab?: MobileTab;
   initialDate?: string;
   executionClock?: ExecutionClock | null;
+  onEditItinerary?: () => void;
 }
 
 const DAY_TABS: { id: MobileTab; label: string; icon: typeof Compass }[] = [
@@ -697,16 +702,49 @@ function MoreView({
   trip,
   bundle,
   onOpenSources,
+  onEditItinerary,
 }: {
   trip: TripSummary;
   bundle: TripBundle;
   onOpenSources: () => void;
+  onEditItinerary?: () => void;
 }) {
   return (
     <div className="m-more">
       <p className="eyebrow">MORE</p>
       <h1>更多</h1>
       <p className="m-more__lead">这是 Atlas 的第一阶段设计预览。当前只围绕“行程、地图、执行”三段体验。</p>
+
+      <div className="m-more__group">
+        <span className="eyebrow">PLAN DEEPER</span>
+        <Link to={`/trips/${trip.slug}/alternatives`} className="m-more-row">
+          <span className="m-more-row__icon"><Columns3 size={18} strokeWidth={1.7} aria-hidden /></span>
+          <span><strong>候选方案对比</strong><small>三套路线 · 可调权重 · 地图切换</small></span>
+          <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
+        </Link>
+        <Link to={`/trips/${trip.slug}/hotels`} className="m-more-row">
+          <span className="m-more-row__icon"><BedDouble size={18} strokeWidth={1.7} aria-hidden /></span>
+          <span><strong>住宿对比</strong><small>三家真实候选 · 海岸线位置</small></span>
+          <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
+        </Link>
+        <Link to={`/trips/${trip.slug}/budget`} className="m-more-row">
+          <span className="m-more-row__icon"><WalletCards size={18} strokeWidth={1.7} aria-hidden /></span>
+          <span><strong>预算管理</strong><small>预计 / 已预订 / 实际，分类与试算</small></span>
+          <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
+        </Link>
+        <Link to={`/trips/${trip.slug}/checklist`} className="m-more-row">
+          <span className="m-more-row__icon"><ListChecks size={18} strokeWidth={1.7} aria-hidden /></span>
+          <span><strong>行前准备清单</strong><small>10 类待办 · 截止日 · 进度</small></span>
+          <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
+        </Link>
+        {onEditItinerary && (
+          <button type="button" className="m-more-row" onClick={onEditItinerary}>
+            <span className="m-more-row__icon"><SlidersHorizontal size={18} strokeWidth={1.7} aria-hidden /></span>
+            <span><strong>本机调整行程时间</strong><small>改时间并自动检查路线缓冲 · 不改仓库</small></span>
+            <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
+          </button>
+        )}
+      </div>
 
       <div className="m-more__group">
         <span className="eyebrow">TRIP</span>
@@ -756,6 +794,7 @@ export function MobileTripApp({
   initialTab = "overview",
   initialDate,
   executionClock = null,
+  onEditItinerary,
 }: MobileTripAppProps) {
   const [tab, setTab] = useState<MobileTab>(initialTab);
   const initialDayDate =
@@ -850,7 +889,14 @@ export function MobileTripApp({
       />
     );
   } else {
-    body = <MoreView trip={trip} bundle={bundle} onOpenSources={() => setSourcesOpen(true)} />;
+    body = (
+      <MoreView
+        trip={trip}
+        bundle={bundle}
+        onOpenSources={() => setSourcesOpen(true)}
+        onEditItinerary={onEditItinerary}
+      />
+    );
   }
 
   return (

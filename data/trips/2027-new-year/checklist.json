@@ -2,13 +2,13 @@
   "schemaVersion": "1.0.0",
   "tripId": "2027-new-year",
   "updatedAt": "2026-12-26",
-  "note": "轻量执行待办，供移动端预览；完整行前清单将在设计方向确认后展开。",
+  "note": "完整行前清单（本机勾选）+ 手机执行页的今日待办。所有项均为公开规划内容，不含证件号、订单号或私人联系方式。",
   "items": [
     {
       "id": "brief-hotel",
       "category": "stay",
       "title": "筛选并确认住宿片区（优先吉大—香洲）",
-      "due": "2026-12-15",
+      "due": "2026-12-28",
       "priority": "high",
       "status": "open",
       "note": "不偏僻，夜间有餐饮；具体酒店未选。"
@@ -17,19 +17,28 @@
       "id": "brief-rail",
       "category": "transport",
       "title": "确认广州／唐家湾 → 珠海的到达时间",
-      "due": "2026-12-18",
+      "due": "2026-12-28",
       "priority": "high",
       "status": "open",
       "note": "车次与票价以铁路 12306 为准。"
     },
     {
       "id": "brief-nye",
-      "category": "event",
+      "category": "attraction",
       "title": "从官方渠道核实跨年夜活动",
       "due": "2026-12-27",
       "priority": "high",
       "status": "open",
       "note": "目前没有写入倒计时、烟花或演出。"
+    },
+    {
+      "id": "brief-attraction",
+      "category": "attraction",
+      "title": "核实珠海博物馆、景山索道当日运营与预约",
+      "due": "2026-12-29",
+      "priority": "medium",
+      "status": "open",
+      "note": "博物馆个人免预约，但仍核对节假日公告；索道看官方小程序。"
     },
     {
       "id": "brief-dinner",
@@ -41,6 +50,24 @@
       "note": "餐厅未定，别把预估当报价。"
     },
     {
+      "id": "brief-packing",
+      "category": "packing",
+      "title": "准备防风外套、步行鞋与充电宝",
+      "due": "2026-12-30",
+      "priority": "medium",
+      "status": "open",
+      "note": "12 月底海边风大体感偏冷；步行路段不少。"
+    },
+    {
+      "id": "brief-network",
+      "category": "network-payment",
+      "title": "确认手机电量、支付方式与离线预览",
+      "due": "2026-12-30",
+      "priority": "medium",
+      "status": "open",
+      "note": "保存离线核心行程；不存证件与订单号。"
+    },
+    {
       "id": "brief-weather",
       "category": "weather",
       "title": "出发前 48 小时查看天气和海风",
@@ -48,6 +75,24 @@
       "priority": "medium",
       "status": "open",
       "note": "如风大，按备用方案改室内。"
+    },
+    {
+      "id": "brief-emergency",
+      "category": "emergency",
+      "title": "保存 110 / 120 与住宿前台联系方式",
+      "due": "2026-12-30",
+      "priority": "medium",
+      "status": "open",
+      "note": "住宿确认后补前台电话；不写入任何私人号码。"
+    },
+    {
+      "id": "brief-backup",
+      "category": "backup",
+      "title": "确认大风 / 下雨的室内备用与返程备选",
+      "due": "2026-12-30",
+      "priority": "medium",
+      "status": "open",
+      "note": "海韵城、珠海博物馆可作为室内替代；船班 / 车次另查。"
     },
     {
       "id": "brief-hk",

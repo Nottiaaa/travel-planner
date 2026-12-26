@@ -5,8 +5,8 @@ Editorial Atlas — 高级旅行杂志的视觉、真实地图的交互、专业
 
 [在线访问](https://nottiaaa.github.io/travel-planner/) · [在线 Design System](https://nottiaaa.github.io/travel-planner/#/design) · [GitHub 仓库](https://github.com/Nottiaaa/travel-planner)
 
-> **当前里程碑（2026-12-26）：第一阶段设计确认稿，等待视觉方向确认。**  
-> 按补充规范，本轮先完成 Design System、旅行项目首页、地图与每日行程工作台、手机端执行页，并用真实浏览器截图供确认。住宿横向比较、预算模块、候选方案对比、完整行前清单与行程编辑等，会在视觉方向确认后继续扩展，因此这里不把它们标成“已完成”。
+> **当前状态（2026-12-26）：Editorial Atlas 视觉方向已由用户确认，Phase 1 功能扩展已上线。**  
+> 首轮三张核心页面与 Design System 保持不变；随后在同一仓库补齐住宿横向比较、预算、候选方案、完整行前清单，以及本机时间编辑与 JSON 交换。
 
 ![旅行项目首页](docs/screenshots/home-desktop.png)
 
@@ -15,13 +15,18 @@ Editorial Atlas — 高级旅行杂志的视觉、真实地图的交互、专业
 - **Atlas 品牌与 Design System**：暖纸底 `#F7F6F2`、森林绿 `#29483C`、鼠尾草 `#A8B5A2`、陶土强调 `#C98C6B`；DM Serif Display + Inter + Noto Sans SC 字体全部自托管；8px 间距体系；统一状态、按钮、输入、抽屉、地图钉与路线语言。
 - **旅行项目首页**：编辑式摄影 Hero、当前待决策、旅行档案列表、风险提醒、重要来源入口；支持在浏览器本地新建 / 编辑 / 归档 / 恢复旅行。
 - **地图与每日行程工作台**：可拖拽三栏、可折叠导航、真实 OpenStreetMap 地图、Leaflet 缩放拖动、Supercluster 聚合、分类图层、编号地图钉、三日路线、时间轴 ↔ 地图双向联动、地点详情抽屉、地图全屏。
+- **住宿对比**：三家真实候选酒店（珠海新骏景万豪、珠海仁恒洲际、珠海怡景湾），横向矩阵 + 详情 + 真实位置地图；房型面积、景观、设施、交通、夜间服务、退订等逐项标明来源状态。**指定日期房价未核实、未预订；酒店 / 房型实拍图未取得授权，使用明确标注的周边环境 / 建筑照片，不用库存图冒充。**
+- **预算**：区分预计 ／ 已预订 ／ 实际；分类分布、预算行、人均 / 日均、预算上限本地试算；已预订 / 实际暂时为空，不编记录。已知预留 **¥1,830–¥2,990 / 2 人**（仅估算，未计待核实项）。
+- **候选方案**：A 海岸线慢行 / B 三日慢居 / C 轻装跨年，三套可切换路线；6 个权重滑杆实时重排，比较交通、有效游玩、自由时间、住宿片区、优缺点 / 风险 / 待核实；可标为本机首选（不改仓库）。
+- **行前清单**：10 个类别、11 项可勾选任务、截止日期、重要度、进度环与筛选；「今日待办」另在手机执行页。
+- **本机编辑与 JSON 交换**：工作台 / 手机「更多」可打开本机时间编辑器；修改开始 / 结束时间，自动按真实路线时长检查缓冲，冲突时不允许保存；改动只存 `localStorage`，工作台与执行页会使用，可一键恢复仓库草案；可导出 / 导入当前行程 JSON，不改仓库。
 - **真实路线，不是直线示意图**：9 段步行 / 打车路径由 FOSSGIS OSRM 路网服务计算并静态保存。未核实的公交、地铁、铁路、轮渡没有画成路线；跨年活动、酒店、班次、票价均未虚构。
 - **手机端执行模式**：当前活动、下一站、倒计时、下一站地址、一键高德导航、今日交通与住宿信息、今日待办、附近备用、临时调整入口；五个底部页签（总览 / 行程 / 地图 / 收藏 / 更多）均可用。
 - **设计细节**：手机端为独立交互（不是桌面缩小版）；移动端安全区；底部抽屉；浅色 / 深色主题；重点操作在拇指区；地图与时间轴共享选中状态。
 - **离线核心**：首次在线加载后，Service Worker 缓存应用壳、字体、照片与已打包的 JSON 行程；离线仍可查看当前 / 下一站、地址、时间与待办。离线不含瓦片或外部导航。
-- **数据与校验**：6 份 JSON Schema、AJV 校验器、跨文件语义校验（路线连续性、地点存在、时间缓冲、ID 唯一、图片文件、来源引用）；`npm run validate` 通过。
+- **数据与校验**：9 份 JSON Schema、AJV 校验器、跨文件语义校验（路线连续性、地点存在、时间缓冲、ID 唯一、图片文件、来源引用、酒店 / 预算 / 方案一致性）；`npm run validate` 通过（14 个地点、9 段路线、3 家酒店、9 个预算行、3 套方案、11 项清单）。
 - **来源透明**：每个地点的详情里可以查看来源、查阅日期、待核实状态、图片作者与 CC 许可；全局「数据与来源」对话框列出 OSM、OSRM、字体与图片授权。
-- **真实浏览器测试**：9 条 Playwright 测试通过，覆盖桌面 / 手机、真实地图瓦片与缩放拖动、地图时间轴联动、图层 / 日期切换、全屏、面板拖拽、本地旅行管理、主题持久化、离线与手机五页签。
+- **真实浏览器测试**：15 条 Playwright 测试通过，覆盖桌面 / 手机、真实地图瓦片与缩放拖动、地图时间轴联动、图层 / 日期切换、全屏、面板拖拽、本地旅行管理、主题持久化、离线、手机五页签，以及新增的住宿 / 预算 / 候选方案 / 清单 / 本机时间编辑。
 
 ### 核心截图
 
@@ -30,6 +35,10 @@ Editorial Atlas — 高级旅行杂志的视觉、真实地图的交互、专业
 | 旅行项目首页 | [home-desktop.png](docs/screenshots/home-desktop.png) · [完整首页](docs/screenshots/home-desktop-full.png) · [手机首页](docs/screenshots/home-mobile.png) |
 | 地图与每日行程工作台 | [workbench-desktop.png](docs/screenshots/workbench-desktop.png) · [地点详情抽屉](docs/screenshots/workbench-place-detail.png) |
 | 手机端旅行执行页 | [execution-mobile.png](docs/screenshots/execution-mobile.png) · [手机地图](docs/screenshots/execution-mobile-map.png) · [手机行程](docs/screenshots/execution-mobile-itinerary.png) |
+| 住宿对比 | [hotels-desktop.png](docs/screenshots/hotels-desktop.png) · [酒店详情与地图](docs/screenshots/hotels-detail.png) |
+| 预算 | [budget-desktop.png](docs/screenshots/budget-desktop.png) |
+| 候选方案 | [alternatives-desktop.png](docs/screenshots/alternatives-desktop.png) · [方案详情与路线](docs/screenshots/alternatives-detail.png) |
+| 行前清单 | [checklist-desktop.png](docs/screenshots/checklist-desktop.png) |
 | Design System | [design-system-desktop.png](docs/screenshots/design-system-desktop.png) · [完整 Design System](docs/screenshots/design-system-desktop-full.png) |
 
 截图说明与复现方式见 [docs/screenshots/README.md](docs/screenshots/README.md)。手机截图用演示时钟 **2026-12-31 17:20（北京时间）** 展示执行状态；实际旅行日期内自动使用当前时间。演练预览 URL 示例：
@@ -58,16 +67,18 @@ npm run screenshots
 
 1. **首页** 查看当前旅行、四个待确认决策与三个重要风险；点「新建旅行」可在本机创建另一趟旅行。
 2. 点 **打开规划工作台** 进入三栏地图与行程。点时间轴卡片，右侧地图飞到地点并打开详情；点地图钉，时间轴也会选中对应节点。
-3. 在工作台切换 DAY 01 / 02 / 03：「交通、停留、留白、餐饮预留」会按当天数据重新计算；路线与地图钉同步变化。上方图层按钮能筛选「全部 / 景点 / 沙滩 / 餐饮 / 交通 / 住宿（0，明示未建立）」。
+3. 在工作台切换 DAY 01 / 02 / 03：「交通、停留、留白、餐饮预留」会按当天数据重新计算；路线与地图钉同步变化。上方图层按钮能筛选「全部 / 景点 / 沙滩 / 餐饮 / 交通 / 住宿（3 家酒店候选）」。
 4. 点地图右上角全屏按钮可把地图铺满窗口，`Esc` 退出；拖动面板之间的竖线可调整宽度；侧栏左上角按钮可折叠。
 5. 点「执行预览」打开手机执行页。不指定预览参数时，只有旅行日期内才显示实时执行状态；未到日期会展示「执行模式尚未开始」，可按演示时钟预览。
 6. 手机端底部页签：**总览**（此刻 / 下一站）、**行程**（逐日时间轴）、**地图**（真实地图 + 底部详情抽屉）、**收藏**（本机）、**更多**（来源、工作台、设计系统、主题）。
+7. 左侧「深入规划」或顶部模块导航进入：**候选方案**（拖动权重、换方案 / 日期看地图路线）、**住宿对比**（点击酒店名 / 地图钉联动详情）、**预算管理**（输入本机试算上限）、**行前清单**（勾选、筛选、看进度）。
+8. 工作台顶部「本机编辑」或手机「更多 → 本机调整行程时间」：编辑每日时间并检查路线缓冲；可下载 / 导入行程 JSON、或「恢复仓库草案」。本地时间调整会同时作用于工作台与执行预览；不影响仓库与 GitHub。
 
 ### 本地修改 vs GitHub 数据 vs 云端同步
 
 | 层 | 作用 | 是否自动同步 | 现在的状态 |
 | --- | --- | --- | --- |
-| 浏览器本地 | 新建 / 编辑 / 归档旅行摘要；收藏；完成今日待办；主题 | 否 | **已实现**，存在 `localStorage` |
+| 浏览器本地 | 新建 / 编辑 / 归档旅行摘要；收藏；今日待办 / 行前清单；预算上限试算；方案权重与首选；本机行程时间编辑；主题 | 否 | **已实现**，存在 `localStorage` |
 | GitHub JSON + Pages | 行程、地点、路线、来源等结构化数据 | 推送后经 Actions 校验、构建、部署 | **已实现** |
 | 云端同步 | 账号、多人协作、跨设备更新 | 需要后端与权限模型 | **未实现**（Phase 3），不会假装存在 |
 
@@ -105,19 +116,22 @@ data/
 ├── trips.json                         # 旅行索引（首页）
 └── trips/2027-new-year/
     ├── overview.json                  # 需求、日期状态、待决策、风险
-    ├── places.json                    # 11 个地点：坐标、照片、理由、注意点、来源
+    ├── places.json                    # 14 个地点（11 行程 + 3 家住宿候选）：坐标、照片、理由、来源
     ├── routes.json                    # 9 段 FOSSGIS OSRM 路线（含几何）
     ├── itinerary.json                 # 3 天草案：时间、费用估算、预约状态
-    └── checklist.json                 # 行前待办 + 执行日待办
-schemas/                               # 6 份 JSON Schema（draft 2020-12）
+    ├── checklist.json                 # 11 项行前清单 + 执行日待办
+    ├── hotels.json                    # 3 家真实候选酒店（价格 / 房态 / 实拍图待核实）
+    ├── budget.json                    # 9 个预算行：预计 / 已预订 / 实际与 7 类
+    └── alternatives.json              # 3 套方案 + 6 个评分维度与默认权重
+schemas/                               # 9 份 JSON Schema（draft 2020-12）
 scripts/validate-data.mjs              # AJV + 语义检查
 scripts/fetch-routes.mjs               # 维护时刷新真实路线
 src/
-├── pages/                             # Home / Workbench / Execution / Design System
+├── pages/                             # Home / Workbench / Execution / Hotels / Budget / Alternatives / Checklist / Design System
 ├── map/                               # MapCanvas / MapSurface / PlaceDetailCard / 地图钉
 ├── mobile/                            # 手机端 5 页签执行 / 规划应用
 ├── components/                        # Brand、Modal、表单、来源对话框…
-├── lib/                               # 数据加载、时间计算、坐标转换、主题、本地存储
+├── lib/                               # 数据加载、时间 / 预算 / 方案计算、坐标转换、本地存储、本机时间覆盖
 ├── styles/                            # Design tokens 与各页面样式
 └── assets/fonts/                      # 自托管字体（112 个 woff2 + OFL 许可）
 docs/                                  # 架构、设计、研究、测试与截图
@@ -151,18 +165,21 @@ public/                                # 真实照片、封面、favicon、Servi
 ## 测试与结果
 
 ```text
-npm run validate   → 6 schemas, 1 trip, 0 errors, 0 warnings
-npm run test:e2e   → 9 passed (Chrome via Playwright, desktop + 390×844 mobile)
+npm run validate   → 9 schemas, 1 trip, 0 errors, 0 warnings
+npm run test:e2e   → 15 passed (Chrome via Playwright, desktop + 390×844 mobile)
 ```
 
-已覆盖：首页与来源对话框；本地新建 / 编辑 / 归档 / 恢复；真实地图瓦片加载、OSRM 折线数量、日期切换；时间轴 ↔ 地图钉双向选中；图层筛选与住宿空状态；Leaflet 缩放与拖动；地图全屏及 Esc；三栏拖拽调宽；高德 / Google Maps 链接与坐标转换；主题持久化；手机执行视图当前 / 下一站、倒计时、一键导航、待办持久化与五页签；手机地图抽屉；收藏 / 来源；手机规划视图重排；离线 Service Worker。详细记录见 [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
+已覆盖：首页与来源对话框；本地新建 / 编辑 / 归档 / 恢复；真实地图瓦片加载、OSRM 折线数量、日期切换；时间轴 ↔ 地图钉双向选中；图层筛选与住宿 / 景点等图层；Leaflet 缩放与拖动；地图全屏及 Esc；三栏拖拽调宽；高德 / Google Maps 链接与坐标转换；主题持久化；手机执行视图当前 / 下一站、倒计时、一键导航、待办持久化与五页签；手机地图抽屉；收藏 / 来源；手机规划视图重排；离线 Service Worker；住宿对比切换与官方 / OTA 链接；预算上限本地试算与三类账本；方案权重重排、日切换路线、本机首选；清单勾选与持久化；本机时间编辑缓冲校验、JSON 下载 / 导入与恢复；新模块在 390px 下不横向溢出。详细记录见 [docs/TEST_REPORT.md](docs/TEST_REPORT.md)。
 
 **未验证 / 已知限制（不要忽略）：**
 
 - 本阶段只有 2027 跨年这一趟正式数据。新建的本地旅行若未按 AGENTS.md 补齐结构化 JSON，只能显示明确的空状态，不会有假行程。
 - 只在本机 macOS + Chrome（headless）+ 390×844 模拟视口验证；未做真机 iOS Safari / Android Chrome、弱网、中国大陆网络与屏幕阅读器实测。
-- 未做酒店 / 预算 / 候选方案 / 完整清单 / 拖拽排序与时间编辑；这些按「先确认视觉，再扩展」推迟。原有 `budget.json` / `hotels.json` / `alternatives.json` 还没有建立，避免用空壳或虚构数据充数。
-- JSON 导入 / 导出按钮、自动冲突重排、正式方案锁定、实时天气、交通信息更新、云同步 / 多人协作、AI 调研接口、旅行相册均为后续阶段。
+- 酒店指定日期价格、房态与退订规则仍待核实；没有预订；酒店 / 房型实拍图未取得授权，仅使用标注清楚的周边环境 / 建筑照片。所选酒店和房价尚未由用户确认。
+- 预算只有“预计”行有估算；已预订 / 实际消费记录为空，也没有在浏览器里新增账目行的表单；预算上限只能在本机试算（不改 `budget.json`）。多币种字段已留但未接汇率换算。
+- 候选方案的评分是 AI 初评，不是客观测量；“本机首选”只是偏好记录，**不会**把方案转成正式计划或改写仓库。两晚住宿的房价、跨年活动、索道与班次仍未核实；三套方案共用同一预算预留，未按方案单独核价。
+- 本机时间编辑只支持**修改时间**；调整顺序、增删节点、跨天移动、多人协同与正式方案锁定尚未实现。导入 / 导出限行程 JSON（编辑器），不是完整旅行 bundle 导入；移动端编辑入口在「更多 → 本机调整行程时间」。
+- 自动冲突重排、实时天气、交通信息更新、云同步 / 多人协作、AI 调研接口、旅行相册均为后续阶段。
 - OSM 底图和 FOSSGIS 路由均是公共 / 无 SLA 服务；见上文使用限制。实时路况、公交地铁、铁路、轮渡的真实路线数据未接入。
 - 所有营业时间、价格、开放安排与交通信息均需出发前在官方渠道复核；数据当前核实日期为 2026-12-26。
 

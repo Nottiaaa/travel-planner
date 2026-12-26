@@ -1,7 +1,7 @@
 # Atlas 架构与地图技术方案
 
 更新：2026-12-26  
-适用版本：v0.1.0 · 第一阶段设计里程碑（等待视觉确认）
+适用版本：v0.1.0 · 视觉方向已确认，Phase 1 功能扩展
 
 ## 1. 结论摘要
 
@@ -78,7 +78,7 @@ src/
 
 ## 4. 数据模型
 
-`data/trips.json` 只存首页摘要。每趟有结构数据的旅行放 `data/trips/<slug>/` 下五个文件：
+`data/trips.json` 只存首页摘要。每趟有结构数据的旅行放 `data/trips/<slug>/` 下八个文件：
 
 | 文件 | 核心内容 | 读取方 |
 | --- | --- | --- |
@@ -87,8 +87,11 @@ src/
 | `routes.json` | 每段 `from/to/day/mode/profile/status`、真实几何、`distanceMeters/durationMinutes`、via、provider、说明 | 地图 polyline、时间轴 connector、统计、校验 |
 | `itinerary.json` | `draft/confirmed`、逐日主题 / 颜色 / reminders、items（start/end、placeId、cost、预约状态、incomingRouteId、backup） | 工作台、手机执行 / 行程、统计 |
 | `checklist.json` | `items` 行前待办与 `dayTasks` 执行日待办 | 手机今日待办；校验日期 |
+| `hotels.json` | 候选酒店（真实 `placeId`、房型 / 设施 / 交通 / 价格 / 退订 / 预订状态 / 来源 / 周边照） | 住宿对比页、酒店地图、方案详情、来源对话框 |
+| `budget.json` | 7 个分类、9 个预算行、预计 / 已预订 / 实际 `kind`、`cap` | 预算页、方案预算引用 |
+| `alternatives.json` | 6 个评分维度、默认权重、A/B/C 的日配方（`itemIds`）、优缺点 / 风险 / 待核实 | 候选方案页、权重计算、本机首选 |
 
-6 份 Schema：`schemas/{trips,overview,places,routes,itinerary,checklist}.schema.json`。  
+9 份 Schema：`schemas/{trips,overview,places,routes,itinerary,checklist,hotels,budget,alternatives}.schema.json`。  
 字段与扩展步骤详见 [DATA_MODEL.md](DATA_MODEL.md)。
 
 ### 关键不变量（`scripts/validate-data.mjs` 强制或检查）
@@ -99,6 +102,9 @@ src/
 - `calculated` 路线必须有非空几何、正时长、provider query URL；`pending` 路线不得有几何。几何首尾点与地点偏差 >350m 给 warning；当前为 0 warnings。
 - `hours.sourceIds` 必须在本地点 `sources` 存在；图片文件必须存在于 `public/`；来源必须为 `uri`；日期为合法 ISO date。
 - dayTasks 日期必须出现在 itinerary；`overview.dates.start` 若存在必须在 itinerary 内。
+- `hotels.stayWindow` 与 `overview.dates` 一致，`nights` 正确；酒店 `placeId` 必须存在且 layer=`stay`；`sourceIds` 必须存在；`areaPhoto` 文件存在且有 credit；`price.status = pending` 时不得有金额，估算 / 确认价必须有有序 min/max 与 `checkedAt`。
+- `budget` 分类恰好 7 个；预计估算行必须有金额区间；待核实行不得有金额；`booked` / `actual` 只能是 `confirmed` 单一金额；`capStatus = undecided` 时 `cap = null`。
+- `alternatives` 六维评分与权重存在且默认权重总和 > 0；A/B/C 的 itemIds 必须存在且属于对应 base day；非首条保留节点必须能经真实路线从上一保留节点连上；`current` 方案覆盖所有 itinerary 日；`hotelIds` 必须存在于 hotels。
 - 全部通过后 shell 仍可执行 `tsc --noEmit && vite build`。
 
 ## 5. 地图实现
@@ -122,7 +128,7 @@ src/
 
 ### 5.3 聚合与地图钉
 
-- 数据每变化一次（day、筛选、选中状态）就清理 content layer 并重建。数据只有 11 个地点，重建成本可忽略；选中时重建也让 `is-selected` 图标统一，不需要额外 sync 状态。
+- 数据每变化一次（day、筛选、选中状态）就清理 content layer 并重建。数据只有 14 个地点（含 3 家酒店），重建成本可忽略；选中时重建也让 `is-selected` 图标统一，不需要额外 sync 状态。
 - 当天的 item 先得到 `stopIndex`；它们直接作为 marker 加到 layer（不参与 Supercluster）。其余地点装入 `Supercluster`，`radius: 48, maxZoom: 15, minPoints: 2`。
 - 视图 `moveend` / `zoomend` 时按当前视口 `getClusters(bbox, zoom)` 重绘探索 marker；簇 click → `getClusterExpansionZoom` → `flyTo`。
 - 编号钉 zIndexOffset 300（选中 1000），探索簇默认 0；这保证今日站点不被探索簇盖住。
@@ -143,7 +149,7 @@ src/
 - 详情抽屉 `position:absolute` 在地图 surface 内（`z-index:1100`），不是页面级路由。手机为底部 sheet，`max-height:82%`，内部滚动。
 - 抽屉打开时桌面把 Leaflet zoom / attribution 向右移到抽屉左侧；手机在 z-index 上覆盖 Leaflet control，避免 control 压到照片上图。
 - 打开图层筛选会关闭已打开的抽屉，避免弹层与抽屉互相遮挡。
-- 图层筛选规则：`layer !== "all"` 时只显示该 layer 的 places，并**收起路线**（activeDay 传 null），避免路线连接不可见站点误导；`stay` 图层 0 个 → 显示无数据空态（不虚构酒店），按钮可恢复“全部”。
+- 图层筛选规则：`layer !== "all"` 时只显示该 layer 的 places，并**收起路线**（activeDay 传 null），避免路线连接不可见站点误导；`stay` 图层现有 3 家真实酒店候选点位。若某图层为 0 个，显示无数据空态与恢复“全部”按钮，不用占位数据填满。
 - 全屏：Workbench root 加 `is-map-fullscreen`，隐藏 sidebar / main / resizer；grid 改为 1fr；`Esc` 退出。手机地图本身在全高 tab 里，不需要全屏模式。
 
 ### 5.6 路线刷新
@@ -204,20 +210,28 @@ src/
 
 ## 10. 测试与部署
 
-- `npm run validate`：AJV 6 schema + 语义检查；输出当前 3 天 11 地点 9 段、0 error 0 warning。
-- Playwright 9 条：见 [TEST_REPORT.md](TEST_REPORT.md)。 
+- `npm run validate`：AJV 9 schema + 语义检查；输出当前 3 天 14 地点 9 段、3 家酒店、9 个预算行、3 套方案、0 error 0 warning。
+- Playwright 15 条：见 [TEST_REPORT.md](TEST_REPORT.md)。 
 - `.github/workflows/deploy.yml`：Node 22（本机 Node 26）→ npm ci → validate → build → configure / upload / deploy Pages；`permissions: pages: write, id-token: write`；concurrency 保证只有一个部署。
 - 构建 base 是 `./`，用 HashRouter 后资源与深链在 `/travel-planner/` 子路径可用；失败时人工检查 Actions log。
 - 未在 CI 跑 Playwright（避免引入 Chrome / 运行时长）；本地用本机 Chrome。以后可在 CI 增加 `npx playwright install --with-deps chromium` 后运行。
 
-## 11. 后续扩展点（未做，等确认）
+## 11. 视觉确认后的 Phase 1 扩展（2026-12-26）
 
-1. **住宿**：`hotels.json` + schema；横向比较、真实位置钉与住宿图层（当前 stay 图层 0 是明确的空态）。
-2. **预算**：`budget.json`，区分预计 / 已预订 / 实际，多币种与分摊；用小型 SVG / CSS 图表；不要虚构价格。
-3. **候选方案**：`alternatives.json`，每个方案自己的 itinerary / routes；工作台切换方案，评分权重由用户调。
-4. **完整清单页**：目前只有手机今日待办与 checklist 数据；扩展为行前分类清单、截止日与进度。
-5. **行程编辑**：拖拽 / 改时间 / 增删节点；冲突与缓冲自动检测；目前时间轴只读。
-6. **JSON 导入 / 导出**：在浏览器导出 / 导入已校验 bundle；目前只读仓库数据，本地编辑仅摘要。
-7. Phase 2/3：实时天气、交通更新、账户 / 云同步、多人协作、AI 调研接口、相册。
+用户确认 Editorial Atlas 后新增四页与本机编辑：
+
+- `HotelsPage`：3 家真实候选用 **横向对比表**（位置 / 面积 / 景观 / 设施 / 交通 / 夜间 / 价格状态 / 退订 / 预订状态）+ 切换详情（周边 / 建筑照片明确标注非房型实拍）+ `MapCanvas` 仅显示酒店 3 点的真实位置；表头酒店名 / 切换器与地图选中联动。价格与房态保持 pending，不显示假数字；万豪 / IHG 官方链接与怡景湾的携程参考链接真实可达，OTA 明确标注为非官方（官方酒店站 2026-12-26 连接超时）。酒店地理信息另存入 `places.json` 的 3 个 layer=`stay` 地点，因此工作台的「住宿」图层自然有 3 个真实 marker。
+- `BudgetPage`：`summarizeBudget` 从 `budget.json` 计算预计 / 已预订 / 实际、分类分布（CSS 横向堆叠条，按区间中值归一）、7 类图例；预算上限只存本机 `atlas.budget.cap.v1.<slug>` 用于试算，不写入 `budget.json`。空 booked / actual 显示诚实空态。
+- `AlternativesPage`：`resolveAlternativeDays` 把 `alternatives.json` 的 itemIds 配方解析成 ItineraryDay（每个方案第一条不继承已删前驱的 incoming 路线）；`getAlternativeMetrics` 算交通 / 有效游玩 / 自由时间（标为 08:00–22:00 窗口，不是精确预测）；6 个权重滑杆 + `useStoredState` 实时重算 weighted score 与排名；切换方案 / 日期时 MapSurface 收到只包含该方案实际使用路线与节点的 bundle；本机首选只存 localStorage 并明确不等于正式计划。
+- `ChecklistPage`：10 个类别、11 项（数据来自 checklist.items），支持折叠、勾选、进度环、待办 / 全部 / 已完成筛选；勾选状态存 `atlas.checklist.v1.<slug>`，不影响仓库。
+- `ItineraryEditorDialog` + `useLocalItinerary`：**只改时间**的本机覆盖层。保存前 `validateItineraryDraft` 检查每站 end>start、相邻站点 gap ≥ 路线时长、节点顺序与 ID 与 base 一致；错误时禁用保存并列出原因。有效覆盖层存 `atlas.itinerary.local.v1.<slug>`。`WorkbenchPage` 与 `ExecutionPage` 合并覆盖层后使用；base 数据更新导致覆盖层失效时自动忽略。支持下载当前行程 JSON、导入同构行程 JSON（先校验再用）、恢复仓库草案。修改顺序 / 增删节点 / 正式锁定仍未实现。
+
+## 12. 尚未实现 / 下一步
+
+1. 正式方案转换：目前只有“本机首选”与时间覆盖；把选定方案写入 `itinerary.json`、`routes.json` 并经用户确认锁定正式计划，是下一步。
+2. 行程编辑：顺序调整、增删节点、跨天移动需要解决任意地点对的真实路线获取 / 缓存；当前只支持时间。
+3. 预算：已预订 / 实际消费的录入表单、多币种汇率换算；当前数据支持多币种，UI 仅按 CNY 汇总当前预留。
+4. 住宿：指定日期实时房价 / 房态、房型实拍图授权、真实预订状态更新；当前全部显式 pending / not_booked。
+5. Phase 2/3：实时天气、交通更新、账户 / 云同步、多人协作、AI 调研接口、相册。
 
 任何扩展都应复用本架构与数据不变量，不要另起一套与 JSON 脱节的假数据或假页面。

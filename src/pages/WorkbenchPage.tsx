@@ -11,6 +11,7 @@ import {
 import { Link, NavLink, useParams } from "react-router-dom";
 import {
   CarFront,
+  BedDouble,
   ChevronLeft,
   ChevronRight,
   Database,
@@ -18,21 +19,27 @@ import {
   House,
   Map as MapIcon,
   MapPin,
+  ListChecks,
   PanelLeftClose,
   PanelLeftOpen,
   Route,
   Smartphone,
   Sparkles,
+  WalletCards,
+  Columns3,
+  SlidersHorizontal,
 } from "lucide-react";
 import { Brand } from "../components/Brand";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { StatusBadge, badgeToneForTripStatus } from "../components/StatusBadge";
 import { SourcesDialog } from "../components/SourcesDialog";
+import { ItineraryEditorDialog } from "../components/ItineraryEditorDialog";
 import { MapSurface } from "../map/MapSurface";
 import { MobileTripApp } from "../mobile/MobileTripApp";
 import { assetUrl, getTripBundle } from "../lib/data";
 import { cx } from "../lib/cx";
 import { useFavorites, useTrips } from "../lib/store";
+import { useLocalItinerary } from "../lib/useLocalItinerary";
 import { useMediaQuery } from "../lib/useStoredState";
 import {
   bookingStatusLabels,
@@ -248,12 +255,25 @@ export function WorkbenchPage() {
   const { slug = "" } = useParams();
   const { trips } = useTrips();
   const trip = trips.find((item) => item.slug === slug) ?? null;
-  const bundle = getTripBundle(slug);
+  const baseBundle = getTripBundle(slug);
+  const localItinerary = useLocalItinerary(
+    slug,
+    baseBundle?.itinerary ?? null,
+    baseBundle?.routes.segments ?? [],
+  );
+  const bundle = useMemo(
+    () =>
+      baseBundle
+        ? { ...baseBundle, itinerary: localItinerary.itinerary ?? baseBundle.itinerary }
+        : null,
+    [baseBundle, localItinerary.itinerary],
+  );
   const isMobile = useMediaQuery("(max-width: 1099px)");
   const [activeDate, setActiveDate] = useState(() => bundle?.itinerary.days[0]?.date ?? "");
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
   const [mapFullscreen, setMapFullscreen] = useState(false);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
   const [navCollapsed, setNavCollapsed] = useState(false);
   const [navWidth, setNavWidth] = useState(() =>
     typeof window === "undefined" ? 242 : clamp(Math.round(window.innerWidth * 0.168), 226, 270),
@@ -363,15 +383,35 @@ export function WorkbenchPage() {
 
   if (!bundle) return <EmptyLocalTrip trip={trip} />;
 
+  const editorDialog = baseBundle ? (
+    <ItineraryEditorDialog
+      open={editOpen}
+      onClose={() => setEditOpen(false)}
+      slug={slug}
+      base={baseBundle.itinerary}
+      currentDays={localItinerary.days}
+      routes={baseBundle.routes.segments}
+      travelers={baseBundle.overview.travelers.count}
+      isCustom={localItinerary.isCustom}
+      defaultDate={activeDate}
+      onApply={localItinerary.applyDays}
+      onReset={localItinerary.clearLocalDays}
+    />
+  ) : null;
+
   if (isMobile) {
     return (
-      <MobileTripApp
-        trip={trip}
-        bundle={bundle}
-        mode="planning"
-        initialTab="itinerary"
-        initialDate={activeDate}
-      />
+      <>
+        <MobileTripApp
+          trip={trip}
+          bundle={bundle}
+          mode="planning"
+          initialTab="itinerary"
+          initialDate={activeDate}
+          onEditItinerary={() => setEditOpen(true)}
+        />
+        {editorDialog}
+      </>
     );
   }
 
@@ -438,6 +478,26 @@ export function WorkbenchPage() {
           >
             <Smartphone size={18} strokeWidth={1.7} aria-hidden />
             <span className="sidebar-label">执行预览</span>
+          </Link>
+        </nav>
+
+        <nav className="wb-sidebar__nav wb-sidebar__modules" aria-label="旅行规划模块">
+          <span className="eyebrow sidebar-label wb-sidebar__modules-label">深入规划</span>
+          <Link to={`/trips/${slug}/alternatives`} className="wb-nav-link wb-nav-link--sub" title="候选方案对比">
+            <Columns3 size={16} strokeWidth={1.7} aria-hidden />
+            <span className="sidebar-label">候选方案</span>
+          </Link>
+          <Link to={`/trips/${slug}/hotels`} className="wb-nav-link wb-nav-link--sub" title="住宿对比">
+            <BedDouble size={16} strokeWidth={1.7} aria-hidden />
+            <span className="sidebar-label">住宿对比</span>
+          </Link>
+          <Link to={`/trips/${slug}/budget`} className="wb-nav-link wb-nav-link--sub" title="预算管理">
+            <WalletCards size={16} strokeWidth={1.7} aria-hidden />
+            <span className="sidebar-label">预算管理</span>
+          </Link>
+          <Link to={`/trips/${slug}/checklist`} className="wb-nav-link wb-nav-link--sub" title="行前准备清单">
+            <ListChecks size={16} strokeWidth={1.7} aria-hidden />
+            <span className="sidebar-label">行前清单</span>
           </Link>
         </nav>
 
@@ -522,8 +582,13 @@ export function WorkbenchPage() {
             <span className="wb-topbar__slash" aria-hidden>/</span>
             <span className="wb-topbar__file">草案 A</span>
             <StatusBadge tone={badgeToneForTripStatus(trip.status)}>{tripStatusLabels[trip.status]}</StatusBadge>
+            {localItinerary.isCustom && <StatusBadge tone="warning">本机时间调整</StatusBadge>}
           </div>
           <div className="wb-topbar__right">
+            <button type="button" className="text-button wb-topbar__edit" onClick={() => setEditOpen(true)}>
+              <SlidersHorizontal size={14} strokeWidth={1.7} aria-hidden />
+              本机编辑
+            </button>
             <button type="button" className="text-button wb-topbar__source" onClick={() => setSourcesOpen(true)}>
               <Database size={14} strokeWidth={1.7} aria-hidden />
               数据与来源
@@ -654,6 +719,7 @@ export function WorkbenchPage() {
       </div>
 
       <SourcesDialog open={sourcesOpen} onClose={() => setSourcesOpen(false)} slug={slug} />
+      {editorDialog}
     </div>
   );
 }

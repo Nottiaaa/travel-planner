@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "1.0.0",
+  "tripId": "2027-new-year",
+  "updatedAt": "2026-12-26",
+  "stayWindow": {
+    "checkIn": "2026-12-31",
+    "checkOut": "2027-01-02",
+    "nights": 2,
+    "status": "proposed",
+    "note": "按 3 天 2 夜草案；日期尚未确认，因此没有查询指定日期的实时房价。"
+  },
+  "disclaimer": "价格、房态与退订政策均未核实，未预订。本页酒店是候选比较，不是推荐结论；酒店和房型实拍图待官方授权，周边环境 / 建筑照片已明确标注。",
+  "hotels": [
+    {
+      "id": "zhuhai-marriott",
+      "placeId": "hotel-marriott",
+      "name": "珠海新骏景万豪酒店",
+      "englishName": "Zhuhai Marriott Hotel",
+      "brand": "Marriott",
+      "tier": "upscale",
+      "area": "吉大 · 景山路",
+      "roomInfo": {
+        "text": "豪华大床房约 41㎡；甄选双床房约 44㎡（第三方页面，以酒店官方确认为准）",
+        "status": "secondary",
+        "sourceIds": [
+          "marriott-wingon"
+        ]
+      },
+      "view": {
+        "text": "海景或城景房型（具体以预订时房型为准）",
+        "status": "verified",
+        "sourceIds": [
+          "marriott-official"
+        ]
+      },
+      "facilities": {
+        "text": "室外泳池、健身房、免费停车、免费 Wi‑Fi、餐厅（官方房型页）",
+        "status": "verified",
+        "sourceIds": [
+          "marriott-official"
+        ]
+      },
+      "transit": {
+        "text": "位于吉大景山路，去景山公园、城市阳台、海滨公园是较顺的一侧；去日月贝或海滨泳场仍需短途打车。具体接驳与车程待核实。",
+        "status": "pending"
+      },
+      "nightlife": {
+        "text": "吉大城区，周边餐饮与商场夜间服务较集中；具体店铺与营业时段待核实。",
+        "status": "pending"
+      },
+      "price": {
+        "text": "指定日期房价待核实",
+        "min": null,
+        "max": null,
+        "currency": "CNY",
+        "status": "pending",
+        "checkedAt": null,
+        "note": "日期未确认，未引用任何过期促销或 OTA 抓取价。"
+      },
+      "cancellation": {
+        "text": "退订规则待核实",
+        "status": "pending",
+        "note": "不同房价计划规则不同，以官方预订页为准。"
+      },
+      "booking": {
+        "url": "https://www.marriott.com/en-us/hotels/zuhmc-zhuhai-marriott-hotel/rooms/",
+        "label": "万豪官方房型页",
+        "type": "official"
+      },
+      "reservationStatus": "not_booked",
+      "pros": [
+        "吉大中心位置，去景山公园 / 城市阳台 / 海滨公园方向较顺",
+        "官方页面有室外泳池、健身房与免费停车，舒适度较好",
+        "官方直订入口与品牌服务体系明确"
+      ],
+      "cons": [
+        "指定日期价格未核实，预算可能高于中档选择",
+        "到海滨泳场、爱情邮局仍需短途打车",
+        "房型 / 朝向与高楼层需在预订时确认"
+      ],
+      "bestFor": "想住得舒服、以吉大为活动中心，同时保留短途打车去海边的方案。",
+      "areaPhoto": {
+        "src": "images/hotels/marriott-area.webp",
+        "alt": "吉大街区九洲城一带的广场与街景",
+        "credit": {
+          "author": "ufoismey3k",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%90%89%E5%A4%A7%EF%BC%88%E4%B9%9D%E6%B4%B2%E5%9F%8E%EF%BC%89_-_panoramio.jpg"
+        },
+        "label": "周边环境 · 吉大街区（九洲城一带），非酒店 / 房型实拍"
+      },
+      "sources": [
+        {
+          "id": "marriott-official",
+          "title": "Rooms & Suites | Zhuhai Marriott Hotel",
+          "publisher": "Marriott International",
+          "type": "official",
+          "url": "https://www.marriott.com/en-us/hotels/zuhmc-zhuhai-marriott-hotel/rooms/",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "marriott-wingon",
+          "title": "珠海新駿景萬豪酒店 — 房型与地址",
+          "publisher": "永安旅游",
+          "type": "secondary",
+          "url": "https://www.wingontravel.com/hotel/detail?CityID=31&HotelID=3742268",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-hotel-marriott",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2597653&mlon=113.5717489#map=18/22.2597653/113.5717489",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "intercontinental-zhuhai",
+      "placeId": "hotel-intercontinental",
+      "name": "珠海仁恒洲际酒店",
+      "englishName": "InterContinental Zhuhai",
+      "brand": "IHG",
+      "tier": "premium",
+      "area": "拱北 · 情侣南路",
+      "roomInfo": {
+        "text": "经典房约 45㎡，另有约 60㎡ 等房型（第三方页面，以预订时为准）",
+        "status": "secondary",
+        "sourceIds": [
+          "ic-room"
+        ]
+      },
+      "view": {
+        "text": "官方页面写明面朝大海，可远眺香港、近观澳门；具体房型海景 / 城景以预订时为准。",
+        "status": "verified",
+        "sourceIds": [
+          "ic-official"
+        ]
+      },
+      "facilities": {
+        "text": "无边际海景室外泳池；官方页面写明面海景观。其他设施未在本次核对范围内。",
+        "status": "secondary",
+        "sourceIds": [
+          "ic-official"
+        ]
+      },
+      "transit": {
+        "text": "位于情侣南路 1 号，靠近拱北口岸 / 珠海站，后续赴港衔接相对方便；但离本次主要海岸动线（爱情邮局—日月贝）较远，Day 01 需要更长打车。",
+        "status": "pending"
+      },
+      "nightlife": {
+        "text": "拱北城区夜间餐饮选择较多，但夜间往返主要海岸行程更远；具体店铺与营业时段待核实。",
+        "status": "pending"
+      },
+      "price": {
+        "text": "指定日期房价待核实",
+        "min": null,
+        "max": null,
+        "currency": "CNY",
+        "status": "pending",
+        "checkedAt": null,
+        "note": "未查指定日期房价，也没有引用 OTA 促销价。"
+      },
+      "cancellation": {
+        "text": "退订规则待核实",
+        "status": "pending",
+        "note": "各价格计划不同，以 IHG 官方预订页为准。"
+      },
+      "booking": {
+        "url": "https://www.ihg.com.cn/intercontinental/hotels/cn/zh/zhuhai/zuhzh/hoteldetail",
+        "label": "IHG 官方酒店页",
+        "type": "official"
+      },
+      "reservationStatus": "not_booked",
+      "pros": [
+        "官方页面明确面海，有无边际海景室外泳池",
+        "离拱北口岸 / 珠海站较近，对“后续赴港”更友好",
+        "房型面积普遍约 45㎡（第三方参考）"
+      ],
+      "cons": [
+        "离爱情邮局—日月贝的主要海岸线较远，Day 01 通勤与夜间返程更长",
+        "指定日期价格未核实，品牌定位可能带来更高预算",
+        "周边夜间散步的“海边即出门”体验不如吉大候选"
+      ],
+      "bestFor": "优先考虑后续赴港衔接、酒店海景和泳池，愿意接受去主要海岸线更长打车的方案。",
+      "areaPhoto": {
+        "src": "images/hotels/intercontinental-building.webp",
+        "alt": "仁恒滨海中心建筑外观，蓝天下的高层塔楼",
+        "credit": {
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E4%BB%81%E6%81%92%E6%BB%A8%E6%B5%B7%E4%B8%AD%E5%BF%83_-_2026-05-10.jpg"
+        },
+        "label": "酒店所在建筑（仁恒滨海中心）外景 · 非房型实拍"
+      },
+      "sources": [
+        {
+          "id": "ic-official",
+          "title": "InterContinental Zhuhai — Hotel Detail",
+          "publisher": "IHG Hotels & Resorts",
+          "type": "official",
+          "url": "https://www.ihg.com.cn/intercontinental/hotels/cn/zh/zhuhai/zuhzh/hoteldetail",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "ic-room",
+          "title": "珠海仁恒洲际酒店 — 房型与面积",
+          "publisher": "携程旅行",
+          "type": "secondary",
+          "url": "https://hotels.ctrip.com/hotels/25212373.html",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-hotel-intercontinental",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2216657&mlon=113.5535491#map=18/22.2216657/113.5535491",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "yijingwan-hotel",
+      "placeId": "hotel-yijingwan",
+      "name": "珠海怡景湾大酒店",
+      "englishName": "Harbor View Hotel Zhuhai",
+      "brand": "独立酒店",
+      "tier": "midscale",
+      "area": "吉大 · 海滨泳场",
+      "roomInfo": {
+        "text": "180° 日出海景大床房约 28㎡；套房约 80㎡（第三方页面，以酒店官方确认为准）",
+        "status": "secondary",
+        "sourceIds": [
+          "yijingwan-wingon"
+        ]
+      },
+      "view": {
+        "text": "一线海景房型（第三方页面）；房型朝向、楼层与海景角度以酒店确认为准。",
+        "status": "secondary",
+        "sourceIds": [
+          "yijingwan-wingon"
+        ]
+      },
+      "facilities": {
+        "text": "设施与翻新情况尚未核实；不在此虚构泳池、健身房等配置。",
+        "status": "pending",
+        "sourceIds": []
+      },
+      "transit": {
+        "text": "正对海滨泳场，步行去爱情邮局 · 灯塔、香炉湾沙滩、珠海渔女最顺；去日月贝、珠海博物馆需要打车。",
+        "status": "secondary"
+      },
+      "nightlife": {
+        "text": "门口是海滨泳场与情侣路，夜间主要以海岸散步为主；附近夜宵店与营业时段待核实。",
+        "status": "pending"
+      },
+      "price": {
+        "text": "指定日期房价待核实",
+        "min": null,
+        "max": null,
+        "currency": "CNY",
+        "status": "pending",
+        "checkedAt": null,
+        "note": "指定日期价格与退订政策未核实；未使用第三方促销价。"
+      },
+      "cancellation": {
+        "text": "退订规则待核实",
+        "status": "pending",
+        "note": "需要直接向酒店或官方预订渠道确认。"
+      },
+      "booking": {
+        "url": "https://hotels.ctrip.com/hotels/371230.html",
+        "label": "携程酒店页（OTA 参考）",
+        "type": "ota"
+      },
+      "reservationStatus": "not_booked",
+      "pros": [
+        "海滨泳场正对面，离爱情邮局 / 香炉湾 / 渔女步行最顺",
+        "一线海景房型选择多，适合把海景作为第一优先",
+        "位于情侣中路，Day 01 的海岸动线几乎不用打车"
+      ],
+      "cons": [
+        "第三方页面显示 1998 年开业；近年翻新与当前房态需核实",
+        "除海景外的设施、早餐与隔音未核实",
+        "指定日期价格与退订政策未核实",
+        "酒店官网本次连接超时（2026-12-26）；官方直订入口待核实，目前用携程参考页，非官方。"
+      ],
+      "bestFor": "把海景与步行到沙滩放在第一位，愿意用更多核实工作换更贴近海岸的位置。",
+      "areaPhoto": {
+        "src": "images/places/lovers-post.webp",
+        "alt": "情侣中路海面上的灯塔与远处城市",
+        "credit": {
+          "author": "黄/杰",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%81%AF%E5%A1%94_-_panoramio.jpg"
+        },
+        "label": "周边环境 · 海滨泳场灯塔方向，非酒店 / 房型实拍"
+      },
+      "sources": [
+        {
+          "id": "yijingwan-wingon",
+          "title": "珠海怡景灣大酒店 — 房型与地址",
+          "publisher": "永安旅游",
+          "type": "secondary",
+          "url": "https://www.wingontravel.com/hotel/detail?HotelID=371230",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-hotel-yijingwan",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2556125&mlon=113.5851175#map=18/22.2556125/113.5851175",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    }
+  ]
+}

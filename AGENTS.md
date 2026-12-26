@@ -13,13 +13,13 @@
 7. **预算与时间不要拍脑袋。** 费用只有 `free` / `estimate` / `pending` 三种状态；任何估算写范围、依据与“不是报价”。没有预算上限时保持 `budget.cap = null`、`status = "undecided"`，不要编数字。时间必须留缓冲，不默认把每天排满。
 8. **先读再改。** 动任何一个 JSON 前，读取本文件、当前 `overview.json`、`itinerary.json`、相关 `places` / `routes` / `checklist` 和 `data/trips.json`。
 9. **所有改动必须可校验。** 改完运行 `npm run validate`；涉及界面的改动再运行 `npm run build` 与 `npm run test:e2e`。不要删除失败的测试来让检查变绿。
-10. **当前范围门。** 2026-12-26 的当前里程碑是设计确认稿。用户确认视觉方向之前，不要自行扩展住宿对比、预算、候选方案、完整行前清单等模块。先确认，再扩展。
+10. **当前范围。** 2026-12-26 用户已确认 Editorial Atlas 视觉方向，Phase 1 功能扩展（住宿、预算、候选方案、完整清单、本机时间编辑）已上线。不要把这些当作用户已确认的旅行决策：**房价、酒店选择、跨年活动、正式路线仍未确认**。Phase 2/3 的云同步、多人协作、AI API、实时天气 / 交通等仍未实现；不要在没有用户明确要求时自行启动。
 
 ## 1. 每次任务的工作流
 
 严格按以下顺序工作，并在最终回复中汇报：
 
-1. **读取当前旅行需求及规划状态**：`data/trips.json` + `data/trips/<slug>/overview.json` + 对于行程任务再读 `itinerary.json` / `places.json` / `routes.json` / `checklist.json`。看 `status`，不要把 `draft/proposed` 误当成已确认。
+1. **读取当前旅行需求及规划状态**：`data/trips.json` + `data/trips/<slug>/overview.json` + 对于行程任务再读 `itinerary.json` / `places.json` / `routes.json` / `checklist.json`；涉及住宿 / 预算 / 比较时再读 `hotels.json` / `budget.json` / `alternatives.json`。看 `status`，不要把 `draft/proposed` 或 AI 初评当成已确认。
 2. **明确本轮任务**：一句话写下打算改什么、不改什么；区分“用户已确认的决策”“只是调研”“只是排版”。
 3. **调研并核实信息**：优先官方来源（政府、场馆官网、官方公众号、铁路 12306、官方票务）；二手资料要标 `secondary` 并写“出发前复核”。记录 URL 和查阅日期。无法核实就标 `pending`，并说明还缺什么。
 4. **提出候选方案**：若涉及路线、酒店、日期等，先给 2–3 个有取舍的候选及代价；不要直接改正式方案。
@@ -38,7 +38,10 @@ data/trips/<slug>/places.json           地点、坐标（WGS84）、照片、�
 data/trips/<slug>/routes.json           真实路线段（来自路网服务或可核实的导入轨迹）
 data/trips/<slug>/itinerary.json        逐日时间轴、估算、预约状态；当前是 draft A
 data/trips/<slug>/checklist.json        行前待办（items）与执行日待办（dayTasks）
-schemas/*.schema.json                   6 个 JSON Schema；数据格式必须符合
+data/trips/<slug>/hotels.json           候选酒店（价格 / 房态 / 实拍图缺失须明示）
+data/trips/<slug>/budget.json           预计 / 已预订 / 实际三类预算行（7 个分类）
+data/trips/<slug>/alternatives.json     A/B/C 候选方案、6 维评分与默认权重
+schemas/*.schema.json                   9 个 JSON Schema；数据格式必须符合
 scripts/validate-data.mjs               数据 + 语义检查
 scripts/fetch-routes.mjs                维护时重取 FOSSGIS OSRM 几何
 src/lib/geo.ts                          WGS84 → GCJ-02 仅用于高德链接
@@ -82,6 +85,14 @@ src/lib/geo.ts                          WGS84 → GCJ-02 仅用于高德链接
 - 费用 `estimate` 才计入预留合计；`pending` 明确“未计入”。要标明 `perPerson`，界面会用 travelers.count 乘。
 - 不把未核实的“跨年倒计时 / 烟花 / 演出 / 跨年套餐”写成时间轴节点；放在 `risks` 或 `reminders` 里说明待核实。
 
+### 住宿 / 预算 / 候选方案（2026-12-26 新增）
+
+- `hotels.json` 的每个 `placeId` 必须在地点中且 `layer: "stay"`。没有核实到指定日期房价时，`price.status = "pending"` 且 `min/max/checkedAt` 为空；不要为了凑比较而引用过期促销。`reservationStatus` 在用户确认前保持 `not_booked`。
+- 酒店 / 房型实拍图若没有可用授权，不写 `areaPhoto` 冒充实拍，更不能用库存图或 AI 图；`areaPhoto` 只能标为周边环境 / 建筑照片，并在 `label` 写明“非酒店 / 房型实拍”。官方预订链接必须真实可达，标注官方 / OTA。
+- `budget.json` 只有 `kind: "planned"` 且 `status: "estimate"` 的区间进入预计合计；`pending` 的金额为 `null` 且不参与合计。`booked` / `actual` 只有在有真实凭证 / 用户确认时才可写入，必须是 `confirmed` 与单一金额。`cap` 在 `capStatus: "undecided"` 时必须为 `null`。
+- `alternatives.json` 的 `days[].itemIds` 必须引用真实 `itinerary.json` item；删除某天开头条目后，剩余第一条不再继承被删站点的 incoming 路线（`resolveAlternativeDays` 负责）。保留的非首条必须能由上一保留条目经真实路线连上。不得虚构评分来源：`scores` 是 AI 初评，必须保留 `scoreNote`；权重默认值之和为 100，但界面允许任意非零总和并归一。`status: "current"` 只能有一套（当前是 A）。
+- "本机首选" / 权重 / 本机时间编辑都只写 `localStorage`，不等于正式方案确认；不要据此改写 `itinerary.json` 的 `status`。
+
 ### 概览与首页
 
 - `overview.planning.percent` 是人工维护的阶段进度指标，不应虚高；与 `trips.json` 的 `progress.percent` 保持一致。当前为 25%。
@@ -91,7 +102,7 @@ src/lib/geo.ts                          WGS84 → GCJ-02 仅用于高德链接
 ## 4. 新增一趟旅行
 
 1. 用户给名称、目的地、日期范围、状态；若未确认就 `proposed/undecided`。更新 `data/trips.json` 的 `trips`（id、slug、summary、cover 等；slug 小写字母数字横线）。
-2. 建 `data/trips/<slug>/`，按现有文件结构创建 5 个 JSON；可先 `draft` + 空 / 少量真实数据，但 schema 必须通过，且不要塞假地点。
+2. 建 `data/trips/<slug>/`，按现有文件结构创建 8 个 JSON（overview / places / routes / itinerary / checklist / hotels / budget / alternatives）；没有住宿事实时 `hotels.hotels` 的 schema `minItems` 目前要求至少 1 家，请先向用户确认或使用单独分支先改 schema —— 不要为了通过 schema 编酒店。可以先用真实候选 + `pending` 价格，但不得造假。新旅行的空壳数据应由 AI 与用户确认后再提交。
 3. 先做需求 / 调研 / 候选（overview.decisions/risks），用户确认后再填正式 `itinerary`。
 4. 路线先用可信路网数据生成并记录 provider，再排时间。校验。
 5. 如需真实封面 / 地点照，使用有明确许可的 Wikimedia Commons 等来源，写清 credit；不要用 Google 图片。当前封面图片在 `public/images/`。
@@ -123,7 +134,7 @@ npm run test:e2e      # 默认 Playwright 用本机 Chrome；无 Chrome 见 READ
 npm run screenshots   # 如改动视觉 / 数据影响截图
 ```
 
-测试基线：9 条 Playwright tests 通过；1 个 trip；3 天、11 地点、9 条路线；预算估算 ¥380–540 / 2 人（仅餐饮预留，未计住宿 / 交通 / 索道 / 其他）。
+测试基线：15 条 Playwright tests 通过；1 个 trip；3 天、14 地点（11 行程地点 + 3 家住宿候选）、9 条路线、3 家酒店、9 个预算行、3 套方案、11 项行前清单；预计预留 ¥1,830–¥2,990 / 2 人（估算，4 行 pending 未计；不是报价）。本机时间编辑器只支持改时间并校验缓冲。
 
 ## 7. 最终回复模板
 

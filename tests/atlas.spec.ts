@@ -128,9 +128,11 @@ test.describe("desktop · map + itinerary workbench", () => {
     await expect(page.locator("path.atlas-route-main")).toHaveCount(0);
     await page.getByRole("button", { name: "打开地点图层筛选" }).click();
     await page.locator(".map-filter__option").filter({ hasText: "住宿" }).click();
-    await expect(page.locator(".map-empty-layer")).toContainText("住宿候选尚未加入");
-    await expect(page.locator(".map-empty-layer")).toContainText("不虚构酒店");
-    await page.locator(".map-empty-layer").getByRole("button", { name: "看全部地点" }).click();
+    await expect(page.locator(".map-empty-layer")).toHaveCount(0);
+    await expect(page.locator("path.atlas-route-main")).toHaveCount(0);
+    await expect(page.locator(".map-surface__context")).toContainText("住宿");
+    await page.getByRole("button", { name: "打开地点图层筛选" }).click();
+    await page.locator(".map-filter__option").filter({ hasText: "全部" }).click();
     await expect(page.locator(".atlas-pin--stop")).toHaveCount(6);
     await expect(page.locator("path.atlas-route-main")).toHaveCount(5);
     // Let the automatic fitBounds animation settle before measuring zoom geometry.
@@ -289,7 +291,7 @@ test.describe("mobile · execution mode (390×844)", () => {
     await page.locator(".mobile-detail-layer .place-detail__close").click();
 
     await page.locator(".mobile-tabbar__item").filter({ hasText: "更多" }).click();
-    await expect(page.locator(".m-more-row")).toHaveCount(5);
+    await expect(page.locator(".m-more-row")).toHaveCount(9);
     await page.getByRole("button", { name: /数据状态与来源/ }).click();
     await expect(page.getByRole("dialog").locator(".modal__title")).toHaveText("数据状态与来源");
     await page.getByRole("dialog").getByRole("button", { name: "关闭对话框" }).click();

@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "1.0.0",
+  "tripId": "2027-new-year",
+  "updatedAt": "2026-12-26",
+  "scoreNote": "1–10 分为 AI 规划初评，不是客观测量或用户评分；权重由你调整。所有方案的费用目前都只按相同预算预留比较，酒店与大交通未核价。",
+  "freeTimeDefinition": "自由时间按每日 08:00–22:00 的可用窗口，扣除已排活动时长与已计算交通时长；不是精确预测，也不包含睡眠、排队与临时停留。",
+  "defaultWeights": {
+    "scenery": 30,
+    "lodging": 20,
+    "transit": 15,
+    "night": 10,
+    "value": 15,
+    "reliability": 10
+  },
+  "criteria": [
+    {
+      "id": "scenery",
+      "label": "景色与游玩体验",
+      "description": "海景、沙滩、公园和标志性景点的体验密度"
+    },
+    {
+      "id": "lodging",
+      "label": "住宿舒适度",
+      "description": "候选住宿的舒适与便利预期；房价未核实"
+    },
+    {
+      "id": "transit",
+      "label": "交通便利性",
+      "description": "换乘、打车次数、步行量与路线顺不顺"
+    },
+    {
+      "id": "night",
+      "label": "夜间氛围",
+      "description": "灯光、餐饮与夜间可步行活动"
+    },
+    {
+      "id": "value",
+      "label": "消费性价比",
+      "description": "已知估算与获得体验的相对关系；未报价项不计分"
+    },
+    {
+      "id": "reliability",
+      "label": "行程可靠性",
+      "description": "受天气、排队、体力与未核实项影响的程度"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "a-coast",
+      "letter": "A",
+      "name": "海岸线慢行",
+      "tagline": "把三天交给海岸，跨年夜留给灯光。",
+      "status": "current",
+      "description": "当前工作台草案。DAY 01 从珠海站一路走到日月贝夜景；DAY 02 景山、海韵城、博物馆、海滨公园；DAY 03 野狸岛后到珠海站。",
+      "bestFor": "第一次来珠海、想尽可能完整地感受海岸线，并愿意在 Day 01 集中走动的旅行者。",
+      "stayArea": "吉大 · 海滨泳场—景山路",
+      "hotelIds": [
+        "yijingwan-hotel",
+        "zhuhai-marriott"
+      ],
+      "budgetRef": "budget.json（共用预留）",
+      "days": [
+        {
+          "date": "2026-12-31",
+          "title": "从黄昏，走到灯火",
+          "summary": "把第一天留给海岸线。到达后只做一件事：沿着海，慢慢走到夜里。",
+          "itemIds": [
+            "d1-arrive",
+            "d1-lovers",
+            "d1-xianglu",
+            "d1-fisher",
+            "d1-haiyun",
+            "d1-sunmoon"
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "title": "登高，然后把傍晚留白",
+          "summary": "新年第一天不抢早。从高处看一眼海湾，再回到博物馆和树荫里。",
+          "itemIds": [
+            "d2-jingshan",
+            "d2-haiyun",
+            "d2-museum",
+            "d2-haibin"
+          ]
+        },
+        {
+          "date": "2027-01-02",
+          "title": "最后一段海风",
+          "summary": "最后一天只留一个早上。去岛上走一小段，然后回到车站。",
+          "itemIds": [
+            "d3-yeli",
+            "d3-station"
+          ]
+        }
+      ],
+      "scores": {
+        "scenery": 9.2,
+        "lodging": 8.2,
+        "transit": 7.8,
+        "night": 9.1,
+        "value": 7.5,
+        "reliability": 8.4
+      },
+      "pros": [
+        "海岸线体验最完整：爱情邮局、香炉湾、渔女、日月贝都在",
+        "只住吉大片区，Day 01 打车主要发生在到达和晚饭后",
+        "夜间灯光与跨年氛围最集中"
+      ],
+      "cons": [
+        "Day 01 到达后连续 6 站，对体力与到达时间更敏感",
+        "Day 03 还要早起去野狸岛；喜欢睡到自然醒的人未必喜欢",
+        "景山索道未核实，存在改线的可能"
+      ],
+      "risks": [
+        "跨年夜人多、打车等待可能比 OSRM 估算更久",
+        "海风 / 下雨会影响海边停留",
+        "景山索道检修或排队会压缩后续节奏"
+      ],
+      "pending": [
+        "酒店实际房价与房态",
+        "跨年夜活动 / 晚餐预约",
+        "城际车次与到达时间"
+      ]
+    },
+    {
+      "id": "b-slow",
+      "letter": "B",
+      "name": "三日慢居",
+      "tagline": "少一个早晨，多一段什么都不做的自由。",
+      "status": "candidate",
+      "description": "保留 A 的 Day 01 与 Day 02，Day 03 不再排野狸岛，只留退房后去珠海站这一站。适合想把跨年第二天完全睡足的人。",
+      "bestFor": "重视睡眠与自由时间、愿意放弃一个晨间景点来换取从容退房与返程缓冲的旅行者。",
+      "stayArea": "吉大 · 景山路（更偏舒适酒店）",
+      "hotelIds": [
+        "zhuhai-marriott",
+        "yijingwan-hotel"
+      ],
+      "budgetRef": "budget.json（共用预留）",
+      "days": [
+        {
+          "date": "2026-12-31",
+          "title": "从黄昏，走到灯火",
+          "summary": "与 A 相同：到达后沿着海岸线慢慢走到日月贝夜景。",
+          "itemIds": [
+            "d1-arrive",
+            "d1-lovers",
+            "d1-xianglu",
+            "d1-fisher",
+            "d1-haiyun",
+            "d1-sunmoon"
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "title": "登高，然后把傍晚留白",
+          "summary": "与 A 相同：景山、海韵城、博物馆、海滨公园。",
+          "itemIds": [
+            "d2-jingshan",
+            "d2-haiyun",
+            "d2-museum",
+            "d2-haibin"
+          ]
+        },
+        {
+          "date": "2027-01-02",
+          "title": "最后一天，只回车站",
+          "summary": "不排晨间景点。睡到自然醒，退房后直接去珠海站。",
+          "itemIds": [
+            "d3-station"
+          ],
+          "reminders": [
+            "最后一天不排晨间景点；按返程车次决定退房时间。",
+            "返程车次与后续是否顺延赴港仍未确认。"
+          ]
+        }
+      ],
+      "scores": {
+        "scenery": 8.8,
+        "lodging": 9,
+        "transit": 9,
+        "night": 8.5,
+        "value": 8.7,
+        "reliability": 9.1
+      },
+      "pros": [
+        "Day 03 无晨间景点，退房 / 返程更从容",
+        "总交通降为 87 分钟，步行与打车负担更小",
+        "更适合把酒店当作旅行体验的一部分"
+      ],
+      "cons": [
+        "少了野狸岛的晨间海风",
+        "Day 01–02 的景点密度与 A 相同，未解决 Day 01 偏满的问题",
+        "临近跨年时酒店仍可能紧张；价格未核实"
+      ],
+      "risks": [
+        "睡过头 / 退房延误造成赶车压力（定好闹钟并选可退改房价）",
+        "放弃野狸岛后，若 Day 01、Day 02 遇雨则缺少一个天气补偿窗口",
+        "酒店房价与房态未核实"
+      ],
+      "pending": [
+        "酒店实际房价与房态",
+        "城际返程时间",
+        "是否愿意放弃野狸岛"
+      ]
+    },
+    {
+      "id": "c-light",
+      "letter": "C",
+      "name": "轻装跨年",
+      "tagline": "把第一天留完整，后面两天少一点必须。",
+      "status": "candidate",
+      "description": "Day 01 完整海岸线 + 日月贝夜景；Day 02 跳过景山，从海韵城慢午餐开始，再去博物馆与海滨公园；Day 03 只回珠海站。预算预留与 A 相同，但少了两次打车与索道不确定性。",
+      "bestFor": "体力有限、怕排队、重视自由时间，或把 Day 01 跨年夜视为绝对重点的旅行者。",
+      "stayArea": "吉大 · 海滨泳场（或按预算重选）",
+      "hotelIds": [
+        "yijingwan-hotel",
+        "zhuhai-marriott"
+      ],
+      "budgetRef": "budget.json（共用预留）",
+      "days": [
+        {
+          "date": "2026-12-31",
+          "title": "从黄昏，走到灯火",
+          "summary": "Day 01 保持完整：到达后沿着海岸线走到日月贝夜景。",
+          "itemIds": [
+            "d1-arrive",
+            "d1-lovers",
+            "d1-xianglu",
+            "d1-fisher",
+            "d1-haiyun",
+            "d1-sunmoon"
+          ]
+        },
+        {
+          "date": "2027-01-01",
+          "title": "把新年第一天留给慢午餐",
+          "summary": "跳过景山，直接从海韵城午餐开始；下午留给博物馆与海滨公园。",
+          "itemIds": [
+            "d2-haiyun",
+            "d2-museum",
+            "d2-haibin"
+          ],
+          "reminders": [
+            "今天不排景山，把上午完整留出来。",
+            "午餐仍留在海韵城，具体餐厅不锁死。"
+          ]
+        },
+        {
+          "date": "2027-01-02",
+          "title": "最后一天，只回车站",
+          "summary": "不排晨间景点。睡到自然醒，退房后直接去珠海站。",
+          "itemIds": [
+            "d3-station"
+          ],
+          "reminders": [
+            "最后一天不排晨间景点；按返程车次决定退房时间。",
+            "返程车次与后续是否顺延赴港仍未确认。"
+          ]
+        }
+      ],
+      "scores": {
+        "scenery": 7.9,
+        "lodging": 8.5,
+        "transit": 8.9,
+        "night": 7.6,
+        "value": 9,
+        "reliability": 8.8
+      },
+      "pros": [
+        "自由时间最多，适合体力一般或行程临时变化",
+        "去掉景山索道与两次打车的确定性风险",
+        "Day 01 的跨年重点仍然完整保留"
+      ],
+      "cons": [
+        "错过景山俯瞰海湾的视角",
+        "Day 02 从 12:20 才开始，上午完全空出来",
+        "同样没有核实的跨年活动与酒店价格"
+      ],
+      "risks": [
+        "上午空白但没有替代活动；若想加景点需再核实路线与时间",
+        "跨年夜 Day 01 仍可能拥挤",
+        "预算没有因为少打车而被当作已核实降价"
+      ],
+      "pending": [
+        "是否真的愿意跳过景山",
+        "住宿选择与房价",
+        "Day 02 上午是否另有想去的地方"
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import { MobileTripApp, type ExecutionClock } from "../mobile/MobileTripApp";
 import { getTripBundle } from "../lib/data";
 import { useTrips } from "../lib/store";
 import { zonedClock } from "../lib/format";
+import { useLocalItinerary } from "../lib/useLocalItinerary";
 
 function MissingExecution({ message }: { message: string }) {
   return (
@@ -35,7 +36,19 @@ export function ExecutionPage() {
   const [searchParams] = useSearchParams();
   const [tick, setTick] = useState(() => Date.now());
   const trip = trips.find((item) => item.slug === slug) ?? null;
-  const bundle = getTripBundle(slug);
+  const baseBundle = getTripBundle(slug);
+  const localItinerary = useLocalItinerary(
+    slug,
+    baseBundle?.itinerary ?? null,
+    baseBundle?.routes.segments ?? [],
+  );
+  const bundle = useMemo(
+    () =>
+      baseBundle
+        ? { ...baseBundle, itinerary: localItinerary.itinerary ?? baseBundle.itinerary }
+        : null,
+    [baseBundle, localItinerary.itinerary],
+  );
   const isPreviewRequest = searchParams.get("preview") === "1" || searchParams.has("at");
 
   useEffect(() => {

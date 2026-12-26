@@ -96,6 +96,34 @@ try {
   await workbench.waitForTimeout(800);
   await shot(workbench, "workbench-place-detail.png");
 
+  // Expanded Phase 1 modules — desktop.
+  const hotels = await desktop.newPage();
+  await hotels.goto(`${base}/#/trips/2027-new-year/hotels`, { waitUntil: "networkidle" });
+  await waitForAssets(hotels);
+  await shot(hotels, "hotels-desktop.png");
+  await hotels.locator(".hotel-detail-layout").scrollIntoViewIfNeeded();
+  await waitForMap(hotels);
+  await shot(hotels, "hotels-detail.png");
+
+  const budget = await desktop.newPage();
+  await budget.goto(`${base}/#/trips/2027-new-year/budget`, { waitUntil: "networkidle" });
+  await waitForAssets(budget);
+  await shot(budget, "budget-desktop.png");
+
+  const alternatives = await desktop.newPage();
+  await alternatives.goto(`${base}/#/trips/2027-new-year/alternatives`, { waitUntil: "networkidle" });
+  await waitForAssets(alternatives);
+  await waitForMap(alternatives);
+  await shot(alternatives, "alternatives-desktop.png");
+  await alternatives.locator(".alt-detail-layout").scrollIntoViewIfNeeded();
+  await alternatives.waitForTimeout(300);
+  await shot(alternatives, "alternatives-detail.png");
+
+  const checklist = await desktop.newPage();
+  await checklist.goto(`${base}/#/trips/2027-new-year/checklist`, { waitUntil: "networkidle" });
+  await waitForAssets(checklist);
+  await shot(checklist, "checklist-desktop.png");
+
   // Living Design System
   const design = await desktop.newPage();
   await design.goto(`${base}/#/design`, { waitUntil: "networkidle" });

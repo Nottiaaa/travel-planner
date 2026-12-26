@@ -17,7 +17,7 @@ for (const [modulePath, value] of Object.entries(tripModules)) {
   const match = /trips\/([^/]+)\/([^/]+)\.json$/.exec(modulePath);
   if (!match) continue;
   const [, slug, filename] = match;
-  if (!["overview", "places", "routes", "itinerary", "checklist"].includes(filename)) continue;
+  if (!["overview", "places", "routes", "itinerary", "checklist", "hotels", "budget", "alternatives"].includes(filename)) continue;
   bundleMaps[slug] ??= {};
   // The JSON files are validated by `npm run validate` before every build.
   (bundleMaps[slug] as Record<string, unknown>)[filename] = value;
@@ -25,7 +25,16 @@ for (const [modulePath, value] of Object.entries(tripModules)) {
 
 export function getTripBundle(slug: string): TripBundle | null {
   const bundle = bundleMaps[slug];
-  if (!bundle?.overview || !bundle.places || !bundle.routes || !bundle.itinerary || !bundle.checklist) {
+  if (
+    !bundle?.overview ||
+    !bundle.places ||
+    !bundle.routes ||
+    !bundle.itinerary ||
+    !bundle.checklist ||
+    !bundle.hotels ||
+    !bundle.budget ||
+    !bundle.alternatives
+  ) {
     return null;
   }
   return bundle as TripBundle;

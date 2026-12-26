@@ -50,6 +50,7 @@ export const categoryLabels: Record<string, string> = {
   museum: "博物馆",
   park: "城市公园",
   island: "海岛",
+  hotel: "酒店候选",
 };
 
 export function categoryLabel(category: string): string {
@@ -106,6 +107,18 @@ export function formatNights(n: number): string {
 export function formatYuan(amount: number | null | undefined): string {
   if (amount == null) return "待定";
   return `¥${amount.toLocaleString("zh-CN")}`;
+}
+
+export function formatCurrency(amount: number, currency = "CNY"): string {
+  try {
+    return new Intl.NumberFormat("zh-CN", {
+      style: "currency",
+      currency,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  } catch {
+    return `${currency} ${amount.toLocaleString("zh-CN")}`;
+  }
 }
 
 export function formatMinutes(minutes: number): string {

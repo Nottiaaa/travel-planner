@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "tripId": "2027-new-year",
+  "updatedAt": "2026-12-26",
+  "currency": "CNY",
+  "cap": null,
+  "capStatus": "undecided",
+  "capNote": "预算上限未确认；页面允许把个人上限仅保存在本机以试算，不会写回仓库。",
+  "note": "这是预算预留与估算，不是任何供应商的报价。已预订 / 实际消费当前均为空；不得在未拿到凭证时填数。",
+  "categories": [
+    {
+      "id": "transport",
+      "label": "交通"
+    },
+    {
+      "id": "stay",
+      "label": "住宿"
+    },
+    {
+      "id": "food",
+      "label": "餐饮"
+    },
+    {
+      "id": "tickets",
+      "label": "门票"
+    },
+    {
+      "id": "entertainment",
+      "label": "娱乐"
+    },
+    {
+      "id": "shopping",
+      "label": "购物"
+    },
+    {
+      "id": "other",
+      "label": "其他"
+    }
+  ],
+  "lines": [
+    {
+      "id": "b-rail",
+      "category": "transport",
+      "title": "城际铁路 · 两人合计预留",
+      "kind": "planned",
+      "status": "estimate",
+      "amountMin": 300,
+      "amountMax": 400,
+      "currency": "CNY",
+      "note": "广州 / 唐家湾往返珠海的粗略预留；未在 12306 核实班次票价，不是报价。"
+    },
+    {
+      "id": "b-local",
+      "category": "transport",
+      "title": "市内打车预留",
+      "kind": "planned",
+      "status": "estimate",
+      "amountMin": 150,
+      "amountMax": 250,
+      "currency": "CNY",
+      "note": "按路线里程预留，不是平台实时计价；不含赴港交通。"
+    },
+    {
+      "id": "b-stay",
+      "category": "stay",
+      "title": "住宿 2 晚预留",
+      "kind": "planned",
+      "status": "estimate",
+      "amountMin": 1000,
+      "amountMax": 1800,
+      "currency": "CNY",
+      "note": "2 晚 × ¥500–900 的预算预留，不是任何候选酒店的房价；酒店未选定。"
+    },
+    {
+      "id": "b-food-d1",
+      "category": "food",
+      "title": "DAY 01 餐饮预留",
+      "kind": "planned",
+      "status": "estimate",
+      "amountMin": 240,
+      "amountMax": 320,
+      "currency": "CNY",
+      "note": "来自 DAY 01 跨年夜晚餐预留（2 人）；餐厅未定，不是报价。"
+    },
+    {
+      "id": "b-food-d2",
+      "category": "food",
+      "title": "DAY 02 午餐预留",
+      "kind": "planned",
+      "status": "estimate",
+      "amountMin": 140,
+      "amountMax": 220,
+      "currency": "CNY",
+      "note": "来自 DAY 02 午餐预留（2 人）；餐厅未定，不是报价。"
+    },
+    {
+      "id": "b-cable",
+      "category": "tickets",
+      "title": "景山索道",
+      "kind": "planned",
+      "status": "pending",
+      "amountMin": null,
+      "amountMax": null,
+      "currency": "CNY",
+      "note": "是否乘坐、票价均待核实，未计入预估合计。"
+    },
+    {
+      "id": "b-entertainment",
+      "category": "entertainment",
+      "title": "跨年活动 / 演出",
+      "kind": "planned",
+      "status": "pending",
+      "amountMin": null,
+      "amountMax": null,
+      "currency": "CNY",
+      "note": "未核实任何跨年活动、演出或烟花；未知不预估。"
+    },
+    {
+      "id": "b-shopping",
+      "category": "shopping",
+      "title": "购物",
+      "kind": "planned",
+      "status": "pending",
+      "amountMin": null,
+      "amountMax": null,
+      "currency": "CNY",
+      "note": "未设购物预留。"
+    },
+    {
+      "id": "b-other",
+      "category": "other",
+      "title": "其他 / 应急",
+      "kind": "planned",
+      "status": "pending",
+      "amountMin": null,
+      "amountMax": null,
+      "currency": "CNY",
+      "note": "应急备用未计入合计；可以之后补充。"
+    }
+  ]
+}
