@@ -137,6 +137,8 @@ npx playwright test
 - 预算行的 9 条备注改为短语；酒店卡 / 详情、候选方案卡、首页提醒等处的重复解释缩短；候选方案卡恢复为“点标题看路线”的单一入口，并加箭头提示；首页提醒区改为直接列风险，不再配深绿口号区与页脚品牌口号。
 - 手机端执行页删去首段介绍、列表与说明脚注；执行模式仍保留演示时钟、草案、未核实等必要状态。所有数据中的 `scoreNote` / `freeTimeDefinition` 保留，候选方案用 `title` 提示指标口径，评测分数与路线数字未变。
 - 复跑结果：`npm run validate` 0 errors / 0 warnings；`npm run build` 通过；`npx playwright test` 15 passed (25.5s)；`npm run screenshots` 16 张全部重拍。`budget` 单测按新文案改为断言“余量充足”；其余 15 项行为断言通过。
+- 提交 `cfb0cfe` 推送到 `main`；GitHub Actions run [51957357789](https://github.com/Nottiaaa/travel-planner/actions/runs/51957357789)：Validate → Build → Configure Pages → Upload → Deploy 全部 **success**。
+- 线上 Chrome（1440×1000，URL 加 `?v=cfb0cfe` 防缓存）复查：首页不再出现“旅行不是赶路”的说明区、风险仍在；工作台不再出现草案横幅、日期标题为“从黄昏，走到灯火”、提醒标题为“提醒”；预算页不再出现“粗略预留”旧备注、出现短语“2 人往返预留 · 票价未核实”；候选方案不再出现“1–10 分为 AI 规划初评”的说明段、4 处 `title` 指标口径生效；酒店页旧说明条消失、`.hotel-switcher` 为 0。手机执行预览（390×844）旧脚注消失，显示“演示预览 · 非实时”，当前仍是“香炉湾沙滩 · 日落前到海边”；四处 `scrollWidth === innerWidth`，0 console / page errors。
 
 ### 第一设计里程碑（首轮，保留记录）
 
