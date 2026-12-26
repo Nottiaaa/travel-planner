@@ -121,7 +121,13 @@ npx playwright test
   - `/#/trips/2027-new-year/alternatives`：H1「没有完美方案，只有你们更在意的取舍。」、3 张卡；地图 6 个编号钉 / 5 条 DAY 01 路线 / 12 张瓦片；
   - `/#/trips/2027-new-year/checklist`：10 类、11 个清单项、0 横向溢出；
   - 工作台点「本机编辑」：modal 标题「本机调整行程时间」，12 个时间输入。
-  - 全程 0 console / page errors；`curl` 线上首页 HTTP 200。
+- 全程 0 console / page errors；`curl` 线上首页 HTTP 200。
+
+### UI 文案精简（commit `975db5d`）
+
+- GitHub Actions run [51953074657](https://github.com/Nottiaaa/travel-planner/actions/runs/51953074657)：Validate → Build → Configure Pages → Upload → Deploy 全部 **success**。
+- 线上 Chrome（1440×1000，`?v=975db5d` 防缓存）检查四个模块：`hotels` H1「住哪里，先看它和海岸线的关系。」/ 1377 字 / 3 按钮；`budget` H1「先把钱花在哪里，说清楚。」/ 782 字 / 4 按钮 / 剩余显示 `—`；`alternatives` H1「没有完美方案，只有你们更在意的取舍。」/ 1605 字 / 10 按钮 / 默认详情「海岸线慢行」；`checklist` H1「把未知，一件件变成已确认。」/ 868 字 / 13 按钮。四处均 `scrollWidth` 无横向溢出、`.module-note` 为 0、0 console / page errors。
+- 精简前后字数为 hotels 1947→1377、budget 1240→782、alternatives 2217→1605、checklist 1151→868；保留房价 pending、未预订、AI 初评、非实拍标注与来源链接。
 
 ### 第一设计里程碑（首轮，保留记录）
 
@@ -136,7 +142,7 @@ npx playwright test
 - 中国大陆网络访问 OSM 瓦片 / FOSSGIS 的稳定性：**未测试**；如果慢或不可达，页面会显示底图提示并保留地址 / 时间轴 / 外部导航。生产级方案需申请高德等 Key。
 - 屏幕阅读器、axe 全量 WCAG 审核、键盘全流程：**未做完整审计**；已做的是语义 HTML、aria-label、焦点管理、Escape、按钮键盘、resizer 方向键等基本可访问性。
 - 多浏览器（Firefox / Safari）、多分辨率（如 1024 平板、超宽屏）：未全量测试。
-- 性能预算 / Lighthouse / 低端手机长列表：未测；当前 JS bundle 约 707 kB（gzip 214 kB），CSS 约 253 kB（gzip 73 kB），Vite 提示 chunk > 500 kB（未失败）。
+- 性能预算 / Lighthouse / 低端手机长列表：未测；当前 JS bundle 约 699 kB（gzip 211 kB），CSS 约 253 kB（gzip 73 kB），Vite 提示 chunk > 500 kB（未失败）。
 - 实时路线 / 实时交通 / 天气 / 公交地铁铁路轮渡的真实数据：**未接入**，因此没有对应测试或断言。
 - 指定日期的酒店实时房价、房态、退订政策，以及跨年活动 / 索道 / 班次：**未核实**，页面保持 `pending`，没有对应价格测试或假数据。酒店 / 房型实拍图未取得授权，只有明确标注的周边 / 建筑照。
 - 候选方案没有“转正式计划”的写入流程测试；本机首选只验证 localStorage 持久化。三套方案共用预算预留，没有按方案单独核价。
