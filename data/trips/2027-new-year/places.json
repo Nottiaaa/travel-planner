@@ -1,0 +1,798 @@
+{
+  "schemaVersion": "1.0.0",
+  "tripId": "2027-new-year",
+  "updatedAt": "2026-12-26",
+  "coordinateSystem": "WGS84",
+  "notes": "All coordinates use WGS84. Amap deep links convert to GCJ-02 at link-generation time; Google Maps uses WGS84. Photos are real Commons photos with credits in each record.",
+  "places": [
+    {
+      "id": "zhuhai-station",
+      "name": "珠海站",
+      "englishName": "Zhuhai Railway Station",
+      "layer": "transport",
+      "category": "rail_station",
+      "coordinates": {
+        "lat": 22.2180959,
+        "lng": 113.5439406,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区拱北街道昌盛路5号",
+      "addressStatus": "verified",
+      "addressNote": "地址来自珠海市政府公示文件。",
+      "photo": null,
+      "photoNote": "交通枢纽暂无可用实拍图，照片待补。",
+      "why": "两地出发的汇合点；与拱北、青茂口岸相邻，后续衔接赴港动线也方便。",
+      "watchouts": [
+        "站前车流与人流较大，预留 15 分钟找车。",
+        "城际班次和票价以铁路 12306 为准，本草案不写死车次。"
+      ],
+      "hours": {
+        "text": "具体车站运营时间以站内公告与 12306 为准。",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "不在这里虚构首末班时间。",
+        "sourceIds": [
+          "zhuhai-gov-station"
+        ]
+      },
+      "cost": {
+        "text": "城际车票未计入 · 以 12306 为准",
+        "status": "pending",
+        "amountMin": null,
+        "amountMax": null,
+        "currency": "CNY"
+      },
+      "suggestedStayMinutes": 20,
+      "bookingRequired": "recommended",
+      "tags": [
+        "交通枢纽",
+        "汇合点",
+        "赴港衔接"
+      ],
+      "sources": [
+        {
+          "id": "zhuhai-gov-station",
+          "title": "广珠城际珠海站配套设施提升改造项目社会稳定风险评估征询意见公示",
+          "publisher": "珠海市人民政府办公室",
+          "type": "official",
+          "url": "https://www.zhuhai.gov.cn/zw/wgk/jcgk/jcygk/content/post_3833762.html",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-zhuhai-station",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2180959&mlon=113.5439406#map=18/22.2180959/113.5439406",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "lovers-post",
+      "name": "爱情邮局 · 灯塔",
+      "englishName": "Lovers' Post & Lighthouse",
+      "layer": "sights",
+      "category": "landmark",
+      "coordinates": {
+        "lat": 22.2601318,
+        "lng": 113.587021,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区情侣中路（海滨泳场旁）",
+      "addressStatus": "secondary",
+      "addressNote": "周边参考地址，门牌以现场为准。",
+      "photo": {
+        "src": "images/places/lovers-post.webp",
+        "alt": "情侣中路海面上的灯塔，远处是珠海城市天际线",
+        "credit": {
+          "author": "黄/杰",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%81%AF%E5%A1%94_-_panoramio.jpg"
+        }
+      },
+      "why": "海滨泳场旁最容易抵达的城市地标：一条海岸步道的起点，适合把节奏放慢，等海边天色变暖。",
+      "watchouts": [
+        "灯塔外观可随时看；邮局营业和寄信服务以现场为准。",
+        "冬季日落前后海风大，带一件防风外套。"
+      ],
+      "hours": {
+        "text": "户外灯塔全天；爱情邮局约 09:00–22:00（参考）",
+        "status": "secondary",
+        "verifiedAt": "2026-12-26",
+        "note": "营业时间来自旅行平台，出发前复核。",
+        "sourceIds": [
+          "lovers-trip"
+        ]
+      },
+      "cost": {
+        "text": "免费（外观）",
+        "status": "free",
+        "amountMin": 0,
+        "amountMax": 0,
+        "currency": "CNY",
+        "note": "邮局内寄信等消费另计。"
+      },
+      "suggestedStayMinutes": 30,
+      "bookingRequired": "not_required",
+      "tags": [
+        "海岸步道",
+        "灯塔",
+        "日落"
+      ],
+      "favoriteDefault": true,
+      "sources": [
+        {
+          "id": "lovers-trip",
+          "title": "珠海爱情邮局打卡攻略（含灯塔开放信息）",
+          "publisher": "Trip.com 旅行社区",
+          "type": "secondary",
+          "url": "https://tw.trip.com/moments/detail/zhuhai-27-143027809/",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-lovers-post",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2601318&mlon=113.587021#map=18/22.2601318/113.587021",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "xianglu-bay",
+      "name": "香炉湾沙滩",
+      "englishName": "Xianglu Bay Beach",
+      "layer": "beaches",
+      "category": "beach",
+      "coordinates": {
+        "lat": 22.2682749,
+        "lng": 113.5792899,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区情侣中路（城市阳台旁）",
+      "addressStatus": "secondary",
+      "addressNote": "海域/海滩名称与中心坐标来自 OSM。",
+      "photo": {
+        "src": "images/places/xianglu-bay.webp",
+        "alt": "香炉湾沙滩、海边山体和远处城市的午后",
+        "credit": {
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8F%A0%E6%B5%B7%E9%A6%99%E7%82%89%E6%B9%BE%E6%B2%99%E6%BB%A9_-_2026-05-10_01.jpg"
+        }
+      },
+      "why": "市区里就能踩到沙的弧形海湾。从海滨泳场沿情侣路走到这里，海、城和远处的日月贝会依次出现。",
+      "watchouts": [
+        "公共海滩没有固定闭园时间，但夜间照明与下海安全以现场公告为准。",
+        "周末和节假日人多，包和鞋子需看管。"
+      ],
+      "hours": {
+        "text": "公共海滩，全天开放（以现场公告为准）",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "缺少官方开放时间来源，按待核实处理。",
+        "sourceIds": [
+          "osm-xianglu-bay"
+        ]
+      },
+      "cost": {
+        "text": "免费",
+        "status": "free",
+        "amountMin": 0,
+        "amountMax": 0,
+        "currency": "CNY"
+      },
+      "suggestedStayMinutes": 40,
+      "bookingRequired": "not_required",
+      "tags": [
+        "沙滩",
+        "海景",
+        "日落"
+      ],
+      "favoriteDefault": true,
+      "sources": [
+        {
+          "id": "osm-xianglu-bay",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2682749&mlon=113.5792899#map=18/22.2682749/113.5792899",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "xianglu-guide",
+          "title": "2026春节珠海热门景区公园游玩攻略汇总",
+          "publisher": "珠海本地宝",
+          "type": "secondary",
+          "url": "https://m.zh.bendibao.com/xiuxian/91016.shtm",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "fisher-girl",
+      "name": "珠海渔女",
+      "englishName": "Zhuhai Fisher Girl",
+      "layer": "sights",
+      "category": "landmark",
+      "coordinates": {
+        "lat": 22.2650277,
+        "lng": 113.5830398,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区情侣中路（香炉湾畔）",
+      "addressStatus": "secondary",
+      "addressNote": "公共雕塑，无独立门牌。",
+      "photo": {
+        "src": "images/places/fisher-girl.webp",
+        "alt": "香炉湾畔的珠海渔女雕像与观景步道",
+        "credit": {
+          "author": "瑞丽江的河水",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8F%A0%E6%B5%B7%E6%B8%94%E5%A5%B3_-_2026-05-10_01.jpg"
+        }
+      },
+      "why": "珠海的城市符号。沿香炉湾走过去，不需要专门排队入园，就能在海风里看雕像与天际线同框。",
+      "watchouts": [
+        "观景平台和礁石区域人多，注意脚下。",
+        "只看外观约 20 分钟足够，不必为此安排太满。"
+      ],
+      "hours": {
+        "text": "全天开放（公共景观）",
+        "status": "secondary",
+        "verifiedAt": "2026-12-26",
+        "note": "参考本地指南；以现场为准。",
+        "sourceIds": [
+          "xianglu-guide"
+        ]
+      },
+      "cost": {
+        "text": "免费",
+        "status": "free",
+        "amountMin": 0,
+        "amountMax": 0,
+        "currency": "CNY"
+      },
+      "suggestedStayMinutes": 20,
+      "bookingRequired": "not_required",
+      "tags": [
+        "城市地标",
+        "海滨步道",
+        "拍照"
+      ],
+      "sources": [
+        {
+          "id": "xianglu-guide",
+          "title": "2026春节珠海热门景区公园游玩攻略汇总",
+          "publisher": "珠海本地宝",
+          "type": "secondary",
+          "url": "https://m.zh.bendibao.com/xiuxian/91016.shtm",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-fisher-girl",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2650277&mlon=113.5830398#map=18/22.2650277/113.5830398",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "haiyun-city",
+      "name": "海韵城 · 华发新天地",
+      "englishName": "Haiyun City",
+      "layer": "food",
+      "category": "mall",
+      "coordinates": {
+        "lat": 22.2857802,
+        "lng": 113.5850484,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区渔湾路29号",
+      "addressStatus": "secondary",
+      "addressNote": "参考旅行平台与 OSM。",
+      "photo": {
+        "src": "images/places/haiyun-city.webp",
+        "alt": "海韵城外立面与身后的日月贝",
+        "credit": {
+          "author": "茅野ふたば",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xiangzhou_(August_25,_2025)_(18).jpg"
+        }
+      },
+      "why": "就在日月贝脚下的海边商业体。跨年夜的一顿热饭、室内避风和洗手间都能在这里解决，具体餐厅留给当天决定。",
+      "watchouts": [
+        "具体餐厅未选定；不要把某一家店的营业时间当作已确认。",
+        "跨年夜很可能需要等位，建议提前电话确认并留备用方案。"
+      ],
+      "hours": {
+        "text": "约 10:30–22:00（参考；跨年夜以商场公告为准）",
+        "status": "secondary",
+        "verifiedAt": "2026-12-26",
+        "note": "营业时间来自旅行平台，节假日务必复核。",
+        "sourceIds": [
+          "haiyun-trip"
+        ]
+      },
+      "cost": {
+        "text": "一餐约 ¥70–160 / 人（估算）",
+        "status": "estimate",
+        "amountMin": 70,
+        "amountMax": 160,
+        "currency": "CNY",
+        "perPerson": true,
+        "note": "仅作餐饮预算预留，不是任何餐厅的报价。"
+      },
+      "suggestedStayMinutes": 75,
+      "bookingRequired": "recommended",
+      "tags": [
+        "餐饮",
+        "室内避风",
+        "海景商业"
+      ],
+      "sources": [
+        {
+          "id": "haiyun-trip",
+          "title": "海韵城商场指南（地址与营业时间）",
+          "publisher": "Trip.com",
+          "type": "secondary",
+          "url": "https://tw.trip.com/moments/poi-haiyuncheng-61928825",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-haiyun-city",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2857802&mlon=113.5850484#map=18/22.2857802/113.5850484",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "sun-moon-shell",
+      "name": "日月贝 · 珠海大剧院",
+      "englishName": "Zhuhai Grand Theatre",
+      "layer": "sights",
+      "category": "theatre",
+      "coordinates": {
+        "lat": 22.2858906,
+        "lng": 113.5842512,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区渔湾路129号",
+      "addressStatus": "verified",
+      "addressNote": "地址来自珠海市文化广电旅游体育局公示。",
+      "photo": {
+        "src": "images/places/sun-moon-shell.webp",
+        "alt": "珠海大剧院日月贝与得月舫建筑",
+        "credit": {
+          "author": "Daniel Lu (User:dllu)",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deyuefang_and_Zhuhai_Grand_Theatre_Yeli_Island_Zhuhai_2026_dllu.jpg"
+        }
+      },
+      "why": "国内少有的海岛剧院。白天看建筑线条，入夜看灯光与海面倒影；即便不看演出，也值得专程绕到野狸岛这一侧。",
+      "watchouts": [
+        "演出内容、票务与跨年特别活动均未确认，不写入本草案。",
+        "夜景灯光时间随季节和活动变化，出发前复核。"
+      ],
+      "hours": {
+        "text": "户外岸线全天；剧院内部及演出以官方为准",
+        "status": "secondary",
+        "verifiedAt": "2026-12-26",
+        "note": "参考本地指南。",
+        "sourceIds": [
+          "xianglu-guide"
+        ]
+      },
+      "cost": {
+        "text": "外观参观免费；演出票另计",
+        "status": "free",
+        "amountMin": 0,
+        "amountMax": 0,
+        "currency": "CNY",
+        "note": "不含任何剧场演出票。"
+      },
+      "suggestedStayMinutes": 70,
+      "bookingRequired": "not_required",
+      "tags": [
+        "夜景",
+        "建筑",
+        "海边"
+      ],
+      "favoriteDefault": true,
+      "sources": [
+        {
+          "id": "zhuhai-venue-list",
+          "title": "受市文化广电旅游体育行业监管的演出场馆都有哪些？",
+          "publisher": "珠海市文化广电旅游体育局",
+          "type": "official",
+          "url": "https://wgltj.zhuhai.gov.cn/gzhd/ywzsk/lyl/content/post_3817581.html",
+          "accessedAt": "2026-12-26",
+          "publishedAt": "2025-07-19"
+        },
+        {
+          "id": "xianglu-guide",
+          "title": "2026春节珠海热门景区公园游玩攻略汇总",
+          "publisher": "珠海本地宝",
+          "type": "secondary",
+          "url": "https://m.zh.bendibao.com/xiuxian/91016.shtm",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-sun-moon-shell",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2858906&mlon=113.5842512#map=18/22.2858906/113.5842512",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "yeli-island",
+      "name": "野狸岛",
+      "englishName": "Yeli Island",
+      "layer": "sights",
+      "category": "island",
+      "coordinates": {
+        "lat": 22.2833719,
+        "lng": 113.5848457,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区野狸岛",
+      "addressStatus": "secondary",
+      "addressNote": "海岛区域名，无门牌。",
+      "photo": {
+        "src": "images/places/yeli-island.webp",
+        "alt": "从野狸岛望向海面与远处的城市",
+        "credit": {
+          "author": "User:Vmenkov",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhuhai-seen-from-Yeli-0725.jpg"
+        }
+      },
+      "why": "从日月贝往岛内走几步，城市噪音就退后了。环岛步道适合早晨或傍晚慢走，给密集的海岸线留一段绿地。",
+      "watchouts": [
+        "环岛步行距离不短，按体力选择一段即可。",
+        "岛上遮荫和补给点有限，带水；夜间照明以现场为准。"
+      ],
+      "hours": {
+        "text": "全天开放（以公园现场公告为准）",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "未查到明确官方开放时间，按待核实处理。",
+        "sourceIds": [
+          "osm-yeli-island"
+        ]
+      },
+      "cost": {
+        "text": "免费",
+        "status": "free",
+        "amountMin": 0,
+        "amountMax": 0,
+        "currency": "CNY"
+      },
+      "suggestedStayMinutes": 75,
+      "bookingRequired": "not_required",
+      "tags": [
+        "海岛",
+        "环岛步道",
+        "慢走"
+      ],
+      "sources": [
+        {
+          "id": "osm-yeli-island",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2833719&mlon=113.5848457#map=18/22.2833719/113.5848457",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "jingshan-park",
+      "name": "景山公园 · 索道",
+      "englishName": "Jingshan Park",
+      "layer": "sights",
+      "category": "park",
+      "coordinates": {
+        "lat": 22.268054,
+        "lng": 113.5742785,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区吉大海滨北路1号",
+      "addressStatus": "secondary",
+      "addressNote": "地址参考旅行平台。",
+      "photo": {
+        "src": "images/places/jingshan-park.webp",
+        "alt": "从石景山俯瞰香炉湾、城市和远山",
+        "credit": {
+          "author": "lwha88",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E6%99%AF%E5%B1%B1%E5%85%AC%E5%9B%AD_-_panoramio.jpg"
+        }
+      },
+      "why": "俯瞰香炉湾和日月贝的城市山坡。坐索道上山、沿景山道下撤，用两小时换一个更高的视角；不想爬山也能保留体力。",
+      "watchouts": [
+        "索道营业时间与票价以官方小程序或现场为准；风大或检修时可能停运。",
+        "山顶风大，安排 2 小时足够；周末排队时间另算。"
+      ],
+      "hours": {
+        "text": "公园全天；索道周一 09:00–18:30，周二至周日 09:00–20:00（2026-08-31 起，以官方为准）",
+        "status": "secondary",
+        "verifiedAt": "2026-12-26",
+        "note": "索道时间来自官方公众号调整通知；公园时间来自旅行平台。",
+        "sourceIds": [
+          "jingshan-cableway",
+          "jingshan-wingon"
+        ]
+      },
+      "cost": {
+        "text": "公园免费；索道票价待核实",
+        "status": "pending",
+        "amountMin": null,
+        "amountMax": null,
+        "currency": "CNY",
+        "note": "索道费用未计入合计。"
+      },
+      "suggestedStayMinutes": 120,
+      "bookingRequired": "recommended",
+      "tags": [
+        "登高",
+        "城市全景",
+        "索道"
+      ],
+      "sources": [
+        {
+          "id": "jingshan-cableway",
+          "title": "珠海景山索道营业时间调整通知",
+          "publisher": "珠海景山索道（微信公众号）",
+          "type": "official",
+          "url": "https://mp.weixin.qq.com/s/xrZkjVasTQYfPrp9EWJ9lg",
+          "accessedAt": "2026-12-26",
+          "publishedAt": "2026-08-30"
+        },
+        {
+          "id": "jingshan-wingon",
+          "title": "景山公园参观攻略（地址参考）",
+          "publisher": "永安旅游",
+          "type": "secondary",
+          "url": "https://www.wingontravel.com/discovery/scenic-shangyou-20944/list/scenic-lianping-21550/scenic-zhuhai-31/scenic-jingshan-park-10539221",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "osm-jingshan-park",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.268054&mlon=113.5742785#map=18/22.268054/113.5742785",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "zhuhai-museum",
+      "name": "珠海博物馆",
+      "englishName": "Zhuhai Museum",
+      "layer": "sights",
+      "category": "museum",
+      "coordinates": {
+        "lat": 22.2960255,
+        "lng": 113.5716702,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区海虹路88号",
+      "addressStatus": "verified",
+      "addressNote": "地址来自珠海博物馆官网。",
+      "photo": {
+        "src": "images/places/zhuhai-museum.webp",
+        "alt": "珠海博物馆现代建筑外观",
+        "credit": {
+          "author": "钉钉",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8F%A0%E6%B5%B7%E5%8D%9A%E7%89%A9%E9%A6%86.jpg"
+        }
+      },
+      "why": "如果海风太大，或想给行程留一段室内时间，这里是很好的缓冲。建筑本身也值得看，常设展能快速补齐珠海的城市来历。",
+      "watchouts": [
+        "周一闭馆，法定节假日除外；16:30 后停止入馆。",
+        "个人免预约入馆（2026 年官方公告）；节假日与临时展览以官方为准。"
+      ],
+      "hours": {
+        "text": "周二至周日 09:00–17:00，16:30 停止入馆；周一闭馆（法定节假日除外）",
+        "status": "verified",
+        "verifiedAt": "2026-12-26",
+        "note": "来源为珠海博物馆官网公告。",
+        "sourceIds": [
+          "museum-hours",
+          "museum-news"
+        ]
+      },
+      "cost": {
+        "text": "免费",
+        "status": "free",
+        "amountMin": 0,
+        "amountMax": 0,
+        "currency": "CNY"
+      },
+      "suggestedStayMinutes": 90,
+      "bookingRequired": "not_required",
+      "tags": [
+        "博物馆",
+        "室内",
+        "免费"
+      ],
+      "sources": [
+        {
+          "id": "museum-hours",
+          "title": "关于调整珠海博物馆开放时间的公告",
+          "publisher": "珠海博物馆",
+          "type": "official",
+          "url": "https://www.zhmuseum.org.cn/home/xinxigonggaoInfo?id=79",
+          "accessedAt": "2026-12-26"
+        },
+        {
+          "id": "museum-news",
+          "title": "“春序和鸣——中国画作品展”在珠海博物馆开幕（含 2026 年开放信息）",
+          "publisher": "珠海博物馆",
+          "type": "official",
+          "url": "https://www.zhmuseum.org.cn/home/xinxixinwenInfo?id=938",
+          "accessedAt": "2026-12-26",
+          "publishedAt": "2026-04-03"
+        },
+        {
+          "id": "osm-zhuhai-museum",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2960255&mlon=113.5716702#map=18/22.2960255/113.5716702",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "haibin-park",
+      "name": "海滨公园",
+      "englishName": "Haibin Park",
+      "layer": "sights",
+      "category": "park",
+      "coordinates": {
+        "lat": 22.2620583,
+        "lng": 113.5801167,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区吉大海滨北路",
+      "addressStatus": "secondary",
+      "addressNote": "公园区域描述，无单一门牌。",
+      "photo": {
+        "src": "images/places/haibin-park.webp",
+        "alt": "绿树成荫的海滨公园步道",
+        "credit": {
+          "author": "Popolon",
+          "license": "CC BY-SA 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zhuhai-%E6%B5%B7%E6%BB%A8%E5%85%AC%E5%9B%AD.jpg"
+        }
+      },
+      "why": "在珠海渔女和香炉湾之间的大片城市绿地。它不是必打卡项；但如果还有半小时，又不想走远，来树下坐坐很合适。",
+      "watchouts": [
+        "全天开放为一般参考，公园设施与照明以现场为准。",
+        "沿海步道与机动车道相接，过马路请走人行设施。"
+      ],
+      "hours": {
+        "text": "全天开放（以现场公告为准）",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "未查到官方开放时间，按待核实处理。",
+        "sourceIds": [
+          "osm-haibin-park"
+        ]
+      },
+      "cost": {
+        "text": "免费",
+        "status": "free",
+        "amountMin": 0,
+        "amountMax": 0,
+        "currency": "CNY"
+      },
+      "suggestedStayMinutes": 60,
+      "bookingRequired": "not_required",
+      "tags": [
+        "城市公园",
+        "树荫",
+        "顺路"
+      ],
+      "sources": [
+        {
+          "id": "osm-haibin-park",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2620583&mlon=113.5801167#map=18/22.2620583/113.5801167",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    },
+    {
+      "id": "jiuzhou-port",
+      "name": "九洲港",
+      "englishName": "Jiuzhou Port",
+      "layer": "transport",
+      "category": "ferry_terminal",
+      "coordinates": {
+        "lat": 22.2429944,
+        "lng": 113.586235,
+        "crs": "WGS84"
+      },
+      "address": "广东省珠海市香洲区九洲港路",
+      "addressStatus": "secondary",
+      "addressNote": "港口区域名，无单一门牌。",
+      "photo": null,
+      "photoNote": "交通枢纽暂无可用实拍图，照片待补。",
+      "why": "后续赴港的水路衔接候选地。只作为后续计划的地点记录，不在本次 3 天草案内。",
+      "watchouts": [
+        "船班、票价、口岸通关与签注均需另行核实。",
+        "不要在没有官方信息的情况下把它写进返程日。"
+      ],
+      "hours": {
+        "text": "船班与码头运营时间待核实",
+        "status": "pending",
+        "verifiedAt": "2026-12-26",
+        "note": "未查证具体班次。",
+        "sourceIds": [
+          "osm-jiuzhou-port"
+        ]
+      },
+      "cost": {
+        "text": "船票待核实",
+        "status": "pending",
+        "amountMin": null,
+        "amountMax": null,
+        "currency": "CNY"
+      },
+      "suggestedStayMinutes": 30,
+      "bookingRequired": "required",
+      "tags": [
+        "港口",
+        "后续赴港",
+        "待核实"
+      ],
+      "sources": [
+        {
+          "id": "osm-jiuzhou-port",
+          "title": "OpenStreetMap 地点数据（坐标）",
+          "publisher": "OpenStreetMap contributors",
+          "type": "osm",
+          "url": "https://www.openstreetmap.org/?mlat=22.2429944&mlon=113.586235#map=18/22.2429944/113.586235",
+          "accessedAt": "2026-12-26"
+        }
+      ],
+      "lastVerifiedAt": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "tripId": "2027-new-year",
+  "updatedAt": "2026-12-26",
+  "note": "轻量执行待办，供移动端预览；完整行前清单将在设计方向确认后展开。",
+  "items": [
+    {
+      "id": "brief-hotel",
+      "category": "stay",
+      "title": "筛选并确认住宿片区（优先吉大—香洲）",
+      "due": "2026-12-15",
+      "priority": "high",
+      "status": "open",
+      "note": "不偏僻，夜间有餐饮；具体酒店未选。"
+    },
+    {
+      "id": "brief-rail",
+      "category": "transport",
+      "title": "确认广州／唐家湾 → 珠海的到达时间",
+      "due": "2026-12-18",
+      "priority": "high",
+      "status": "open",
+      "note": "车次与票价以铁路 12306 为准。"
+    },
+    {
+      "id": "brief-nye",
+      "category": "event",
+      "title": "从官方渠道核实跨年夜活动",
+      "due": "2026-12-27",
+      "priority": "high",
+      "status": "open",
+      "note": "目前没有写入倒计时、烟花或演出。"
+    },
+    {
+      "id": "brief-dinner",
+      "category": "restaurant",
+      "title": "确认跨年夜晚餐与是否需要预约",
+      "due": "2026-12-29",
+      "priority": "medium",
+      "status": "open",
+      "note": "餐厅未定，别把预估当报价。"
+    },
+    {
+      "id": "brief-weather",
+      "category": "weather",
+      "title": "出发前 48 小时查看天气和海风",
+      "due": "2026-12-29",
+      "priority": "medium",
+      "status": "open",
+      "note": "如风大，按备用方案改室内。"
+    },
+    {
+      "id": "brief-hk",
+      "category": "document",
+      "title": "若后续赴港，核对签注与口岸",
+      "due": "2027-01-01",
+      "priority": "medium",
+      "status": "open",
+      "note": "不属于本次 3 天草案。"
+    }
+  ],
+  "dayTasks": [
+    {
+      "id": "d1-check-nye",
+      "date": "2026-12-31",
+      "title": "出门前看一眼跨年活动的官方公告",
+      "detail": "只信官方渠道；没有核实就不临时加码。"
+    },
+    {
+      "id": "d1-layer",
+      "date": "2026-12-31",
+      "title": "带一件防风外套，海边傍晚会冷",
+      "detail": "停在海边的时间比想象中长，体感温度比市区低。"
+    },
+    {
+      "id": "d2-museum-check",
+      "date": "2027-01-01",
+      "title": "确认珠海博物馆当日开放",
+      "detail": "周一闭馆，16:30 停止入馆；节假日以官网为准。"
+    },
+    {
+      "id": "d3-checkout",
+      "date": "2027-01-02",
+      "title": "退房前确认行李寄存与返程车次",
+      "detail": "返程时间未定，不在最后一天安排远距离项目。"
+    }
+  ]
+}

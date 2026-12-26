@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/schemas/routes.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tripId",
+    "updatedAt",
+    "coordinateSystem",
+    "disclaimer",
+    "provider",
+    "segments"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "tripId": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "coordinateSystem": {
+      "const": "WGS84"
+    },
+    "disclaimer": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "object",
+      "required": [
+        "name",
+        "url",
+        "attribution"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/segment"
+      }
+    }
+  },
+  "$defs": {
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "day",
+        "fromPlaceId",
+        "toPlaceId",
+        "mode",
+        "modeLabel",
+        "profile",
+        "status",
+        "distanceMeters",
+        "durationSeconds",
+        "durationMinutes",
+        "geometry",
+        "via",
+        "transfers",
+        "viaSummary",
+        "provider",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string",
+          "format": "date"
+        },
+        "fromPlaceId": {
+          "type": "string"
+        },
+        "toPlaceId": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "walk",
+            "taxi",
+            "drive",
+            "bus",
+            "metro",
+            "rail",
+            "ferry"
+          ]
+        },
+        "modeLabel": {
+          "type": "string"
+        },
+        "profile": {
+          "enum": [
+            "foot",
+            "driving",
+            "public_transit",
+            "rail",
+            "ferry"
+          ]
+        },
+        "status": {
+          "enum": [
+            "calculated",
+            "pending",
+            "confirmed",
+            "cancelled"
+          ]
+        },
+        "distanceMeters": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "durationSeconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "durationMinutes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "type",
+                "coordinates"
+              ],
+              "properties": {
+                "type": {
+                  "const": "LineString"
+                },
+                "coordinates": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "via": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transfers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "viaSummary": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "object",
+          "required": [
+            "name",
+            "url",
+            "attribution"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "attribution": {
+              "type": "string"
+            },
+            "profile": {
+              "type": "string"
+            },
+            "queryUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "retrievedAt": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

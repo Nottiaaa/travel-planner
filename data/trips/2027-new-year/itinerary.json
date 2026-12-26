@@ -1,0 +1,303 @@
+{
+  "schemaVersion": "1.0.0",
+  "tripId": "2027-new-year",
+  "updatedAt": "2026-12-26",
+  "status": "draft",
+  "name": "草案 A · 沿着海岸线跨年",
+  "planNote": "草案仅供讨论；不是最终行程，也不是预订或营业时间的保证。终点住宿未定，返程车次未定。",
+  "timezone": "Asia/Shanghai",
+  "days": [
+    {
+      "date": "2026-12-31",
+      "label": "DAY 01",
+      "color": "#29483C",
+      "theme": "从黄昏，走到灯火",
+      "shortTheme": "抵达 · 海岸线 · 夜晚",
+      "summary": "把第一天留给海岸线。到达后只做一件事：沿着海，慢慢走到夜里。",
+      "reminders": [
+        "跨年倒计时、烟花、演出与餐厅活动都尚未核实，本草案不安排“跨年节目”。",
+        "住宿未定，21:15 之后的返回方式暂不计入路线。",
+        "这是一份讨论稿；确认住宿与到达时间后，整段时间要重新校准。"
+      ],
+      "items": [
+        {
+          "id": "d1-arrive",
+          "placeId": "zhuhai-station",
+          "start": "15:10",
+          "end": "15:30",
+          "title": "珠海站 · 到达与汇合",
+          "activity": "从广州南和唐家湾分别抵达，先不把车次写死；见面后寄存行李、叫车去海边。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "pending",
+          "bookingLabel": "高铁票待预订",
+          "flexibility": "fixed",
+          "incomingRouteId": null,
+          "backup": "若到达时间延后，先压缩爱情邮局的停留，不要压缩晚饭。"
+        },
+        {
+          "id": "d1-lovers",
+          "placeId": "lovers-post",
+          "start": "15:55",
+          "end": "16:25",
+          "title": "爱情邮局 · 灯塔",
+          "activity": "看一眼灯塔与海滨泳场，把海岸步道的起点当作跨年这天的开场。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "not_required",
+          "bookingLabel": "无需预订",
+          "flexibility": "flexible",
+          "incomingRouteId": "d1-station-lovers",
+          "backup": "若海边风大，直接去海韵城室内休息。"
+        },
+        {
+          "id": "d1-xianglu",
+          "placeId": "xianglu-bay",
+          "start": "17:05",
+          "end": "17:45",
+          "title": "香炉湾沙滩 · 日落前到海边",
+          "activity": "沿沙滩慢走，等光线变暖。只走一段，不用把整片海滩走完。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "not_required",
+          "bookingLabel": "无需预订",
+          "flexibility": "flexible",
+          "incomingRouteId": "d1-lovers-xianglu",
+          "backup": "若风大或下雨，改到海韵城室内，把日落留给下一次。",
+          "backupPlaceId": "haiyun-city"
+        },
+        {
+          "id": "d1-fisher",
+          "placeId": "fisher-girl",
+          "start": "18:05",
+          "end": "18:25",
+          "title": "珠海渔女 · 海边暮色",
+          "activity": "沿香炉湾走到渔女。此时是暮色，不是日落；不赶时间，看一眼就继续走。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "not_required",
+          "bookingLabel": "无需预订",
+          "flexibility": "flexible",
+          "incomingRouteId": "d1-xianglu-fisher",
+          "backup": "若人太多，不停留，直接去晚饭。"
+        },
+        {
+          "id": "d1-haiyun",
+          "placeId": "haiyun-city",
+          "start": "18:40",
+          "end": "19:55",
+          "title": "海韵城 · 跨年夜晚餐",
+          "activity": "在商城里选一家当天想吃的店，不提前锁死。留足 75 分钟，不赶下一班。",
+          "cost": {
+            "text": "约 ¥120–160 / 人（估算）",
+            "status": "estimate",
+            "amountMin": 120,
+            "amountMax": 160,
+            "currency": "CNY",
+            "perPerson": true,
+            "note": "跨年夜晚餐预留，不是报价；具体餐厅未定。"
+          },
+          "bookingStatus": "pending",
+          "bookingLabel": "餐厅与预约待确认",
+          "flexibility": "flexible",
+          "incomingRouteId": "d1-fisher-haiyun",
+          "backup": "若排队太久，改在商场内换一家店，或先吃简餐再回海边。"
+        },
+        {
+          "id": "d1-sunmoon",
+          "placeId": "sun-moon-shell",
+          "start": "20:05",
+          "end": "21:15",
+          "title": "日月贝 · 野狸岛夜色",
+          "activity": "看日月贝亮灯后的样子，往野狸岛方向走一段。没有安排倒计时或演出。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "not_required",
+          "bookingLabel": "无需预订（只看外观）",
+          "flexibility": "flexible",
+          "incomingRouteId": "d1-haiyun-sunmoon",
+          "backup": "若天气变差，留在海韵城，早点回住宿。",
+          "backupPlaceId": "haiyun-city"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "label": "DAY 02",
+      "color": "#C98C6B",
+      "theme": "登高，然后把傍晚留白",
+      "shortTheme": "景山 · 博物馆 · 公园",
+      "summary": "新年第一天不抢早。从高处看一眼海湾，再回到博物馆和树荫里。",
+      "reminders": [
+        "索道营业时段以官方小程序为准；公园本身全天开放。",
+        "午餐留在海韵城，具体餐厅不锁死。",
+        "17:00 以后不排硬性项目，留给天气和体力。"
+      ],
+      "items": [
+        {
+          "id": "d2-jingshan",
+          "placeId": "jingshan-park",
+          "start": "10:00",
+          "end": "12:00",
+          "title": "景山公园 · 登高看海湾",
+          "activity": "看体力选索道上山、步行下撤；不追求把每条栈道走完。",
+          "cost": {
+            "text": "索道票价待核实",
+            "status": "pending",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY",
+            "note": "公园免费；索道票价和是否运营待核实，未计入餐饮之外的合计。"
+          },
+          "bookingStatus": "pending",
+          "bookingLabel": "索道票以官方/现场为准",
+          "flexibility": "flexible",
+          "incomingRouteId": null,
+          "backup": "若索道停运或下雨，直接改去珠海博物馆。",
+          "backupPlaceId": "zhuhai-museum"
+        },
+        {
+          "id": "d2-haiyun",
+          "placeId": "haiyun-city",
+          "start": "12:20",
+          "end": "13:40",
+          "title": "海韵城 · 慢慢吃午饭",
+          "activity": "给午饭留 80 分钟。昨晚没吃到的店，今天可以再来看看；也可换一家。",
+          "cost": {
+            "text": "约 ¥70–110 / 人（估算）",
+            "status": "estimate",
+            "amountMin": 70,
+            "amountMax": 110,
+            "currency": "CNY",
+            "perPerson": true,
+            "note": "午餐预留估算，不是报价。"
+          },
+          "bookingStatus": "pending",
+          "bookingLabel": "餐厅待定",
+          "flexibility": "flexible",
+          "incomingRouteId": "d2-jingshan-haiyun",
+          "backup": "若想换口味，可在吉大片区另找，但本草案不写未核实的店名。"
+        },
+        {
+          "id": "d2-museum",
+          "placeId": "zhuhai-museum",
+          "start": "14:05",
+          "end": "15:35",
+          "title": "珠海博物馆 · 室内一站",
+          "activity": "看常设展，也给海风行程留一个不受天气影响的缓冲点。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "not_required",
+          "bookingLabel": "个人免预约入馆",
+          "flexibility": "flexible",
+          "incomingRouteId": "d2-haiyun-museum",
+          "backup": "周一闭馆；如遇临时闭馆，改去海滨公园或海韵城。"
+        },
+        {
+          "id": "d2-haibin",
+          "placeId": "haibin-park",
+          "start": "15:50",
+          "end": "17:00",
+          "title": "海滨公园 · 把傍晚留白",
+          "activity": "在树下和海边坐一会儿。之后没有固定项目，想吃晚饭时再决定。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "not_required",
+          "bookingLabel": "无需预订",
+          "flexibility": "flexible",
+          "incomingRouteId": "d2-museum-haibin",
+          "backup": "若天气好，可以沿情侣路继续走；若想回住宿，随时结束。"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "label": "DAY 03",
+      "color": "#5F7488",
+      "theme": "最后一段海风",
+      "shortTheme": "野狸岛 · 返程",
+      "summary": "最后一天只留一个早上。去岛上走一小段，然后回到车站。",
+      "reminders": [
+        "09:30 出发前完成退房；是否寄存行李以住宿回复为准。",
+        "返程车次、从车站出发的时间与是否顺路赴港都还没确定。"
+      ],
+      "items": [
+        {
+          "id": "d3-yeli",
+          "placeId": "yeli-island",
+          "start": "09:30",
+          "end": "10:45",
+          "title": "野狸岛 · 最后一段海风",
+          "activity": "只走一小段环岛步道，不追求走完整圈。把行李处理和返程时间放在前面。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "not_required",
+          "bookingLabel": "无需预订",
+          "flexibility": "flexible",
+          "incomingRouteId": null,
+          "backup": "若起晚了，就跳过这一段，直接回住宿取行李。"
+        },
+        {
+          "id": "d3-station",
+          "placeId": "zhuhai-station",
+          "start": "11:15",
+          "end": "11:45",
+          "title": "珠海站 · 返程留白",
+          "activity": "回到珠海站，留足进站和取行李时间。后续赴港不在本草案内。",
+          "cost": {
+            "text": "免费",
+            "status": "free",
+            "amountMin": 0,
+            "amountMax": 0,
+            "currency": "CNY"
+          },
+          "bookingStatus": "pending",
+          "bookingLabel": "返程车次待预订",
+          "flexibility": "fixed",
+          "incomingRouteId": "d3-yeli-station",
+          "backup": "若返程较晚，可在车站附近休息，不临时增加景点。"
+        }
+      ]
+    }
+  ]
+}

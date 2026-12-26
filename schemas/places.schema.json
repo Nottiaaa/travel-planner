@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/schemas/places.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tripId",
+    "updatedAt",
+    "coordinateSystem",
+    "places"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "tripId": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "coordinateSystem": {
+      "const": "WGS84"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "places": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/place"
+      }
+    }
+  },
+  "$defs": {
+    "credit": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "author",
+        "license",
+        "licenseUrl",
+        "sourceUrl"
+      ],
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "licenseUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "publisher",
+        "type",
+        "url",
+        "accessedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "official",
+            "osm",
+            "secondary",
+            "photo",
+            "other"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "accessedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "layer",
+        "category",
+        "coordinates",
+        "address",
+        "addressStatus",
+        "why",
+        "watchouts",
+        "hours",
+        "cost",
+        "suggestedStayMinutes",
+        "bookingRequired",
+        "sources",
+        "lastVerifiedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "englishName": {
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "sights",
+            "beaches",
+            "food",
+            "transport",
+            "stay"
+          ]
+        },
+        "category": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lat",
+            "lng",
+            "crs"
+          ],
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lng": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "crs": {
+              "const": "WGS84"
+            }
+          }
+        },
+        "address": {
+          "type": "string"
+        },
+        "addressStatus": {
+          "enum": [
+            "verified",
+            "secondary",
+            "pending"
+          ]
+        },
+        "addressNote": {
+          "type": "string"
+        },
+        "photo": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/photo"
+            }
+          ]
+        },
+        "photoNote": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "watchouts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "hours": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status",
+            "verifiedAt",
+            "sourceIds"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "verified",
+                "secondary",
+                "pending"
+              ]
+            },
+            "verifiedAt": {
+              "type": "string",
+              "format": "date"
+            },
+            "note": {
+              "type": "string"
+            },
+            "sourceIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status",
+            "currency"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "free",
+                "estimate",
+                "pending"
+              ]
+            },
+            "amountMin": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "amountMax": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": "string"
+            },
+            "perPerson": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "suggestedStayMinutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bookingRequired": {
+          "enum": [
+            "not_required",
+            "recommended",
+            "required",
+            "unknown"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoriteDefault": {
+          "type": "boolean"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "lastVerifiedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "alt",
+        "credit"
+      ],
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "credit": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "author",
+            "license",
+            "licenseUrl",
+            "sourceUrl"
+          ],
+          "properties": {
+            "author": {
+              "type": "string"
+            },
+            "license": {
+              "type": "string"
+            },
+            "licenseUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "sourceUrl": {
+              "type": "string",
+              "format": "uri"
+            }
+          }
+        }
+      }
+    }
+  }
+}

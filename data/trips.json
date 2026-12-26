@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "notes": "Public planning data only. No names, identity documents, order numbers, API keys or booking credentials belong in this repository.",
+  "trips": [
+    {
+      "id": "2027-new-year",
+      "slug": "2027-new-year",
+      "title": "2027 · 跨年海岸",
+      "shortTitle": "跨年海岸",
+      "subtitle": "把跨年夜，留给海风。",
+      "englishSubtitle": "A quieter New Year, by the sea.",
+      "summary": "从广州与珠海唐家湾出发，两个人在海边汇合。先把方向、动线和留白放在同一张地图上。",
+      "coverImage": "images/cover-new-year.webp",
+      "coverAlt": "蓝调时刻的珠海大剧院日月贝，金色灯光映在海面",
+      "coverCredit": {
+        "author": "Jayden Chao",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E8%90%BD%E4%B8%8B%E7%9A%84%E6%97%A5%E6%9C%88%E8%B2%9D_(2026).jpg"
+      },
+      "destination": "珠海",
+      "destinationStatus": "proposed",
+      "origins": [
+        "广州",
+        "珠海 · 唐家湾"
+      ],
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-02",
+      "datesStatus": "proposed",
+      "dateNote": "拟定 3 天 2 夜，日期尚未确认",
+      "travelers": {
+        "count": 2,
+        "label": "两人 · 情侣"
+      },
+      "budget": {
+        "amount": null,
+        "currency": "CNY",
+        "status": "undecided",
+        "label": "预算待定"
+      },
+      "progress": {
+        "percent": 25,
+        "label": "方向与动线草案",
+        "note": "需求已整理；关键决策与预订尚未开始"
+      },
+      "status": "planning",
+      "updatedAt": "2026-12-26"
+    }
+  ]
+}

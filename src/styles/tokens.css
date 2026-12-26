@@ -1,0 +1,96 @@
+/* Editorial Atlas — design tokens
+   Palette, type, spacing, radii and elevation live here. Pages consume tokens only. */
+
+:root {
+  --bg: #f7f6f2;
+  --bg-elevated: #fbfaf6;
+  --bg-subtle: #f0eee7;
+  --surface: #fffefb;
+  --surface-strong: #f2f0e9;
+  --ink: #202822;
+  --ink-soft: #3e4b42;
+  --muted: #69736c;
+  --faint: #8f9890;
+  --line: #dedad0;
+  --line-strong: #c8c4b6;
+  --line-soft: #eae7de;
+  --brand: #29483c;
+  --brand-strong: #1f372d;
+  --brand-fill: #29483c;
+  --brand-fill-hover: #1f3b30;
+  --on-brand: #f7f6f2;
+  --brand-soft: #e4ebe3;
+  --sage: #a8b5a2;
+  --sage-soft: #e3e8dd;
+  --terra: #c98c6b;
+  --terra-strong: #a86d51;
+  --terra-soft: #f2e3da;
+  --slate: #5f7488;
+  --slate-soft: #e3e9ed;
+  --warning: #9e6c2d;
+  --warning-soft: #f3e8d5;
+  --danger: #a94b3f;
+  --danger-soft: #f2dfda;
+  --success: #3d6b50;
+  --success-soft: #e4eee6;
+  --overlay: rgba(28, 35, 30, 0.5);
+  --map-chip-bg: rgba(255, 254, 251, 0.96);
+  --selection: rgba(201, 140, 107, 0.28);
+  --shadow-1: 0 1px 2px rgba(25, 37, 30, 0.04), 0 12px 30px rgba(25, 37, 30, 0.045);
+  --shadow-2: 0 2px 8px rgba(25, 37, 30, 0.06), 0 24px 60px rgba(25, 37, 30, 0.11);
+  --shadow-pop: 0 10px 32px rgba(25, 37, 30, 0.14);
+  --shadow-photo: 0 16px 44px rgba(25, 37, 30, 0.12);
+  --font-sans: "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "DM Serif Display", "Iowan Old Style", "Baskerville", Georgia, serif;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --header-height: 76px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  --bg: #111713;
+  --bg-elevated: #151c17;
+  --bg-subtle: #1a221c;
+  --surface: #18201a;
+  --surface-strong: #202a22;
+  --ink: #eef0e8;
+  --ink-soft: #ccd4cb;
+  --muted: #9ba79d;
+  --faint: #7c897f;
+  --line: #2c3830;
+  --line-strong: #3c4b40;
+  --line-soft: #242e27;
+  --brand: #a2b9a4;
+  --brand-strong: #c0d1c0;
+  --brand-fill: #426b56;
+  --brand-fill-hover: #507a63;
+  --on-brand: #f5f3ec;
+  --brand-soft: #233229;
+  --sage: #8a9c85;
+  --sage-soft: #2a362c;
+  --terra: #d79b7a;
+  --terra-strong: #e3ac8c;
+  --terra-soft: #392a22;
+  --slate: #8ea4b8;
+  --slate-soft: #26323a;
+  --warning: #d6a464;
+  --warning-soft: #3a2f1e;
+  --danger: #db8a7f;
+  --danger-soft: #3a2624;
+  --success: #8fbba0;
+  --success-soft: #22352a;
+  --overlay: rgba(0, 0, 0, 0.62);
+  --map-chip-bg: rgba(24, 32, 26, 0.96);
+  --selection: rgba(215, 155, 122, 0.26);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.2), 0 14px 30px rgba(0, 0, 0, 0.18);
+  --shadow-2: 0 6px 20px rgba(0, 0, 0, 0.25), 0 30px 70px rgba(0, 0, 0, 0.35);
+  --shadow-pop: 0 14px 38px rgba(0, 0, 0, 0.4);
+  --shadow-photo: 0 16px 44px rgba(0, 0, 0, 0.3);
+}

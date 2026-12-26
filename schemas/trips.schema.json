@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/schemas/trips.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "trips"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "trips": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/trip"
+      }
+    }
+  },
+  "$defs": {
+    "credit": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "author",
+        "license",
+        "licenseUrl",
+        "sourceUrl"
+      ],
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "licenseUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "trip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "slug",
+        "title",
+        "shortTitle",
+        "subtitle",
+        "englishSubtitle",
+        "summary",
+        "coverImage",
+        "coverAlt",
+        "coverCredit",
+        "destination",
+        "destinationStatus",
+        "origins",
+        "startDate",
+        "endDate",
+        "datesStatus",
+        "dateNote",
+        "travelers",
+        "budget",
+        "progress",
+        "status",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "shortTitle": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "englishSubtitle": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "coverImage": {
+          "type": "string"
+        },
+        "coverAlt": {
+          "type": "string"
+        },
+        "coverCredit": {
+          "$ref": "#/$defs/credit"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "destinationStatus": {
+          "enum": [
+            "proposed",
+            "confirmed",
+            "undecided"
+          ]
+        },
+        "origins": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "startDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "datesStatus": {
+          "enum": [
+            "proposed",
+            "confirmed",
+            "undecided"
+          ]
+        },
+        "dateNote": {
+          "type": "string"
+        },
+        "travelers": {
+          "type": "object",
+          "required": [
+            "count",
+            "label"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "label": {
+              "type": "string"
+            },
+            "originLabels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "budget": {
+          "type": "object",
+          "required": [
+            "amount",
+            "currency",
+            "status",
+            "label"
+          ],
+          "properties": {
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "undecided",
+                "estimated",
+                "confirmed"
+              ]
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "progress": {
+          "type": "object",
+          "required": [
+            "percent",
+            "label"
+          ],
+          "properties": {
+            "percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "label": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "idea",
+            "planning",
+            "ready",
+            "traveling",
+            "completed",
+            "archived"
+          ]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    }
+  }
+}

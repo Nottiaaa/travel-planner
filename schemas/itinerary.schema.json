@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atlas.local/schemas/itinerary.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "tripId",
+    "updatedAt",
+    "status",
+    "name",
+    "planNote",
+    "timezone",
+    "days"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "tripId": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "confirmed",
+        "archived"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "planNote": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/day"
+      }
+    }
+  },
+  "$defs": {
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "label",
+        "color",
+        "theme",
+        "shortTheme",
+        "summary",
+        "reminders",
+        "items"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "label": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "theme": {
+          "type": "string"
+        },
+        "shortTheme": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "reminders": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "placeId",
+        "start",
+        "end",
+        "title",
+        "activity",
+        "cost",
+        "bookingStatus",
+        "bookingLabel",
+        "flexibility",
+        "incomingRouteId",
+        "backup"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "placeId": {
+          "type": "string"
+        },
+        "start": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "activity": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "status",
+            "currency"
+          ],
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "free",
+                "estimate",
+                "pending"
+              ]
+            },
+            "amountMin": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "amountMax": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "currency": {
+              "type": "string"
+            },
+            "perPerson": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "bookingStatus": {
+          "enum": [
+            "not_required",
+            "pending",
+            "reserved",
+            "confirmed"
+          ]
+        },
+        "bookingLabel": {
+          "type": "string"
+        },
+        "flexibility": {
+          "enum": [
+            "fixed",
+            "flexible"
+          ]
+        },
+        "incomingRouteId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "backup": {
+          "type": "string"
+        },
+        "backupPlaceId": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
