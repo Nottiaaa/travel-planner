@@ -1,0 +1,30 @@
+.cross-border { max-width: 1120px; }
+.cross-border section { padding: 24px 0; border-top: 1px solid var(--line); }
+.cross-border h2 { margin: 0 0 12px; font-size: clamp(22px, 2.6vw, 32px); font-weight: 500; }
+.cross-border h3 { font-size: 18px; margin: 12px 0; font-weight: 600; }
+.cross-border p, .cross-border dd { color: var(--ink-soft); line-height: 1.75; font-size: 14px; }
+.cross-border a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.cross-border__choices { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.cross-border__choices button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--radius-sm); padding: 8px 12px; min-height: 44px; cursor: pointer; font-size: 14px; }
+.cross-border__choices button[aria-pressed="true"] { color: var(--on-brand); background: var(--brand-fill); border-color: var(--brand-fill); }
+.cross-border__choices span { margin-left: 4px; font-variant-numeric: tabular-nums; }
+.cross-border__route { margin: 12px 0 0; }
+.cross-border__route > div { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
+.cross-border__route dt { color: var(--brand); font-weight: 600; }
+.cross-border__route dd { margin: 0; }
+.cross-border__columns, .cross-border__budget { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px,4vw,44px); }
+.cross-border__quotes, .cross-border footer ul { list-style: none; margin: 0; padding: 0; }
+.cross-border__quotes li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.cross-border__quotes a, .cross-border__quotes strong { font-weight: 600; }
+.cross-border__quotes p { margin: 3px 0 0; }
+.cross-border details { margin-top: 16px; }
+.cross-border summary { cursor: pointer; }
+.cross-border__budget { padding: 16px; background: var(--bg-subtle); border-radius: var(--radius-md); align-items: center; }
+.cross-border__budget label { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 8px 0; }
+.cross-border__budget input { min-width: 0; width: 108px; min-height: 42px; padding: 6px 8px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-xs); }
+.cross-border__budget output { color: var(--brand); font-size: clamp(28px,4vw,40px); font-variant-numeric: tabular-nums; }
+.cross-border footer ul { display: flex; gap: 8px 16px; flex-wrap: wrap; }
+@media (max-width: 680px) {
+  .cross-border__columns, .cross-border__budget { grid-template-columns: 1fr; }
+  .cross-border__route > div { grid-template-columns: 60px minmax(0,1fr); }
+}

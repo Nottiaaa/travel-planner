@@ -11,6 +11,8 @@ import { BudgetPage } from "./pages/BudgetPage";
 import { AlternativesPage } from "./pages/AlternativesPage";
 import { ChecklistPage } from "./pages/ChecklistPage";
 
+import { CrossBorderPage } from "./pages/CrossBorderPage";
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -29,6 +31,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/trips/:slug" element={<WorkbenchPage />} />
             <Route path="/trips/:slug/execution" element={<ExecutionPage />} />
+            <Route path="/trips/:slug/cross-border" element={<CrossBorderPage />} />
             <Route path="/trips/:slug/hotels" element={<HotelsPage />} />
             <Route path="/trips/:slug/budget" element={<BudgetPage />} />
             <Route path="/trips/:slug/alternatives" element={<AlternativesPage />} />

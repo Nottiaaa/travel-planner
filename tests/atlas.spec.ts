@@ -11,8 +11,8 @@ test.describe("desktop · editorial home", () => {
 
     await page.goto("/");
     await expect(page).toHaveTitle(/Atlas/);
-    await expect(page.locator("h1")).toContainText("把跨年夜");
-    await expect(page.locator("h1")).toContainText("留给海风");
+    await expect(page.locator("h1")).toContainText("珠海跨年");
+    await expect(page.locator("h1")).toContainText("元旦去香港");
     await expect(page.locator(".trip-row:not(.trip-row--new)")).toHaveCount(1);
     await expect(page.locator(".trip-row__title")).toHaveText("2027 · 跨年海岸");
     await expect(page.locator(".decision")).toHaveCount(4);
@@ -309,7 +309,7 @@ test.describe("mobile · execution mode (390×844)", () => {
     await expectNoHorizontalOverflow(page);
 
     await page.locator(".mobile-tabbar__item").filter({ hasText: "总览" }).click();
-    await expect(page.locator(".m-overview h1")).toContainText("把跨年夜");
+    await expect(page.locator(".m-overview h1")).toContainText("珠海跨年");
     await expect(page.locator(".m-overview")).toContainText("为什么是这趟旅行");
     await expect(page.locator(".m-overview")).toContainText("还在等你们拍板");
     await page.getByRole("button", { name: "打开地图" }).click();
@@ -320,7 +320,7 @@ test.describe("mobile · execution mode (390×844)", () => {
 
   test("mobile home stays editorial and phone-friendly; local create dialog is reachable", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator("h1")).toContainText("把跨年夜");
+    await expect(page.locator("h1")).toContainText("珠海跨年");
     await expect(page.locator(".site-nav")).toBeHidden();
     await expect(page.locator(".site-header__new")).toBeVisible();
     await expectNoHorizontalOverflow(page);

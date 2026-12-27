@@ -705,6 +705,13 @@ function MoreView({
 
       <div className="m-more__group">
         <span className="eyebrow">PLAN DEEPER</span>
+        {trip.slug === "2027-new-year" && (
+          <Link to={`/trips/${trip.slug}/cross-border`} className="m-more-row">
+            <span className="m-more-row__icon"><MapPin size={18} strokeWidth={1.7} aria-hidden /></span>
+            <span><strong>珠港跨年</strong><small>路线、酒店与预算</small></span>
+            <ChevronRight size={16} strokeWidth={1.7} aria-hidden />
+          </Link>
+        )}
         <Link to={`/trips/${trip.slug}/alternatives`} className="m-more-row">
           <span className="m-more-row__icon"><Columns3 size={18} strokeWidth={1.7} aria-hidden /></span>
           <span><strong>候选方案对比</strong><small>三套方案 · 可调权重</small></span>

@@ -483,6 +483,12 @@ export function WorkbenchPage() {
 
         <nav className="wb-sidebar__nav wb-sidebar__modules" aria-label="旅行规划模块">
           <span className="eyebrow sidebar-label wb-sidebar__modules-label">深入规划</span>
+          {slug === "2027-new-year" && (
+            <Link to={`/trips/${slug}/cross-border`} className="wb-nav-link wb-nav-link--sub" title="珠港跨年">
+              <Route size={16} strokeWidth={1.7} aria-hidden />
+              <span className="sidebar-label">珠港跨年</span>
+            </Link>
+          )}
           <Link to={`/trips/${slug}/alternatives`} className="wb-nav-link wb-nav-link--sub" title="候选方案对比">
             <Columns3 size={16} strokeWidth={1.7} aria-hidden />
             <span className="sidebar-label">候选方案</span>

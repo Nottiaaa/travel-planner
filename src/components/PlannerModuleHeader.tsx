@@ -6,6 +6,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { key: "workbench", label: "工作台", suffix: "" },
+  { key: "cross-border", label: "珠港跨年", suffix: "/cross-border" },
   { key: "alternatives", label: "候选方案", suffix: "/alternatives" },
   { key: "hotels", label: "住宿", suffix: "/hotels" },
   { key: "budget", label: "预算", suffix: "/budget" },
@@ -23,7 +24,7 @@ export function PlannerModuleHeader({ trip, active }: { trip: TripSummary; activ
           <span className="module-header__trip">{trip.title}</span>
         </div>
         <nav className="module-nav" aria-label="旅行规划模块">
-          {NAV.map((item) => (
+          {NAV.filter(item => item.key !== "cross-border" || trip.slug === "2027-new-year").map((item) => (
             <NavLink
               key={item.key}
               to={`/trips/${trip.slug}${item.suffix}`}
