@@ -5,34 +5,23 @@ import {
   useRef,
   useState,
   type CSSProperties,
-  type KeyboardEvent as ReactKeyboardEvent,
-  type PointerEvent as ReactPointerEvent,
 } from "react";
-import { Link, NavLink, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import {
   CarFront,
-  BedDouble,
   ChevronLeft,
-  ChevronRight,
   Database,
   Footprints,
   House,
   Map as MapIcon,
   MapPin,
-  ListChecks,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Route,
-  Smartphone,
   Sparkles,
-  WalletCards,
-  Columns3,
   SlidersHorizontal,
+  WalletCards,
 } from "lucide-react";
 import { Brand } from "../components/Brand";
-import { ThemeToggle } from "../components/ThemeToggle";
 import { StatusBadge, badgeToneForTripStatus } from "../components/StatusBadge";
-import { SourcesDialog } from "../components/SourcesDialog";
+import { usePlannerLayout } from "../components/PlannerLayout";
 import { ItineraryEditorDialog } from "../components/ItineraryEditorDialog";
 import { MapSurface } from "../map/MapSurface";
 import { MobileTripApp } from "../mobile/MobileTripApp";
@@ -44,7 +33,6 @@ import { useMediaQuery } from "../lib/useStoredState";
 import {
   bookingStatusLabels,
   formatDateCN,
-  formatDateRange,
   formatDistance,
   formatMinutes,
   formatStay,
@@ -67,14 +55,6 @@ import type {
   TripBundle,
   TripSummary,
 } from "../types/travel";
-
-const COLLAPSED_NAV_WIDTH = 76;
-const RESIZER_TOTAL = 16;
-const MIN_MAP_WIDTH = 360;
-const MIN_CENTER_WIDTH = 380;
-const MIN_NAV_WIDTH = 220;
-
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -269,34 +249,20 @@ export function WorkbenchPage() {
     [baseBundle, localItinerary.itinerary],
   );
   const isMobile = useMediaQuery("(max-width: 1099px)");
-  const [activeDate, setActiveDate] = useState(() => bundle?.itinerary.days[0]?.date ?? "");
+  const { activeDate, setActiveDate, openSources, centerDivider } = usePlannerLayout();
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
   const [mapFullscreen, setMapFullscreen] = useState(false);
-  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
-  const [navCollapsed, setNavCollapsed] = useState(false);
-  const [navWidth, setNavWidth] = useState(() =>
-    typeof window === "undefined" ? 242 : clamp(Math.round(window.innerWidth * 0.168), 226, 270),
-  );
-  const [centerWidth, setCenterWidth] = useState(() =>
-    typeof window === "undefined" ? 546 : clamp(Math.round(window.innerWidth * 0.38), 390, 590),
-  );
-  const workbenchRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const stopRefs = useRef(new Map<string, HTMLButtonElement>());
   const favorites = useFavorites(slug, bundle?.places.places ?? []);
 
-  const activeDay = useMemo(
-    () => bundle?.itinerary.days.find((day) => day.date === activeDate) ?? bundle?.itinerary.days[0] ?? null,
-    [bundle, activeDate],
-  );
+  const activeDay = bundle?.itinerary.days.find((day) => day.date === activeDate);
 
   useEffect(() => {
-    if (!activeDay) return;
-    if (bundle && !bundle.itinerary.days.some((day) => day.date === activeDate)) {
-      setActiveDate(bundle.itinerary.days[0].date);
-    }
-  }, [activeDate, activeDay, bundle]);
+    setSelectedPlaceId(null);
+    scrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [activeDate]);
 
   useEffect(() => {
     if (!mapFullscreen) return;
@@ -306,62 +272,6 @@ export function WorkbenchPage() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mapFullscreen]);
-
-  const navCol = navCollapsed ? COLLAPSED_NAV_WIDTH : navWidth;
-  const maxCenter = Math.max(
-    MIN_CENTER_WIDTH,
-    (typeof window === "undefined" ? 1440 : window.innerWidth) - navCol - RESIZER_TOTAL - MIN_MAP_WIDTH,
-  );
-  const effectiveCenter = clamp(centerWidth, MIN_CENTER_WIDTH, maxCenter);
-
-  const gridStyle = {
-    "--nav-col": `${navCol}px`,
-    "--center-col": `${effectiveCenter}px`,
-  } as CSSProperties;
-
-  const startResize = (target: "nav" | "center") => (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (target === "nav" && navCollapsed) return;
-    event.preventDefault();
-    const startX = event.clientX;
-    const startNav = navWidth;
-    const startCenter = effectiveCenter;
-    document.body.classList.add("is-resizing");
-
-    const width = window.innerWidth;
-    const onMove = (moveEvent: PointerEvent) => {
-      const delta = moveEvent.clientX - startX;
-      if (target === "nav") {
-        const maxNav = Math.max(MIN_NAV_WIDTH, width - effectiveCenter - RESIZER_TOTAL - MIN_MAP_WIDTH);
-        setNavWidth(clamp(startNav + delta, MIN_NAV_WIDTH, Math.min(320, maxNav)));
-      } else {
-        const maxCenterAtDrag = Math.max(MIN_CENTER_WIDTH, width - navCol - RESIZER_TOTAL - MIN_MAP_WIDTH);
-        setCenterWidth(clamp(startCenter + delta, MIN_CENTER_WIDTH, maxCenterAtDrag));
-      }
-    };
-    const onUp = () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerup", onUp);
-      window.removeEventListener("pointercancel", onUp);
-      document.body.classList.remove("is-resizing");
-    };
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    window.addEventListener("pointercancel", onUp);
-  };
-
-  const resizeWithKeyboard = (target: "nav" | "center") => (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-    event.preventDefault();
-    const delta = event.key === "ArrowRight" ? 16 : -16;
-    if (target === "nav") {
-      if (navCollapsed) return;
-      const maxNav = Math.max(MIN_NAV_WIDTH, window.innerWidth - effectiveCenter - RESIZER_TOTAL - MIN_MAP_WIDTH);
-      setNavWidth((value) => clamp(value + delta, MIN_NAV_WIDTH, Math.min(320, maxNav)));
-    } else {
-      const maxCenterNow = Math.max(MIN_CENTER_WIDTH, window.innerWidth - navCol - RESIZER_TOTAL - MIN_MAP_WIDTH);
-      setCenterWidth((value) => clamp(value + delta, MIN_CENTER_WIDTH, maxCenterNow));
-    }
-  };
 
   if (!trip) {
     return (
@@ -422,15 +332,6 @@ export function WorkbenchPage() {
   const stats = getDayStats(currentDay, bundle.routes.segments, bundle.overview.travelers.count);
   const selectedPlace = selectedPlaceId ? placeMap.get(selectedPlaceId) ?? null : null;
 
-  const changeDay = (date: string) => {
-    if (date === activeDate) return;
-    setActiveDate(date);
-    setSelectedPlaceId(null);
-    window.requestAnimationFrame(() => {
-      scrollRef.current?.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-    });
-  };
-
   const selectTimelineItem = (placeId: string) => {
     setSelectedPlaceId((previous) => (previous === placeId ? null : placeId));
     const node = stopRefs.current.get(placeId);
@@ -443,141 +344,9 @@ export function WorkbenchPage() {
 
   return (
     <div
-      ref={workbenchRef}
       className={cx("workbench", mapFullscreen && "is-map-fullscreen")}
-      style={gridStyle}
       data-active-date={currentDay.date}
     >
-      <aside className={cx("wb-sidebar", navCollapsed && "is-collapsed")} aria-label="旅行工作台导航">
-        <div className="wb-sidebar__head">
-          <Brand markOnly={navCollapsed} compact />
-          <button
-            type="button"
-            className="icon-button icon-button--quiet wb-sidebar__collapse"
-            onClick={() => setNavCollapsed((value) => !value)}
-            aria-label={navCollapsed ? "展开侧栏" : "折叠侧栏"}
-            title={navCollapsed ? "展开侧栏" : "折叠侧栏"}
-          >
-            {navCollapsed ? <PanelLeftOpen size={18} strokeWidth={1.8} aria-hidden /> : <PanelLeftClose size={18} strokeWidth={1.8} aria-hidden />}
-          </button>
-        </div>
-
-        <nav className="wb-sidebar__nav" aria-label="工作台页面">
-          <Link to="/" className="wb-nav-link" title="旅行首页">
-            <House size={18} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">旅行首页</span>
-          </Link>
-          <NavLink to={`/trips/${slug}`} end className={({ isActive }) => cx("wb-nav-link", isActive && "is-active")} title="草案工作台">
-            <Route size={18} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">草案工作台</span>
-          </NavLink>
-          <Link
-            to={`/trips/${slug}/execution?preview=1&at=${encodeURIComponent(`${currentDay.date}T17:20:00+08:00`)}`}
-            className="wb-nav-link"
-            title="执行预览"
-          >
-            <Smartphone size={18} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">执行预览</span>
-          </Link>
-        </nav>
-
-        <nav className="wb-sidebar__nav wb-sidebar__modules" aria-label="旅行规划模块">
-          <span className="eyebrow sidebar-label wb-sidebar__modules-label">深入规划</span>
-          {slug === "2027-new-year" && (
-            <Link to={`/trips/${slug}/cross-border`} className="wb-nav-link wb-nav-link--sub" title="珠港跨年">
-              <Route size={16} strokeWidth={1.7} aria-hidden />
-              <span className="sidebar-label">珠港跨年</span>
-            </Link>
-          )}
-          <Link to={`/trips/${slug}/alternatives`} className="wb-nav-link wb-nav-link--sub" title="候选方案对比">
-            <Columns3 size={16} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">候选方案</span>
-          </Link>
-          <Link to={`/trips/${slug}/hotels`} className="wb-nav-link wb-nav-link--sub" title="住宿对比">
-            <BedDouble size={16} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">住宿对比</span>
-          </Link>
-          <Link to={`/trips/${slug}/budget`} className="wb-nav-link wb-nav-link--sub" title="预算管理">
-            <WalletCards size={16} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">预算管理</span>
-          </Link>
-          <Link to={`/trips/${slug}/checklist`} className="wb-nav-link wb-nav-link--sub" title="行前准备清单">
-            <ListChecks size={16} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">行前清单</span>
-          </Link>
-        </nav>
-
-        <div className="wb-sidebar__trip sidebar-label">
-          <span className="eyebrow">当前档案</span>
-          <strong>{trip.title}</strong>
-          <span>
-            {trip.travelers.label} · {formatDateRange(trip.startDate, trip.endDate)}
-          </span>
-        </div>
-
-        <div className="wb-sidebar__days">
-          <div className="wb-sidebar__section-head sidebar-label">
-            <span className="eyebrow">行程日</span>
-            <span>{bundle.itinerary.days.length} 天</span>
-          </div>
-          <div className="wb-days" role="tablist" aria-label="选择行程日" aria-orientation="vertical">
-            {bundle.itinerary.days.map((day) => {
-              const active = day.date === currentDay.date;
-              return (
-                <button
-                  key={day.date}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  className={cx("wb-day-link", active && "is-active")}
-                  onClick={() => changeDay(day.date)}
-                  title={`${day.label} · ${day.shortTheme}`}
-                >
-                  <span className="wb-day-link__color" style={{ background: day.color }} aria-hidden />
-                  <span className="wb-day-link__num sidebar-label">{day.label.replace("DAY ", "0") === "01" ? "01" : day.label.replace("DAY ", "")}</span>
-                  <span className="wb-day-link__copy sidebar-label">
-                    <strong>{day.label}</strong>
-                    <span>{day.shortTheme}</span>
-                  </span>
-                  <span className="wb-day-link__compact">{day.label.replace("DAY ", "")}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="wb-sidebar__foot">
-          <div className="wb-sidebar__progress sidebar-label">
-            <div>
-              <span className="eyebrow">规划进度</span>
-              <strong>{trip.progress.percent}%</strong>
-            </div>
-            <span className="progress-line" aria-hidden>
-              <span style={{ width: `${trip.progress.percent}%` }} />
-            </span>
-            <small>{trip.progress.label}</small>
-          </div>
-          <button type="button" className="wb-sidebar__source" onClick={() => setSourcesOpen(true)} title="数据与来源">
-            <Database size={17} strokeWidth={1.7} aria-hidden />
-            <span className="sidebar-label">数据与来源</span>
-          </button>
-          <ThemeToggle label={!navCollapsed} className="wb-sidebar__theme" />
-        </div>
-      </aside>
-
-      <div
-        className="resizer resizer--nav"
-        role="separator"
-        aria-orientation="vertical"
-        aria-label="调整左侧导航宽度"
-        aria-valuemin={MIN_NAV_WIDTH}
-        aria-valuemax={320}
-        aria-valuenow={navWidth}
-        tabIndex={0}
-        onPointerDown={startResize("nav")}
-        onKeyDown={resizeWithKeyboard("nav")}
-      />
-
       <main className="wb-main" aria-label="每日行程工作台">
         <header className="wb-topbar">
           <div className="wb-topbar__left">
@@ -595,7 +364,7 @@ export function WorkbenchPage() {
               <SlidersHorizontal size={14} strokeWidth={1.7} aria-hidden />
               本机编辑
             </button>
-            <button type="button" className="text-button wb-topbar__source" onClick={() => setSourcesOpen(true)}>
+            <button type="button" className="text-button wb-topbar__source" onClick={openSources}>
               <Database size={14} strokeWidth={1.7} aria-hidden />
               数据与来源
             </button>
@@ -614,7 +383,7 @@ export function WorkbenchPage() {
                     role="tab"
                     aria-selected={active}
                     className={cx("day-tab", active && "is-active")}
-                    onClick={() => changeDay(day.date)}
+                    onClick={() => setActiveDate(day.date)}
                     style={{ "--day-color": day.color } as CSSProperties}
                   >
                     <span className="day-tab__label">{day.label}</span>
@@ -684,7 +453,7 @@ export function WorkbenchPage() {
 
             <footer className="wb-footnote">
               <span>
-                <span className="wb-footnote__status" aria-hidden /> 核实于 {bundle.overview.updatedAt}
+                <span className="wb-footnote__status" aria-hidden /> 行程更新于 {bundle.itinerary.updatedAt}
               </span>
               <span>地图 © OpenStreetMap contributors</span>
               <span>路线 FOSSGIS / OSRM</span>
@@ -693,18 +462,7 @@ export function WorkbenchPage() {
         </div>
       </main>
 
-      <div
-        className="resizer resizer--center"
-        role="separator"
-        aria-orientation="vertical"
-        aria-label="调整行程与地图宽度"
-        aria-valuemin={MIN_CENTER_WIDTH}
-        aria-valuemax={Math.round(maxCenter)}
-        aria-valuenow={Math.round(effectiveCenter)}
-        tabIndex={0}
-        onPointerDown={startResize("center")}
-        onKeyDown={resizeWithKeyboard("center")}
-      />
+      {centerDivider}
 
       <div className="wb-map" aria-label="当前行程地图区域">
         <MapSurface
@@ -720,7 +478,6 @@ export function WorkbenchPage() {
         />
       </div>
 
-      <SourcesDialog open={sourcesOpen} onClose={() => setSourcesOpen(false)} slug={slug} />
       {editorDialog}
     </div>
   );

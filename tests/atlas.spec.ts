@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { expectNoHorizontalOverflow, PREVIEW_QUERY, waitForTiles } from "./helpers";
 
 test.describe("desktop · editorial home", () => {
-  test("home presents the real project, decisions, sources and a working source dialog", async ({ page }) => {
+  test("home presents the real project, sources and a working source dialog without the decisions strip", async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     page.on("console", (message) => {
@@ -15,7 +15,8 @@ test.describe("desktop · editorial home", () => {
     await expect(page.locator("h1")).toContainText("元旦去香港");
     await expect(page.locator(".trip-row:not(.trip-row--new)")).toHaveCount(1);
     await expect(page.locator(".trip-row__title")).toHaveText("2027 · 跨年海岸");
-    await expect(page.locator(".decision")).toHaveCount(4);
+    await expect(page.locator("#decisions")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "正在决定" })).toHaveCount(0);
     await expect(page.locator(".home-risk")).toHaveCount(3);
     await expectNoHorizontalOverflow(page);
 
@@ -291,7 +292,8 @@ test.describe("mobile · execution mode (390×844)", () => {
     await page.locator(".mobile-detail-layer .place-detail__close").click();
 
     await page.locator(".mobile-tabbar__item").filter({ hasText: "更多" }).click();
-    await expect(page.locator(".m-more-row")).toHaveCount(9);
+    await expect(page.locator(".m-more-row")).toHaveCount(10);
+    await expect(page.getByRole("link", { name: /珠港跨年/ })).toBeVisible();
     await page.getByRole("button", { name: /数据状态与来源/ }).click();
     await expect(page.getByRole("dialog").locator(".modal__title")).toHaveText("数据状态与来源");
     await page.getByRole("dialog").getByRole("button", { name: "关闭对话框" }).click();

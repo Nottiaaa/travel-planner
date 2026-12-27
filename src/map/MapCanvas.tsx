@@ -80,6 +80,8 @@ export function MapCanvas({
       minZoom: 10,
       maxZoom: 18,
       zoomControl: false,
+      // Leaflet's CSS zoom timer can outlive the map when users switch planning pages.
+      zoomAnimation: false,
       attributionControl: false,
       zoomSnap: 0.25,
       zoomDelta: 0.5,

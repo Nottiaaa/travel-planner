@@ -136,9 +136,6 @@ export function HomePage() {
             <button type="button" onClick={() => scrollToSection("journeys")}>
               旅行档案
             </button>
-            <button type="button" onClick={() => scrollToSection("decisions")}>
-              正在决定
-            </button>
             <Link to="/design">设计系统</Link>
           </nav>
           <div className="site-header__actions">
@@ -250,28 +247,6 @@ export function HomePage() {
                   )}
                 </figcaption>
               </figure>
-            </section>
-
-            <section className="home-decisions container" id="decisions" aria-labelledby="decisions-title">
-              <header className="section-heading">
-                <div>
-                  <p className="eyebrow">OPEN DECISIONS · 04</p>
-                  <h2 id="decisions-title">出发之前，先把这四件事说清楚。</h2>
-                </div>
-              </header>
-              <div className="decision-strip">
-                {overview.decisions.map((decision, index) => (
-                  <article className="decision" key={decision.id}>
-                    <div className="decision__top">
-                      <span className="decision__number">{String(index + 1).padStart(2, "0")}</span>
-                      <StatusBadge tone="warning">待确认</StatusBadge>
-                    </div>
-                    <h3>{decision.title}</h3>
-                    {decision.detail && <p>{decision.detail}</p>}
-                    <span className="decision__owner">{decision.owner}</span>
-                  </article>
-                ))}
-              </div>
             </section>
 
             <section className="home-journeys container" id="journeys" aria-labelledby="journeys-title">

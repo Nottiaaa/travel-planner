@@ -11,6 +11,7 @@ import { BudgetPage } from "./pages/BudgetPage";
 import { AlternativesPage } from "./pages/AlternativesPage";
 import { ChecklistPage } from "./pages/ChecklistPage";
 
+import { PlannerLayout } from "./components/PlannerLayout";
 import { CrossBorderPage } from "./pages/CrossBorderPage";
 
 function ScrollToTop() {
@@ -29,13 +30,15 @@ export default function App() {
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/trips/:slug" element={<WorkbenchPage />} />
+            <Route path="/trips/:slug" element={<PlannerLayout />}>
+              <Route index element={<WorkbenchPage />} />
+              <Route path="cross-border" element={<CrossBorderPage />} />
+              <Route path="hotels" element={<HotelsPage />} />
+              <Route path="budget" element={<BudgetPage />} />
+              <Route path="alternatives" element={<AlternativesPage />} />
+              <Route path="checklist" element={<ChecklistPage />} />
+            </Route>
             <Route path="/trips/:slug/execution" element={<ExecutionPage />} />
-            <Route path="/trips/:slug/cross-border" element={<CrossBorderPage />} />
-            <Route path="/trips/:slug/hotels" element={<HotelsPage />} />
-            <Route path="/trips/:slug/budget" element={<BudgetPage />} />
-            <Route path="/trips/:slug/alternatives" element={<AlternativesPage />} />
-            <Route path="/trips/:slug/checklist" element={<ChecklistPage />} />
             <Route path="/design" element={<DesignSystemPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
