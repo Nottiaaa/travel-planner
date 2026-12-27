@@ -17,7 +17,7 @@ test.describe("desktop · editorial home", () => {
     await expect(page.locator(".trip-row__title")).toHaveText("2027 · 跨年海岸");
     await expect(page.locator("#decisions")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "正在决定" })).toHaveCount(0);
-    await expect(page.locator(".home-risk")).toHaveCount(3);
+    await expect(page.getByRole("region", { name: "风险提醒" })).toHaveCount(0);
     await expectNoHorizontalOverflow(page);
 
     await page.getByRole("button", { name: "数据与来源" }).click();

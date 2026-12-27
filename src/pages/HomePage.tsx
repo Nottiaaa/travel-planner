@@ -368,23 +368,6 @@ export function HomePage() {
                 </div>
               )}
             </section>
-
-            <section className="home-notes home-notes--risks container" aria-label="风险提醒">
-              <div className="home-risk-list">
-                {overview.risks.slice(0, 3).map((risk) => (
-                  <article key={risk.id} className="home-risk">
-                    <span className={`risk-dot risk-dot--${risk.level}`} aria-hidden />
-                    <div>
-                      <div className="home-risk__top">
-                        <h3>{risk.title}</h3>
-                        <span className="eyebrow">{risk.level === "high" ? "HIGH" : risk.level === "medium" ? "MEDIUM" : "LOW"}</span>
-                      </div>
-                      <p>{risk.detail}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
           </>
         ) : (
           <section className="home-empty container" aria-labelledby="home-empty-title">
