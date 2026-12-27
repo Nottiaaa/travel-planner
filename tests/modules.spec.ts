@@ -11,7 +11,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
       if (message.type() === "error") errors.push(message.text());
     });
 
-    await page.goto("/#/trips/2027-new-year/hotels");
+    await page.goto("/#/trips/2027-new-year/coast-hotels");
     await expect(page.locator("h1")).toContainText("住哪里");
     await expect(page.locator(".hotel-table")).toBeVisible();
     await expect(page.locator(".hotel-table__name")).toHaveCount(3);
@@ -155,7 +155,7 @@ test.describe("desktop · expanded Phase 1 modules", () => {
       if (message.type() === "error") errors.push(message.text());
     });
 
-    await page.goto("/#/trips/2027-new-year");
+    await page.goto("/#/trips/2027-new-year/coast-draft");
     await expect(page.locator(".wb-main")).toBeVisible();
     await waitForTiles(page);
     await page.getByRole("button", { name: "本机编辑" }).click();
@@ -206,7 +206,7 @@ test.describe("mobile · expanded modules fit the phone layout", () => {
 
   test("hotels, budget, alternatives, checklist and the new More links are usable at 390px", async ({ page }) => {
     const expected: Array<[string, string]> = [
-      ["hotels", "住哪里"],
+      ["hotels", "住宿对比"],
       ["budget", "先把钱花在哪里"],
       ["alternatives", "没有完美方案"],
       ["checklist", "把未知"],
@@ -220,7 +220,7 @@ test.describe("mobile · expanded modules fit the phone layout", () => {
     await page.goto("/#/trips/2027-new-year/execution?preview=1&at=2026-12-31T17%3A20%3A00%2B08%3A00");
     await page.locator(".mobile-tabbar__item").filter({ hasText: "更多" }).click();
     await page.getByRole("link", { name: /住宿对比/ }).click();
-    await expect(page.locator("h1").first()).toContainText("住哪里");
-    await expect(page.locator(".hotel-table-wrap")).toBeVisible();
+    await expect(page.locator("h1").first()).toContainText("住宿对比");
+    await expect(page.getByRole("link", { name: "携程查当天房态" }).first()).toBeVisible();
   });
 });

@@ -12,6 +12,7 @@ import { getTripBundle } from "../lib/data";
 import { formatDateRange } from "../lib/format";
 import { useTrips } from "../lib/store";
 import { useMediaQuery } from "../lib/useStoredState";
+import { crossBorderSlug } from "../../data/trips/2027-new-year/zhuhai-hong-kong";
 
 const MIN_NAV_WIDTH = 220;
 const MAX_NAV_WIDTH = 320;
@@ -22,7 +23,6 @@ const DIVIDER_WIDTHS = 16;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 const modules = [
-  { path: "cross-border", label: "珠港跨年", icon: Route },
   { path: "alternatives", label: "候选方案", icon: Columns3 },
   { path: "hotels", label: "住宿对比", icon: BedDouble },
   { path: "budget", label: "预算管理", icon: WalletCards },
@@ -89,7 +89,12 @@ function TripLayout({ slug }: { slug: string }) {
   const trip = trips.find((item) => item.slug === slug);
   const bundle = getTripBundle(slug);
   const tripPath = `/trips/${slug}`;
-  const isWorkbench = Boolean(useMatch({ path: tripPath, end: true }));
+  const isCrossBorder = slug === crossBorderSlug;
+  const workbenchPath = isCrossBorder ? `${tripPath}/coast-draft` : tripPath;
+  const isTripIndex = Boolean(useMatch({ path: tripPath, end: true }));
+  const isWorkbench = Boolean(useMatch({ path: workbenchPath, end: true }));
+  const isHistorical = Boolean(useMatch({ path: `${tripPath}/:module`, end: true })?.params.module?.match(/^(coast-draft|coast-hotels|alternatives)$/));
+  const showOldNavigation = !isCrossBorder || isHistorical;
   const isCompact = useMediaQuery("(max-width: 1099px)");
   const navigate = useNavigate();
   const days = bundle?.itinerary.days ?? [];
@@ -146,25 +151,32 @@ function TripLayout({ slug }: { slug: string }) {
               <House size={18} strokeWidth={1.7} aria-hidden />
               <span className="sidebar-label">旅行首页</span>
             </Link>
-            <NavLink to={tripPath} end className="wb-nav-link" title="草案工作台">
+            {isCrossBorder && (
+              <NavLink to={`${tripPath}/cross-border`} className={({ isActive }) =>
+                cx("wb-nav-link", (isActive || isTripIndex) && "active")} aria-current={isTripIndex ? "page" : undefined} title="珠港跨年">
+                <Route size={18} strokeWidth={1.7} aria-hidden />
+                <span className="sidebar-label">珠港跨年</span>
+              </NavLink>
+            )}
+            {showOldNavigation && <NavLink to={workbenchPath} end className="wb-nav-link" title="草案工作台">
               <Route size={18} strokeWidth={1.7} aria-hidden />
               <span className="sidebar-label">草案工作台</span>
-            </NavLink>
-            <Link
+            </NavLink>}
+            {showOldNavigation && <Link
               to={`${tripPath}/execution?preview=1&at=${encodeURIComponent(`${activeDate}T17:20:00+08:00`)}`}
               className="wb-nav-link"
               title="执行预览"
             >
               <Smartphone size={18} strokeWidth={1.7} aria-hidden />
               <span className="sidebar-label">执行预览</span>
-            </Link>
+            </Link>}
           </nav>
 
           <nav className="wb-sidebar__nav wb-sidebar__modules" aria-label="旅行规划模块">
             <span className="eyebrow sidebar-label wb-sidebar__modules-label">深入规划</span>
-            {modules.filter(({ path }) => path !== "cross-border" || slug === "2027-new-year")
+            {modules.filter(({ path }) => path !== "alternatives" || showOldNavigation)
               .map(({ path, label, icon: Icon }) => (
-                <NavLink key={path} to={`${tripPath}/${path}`} end className="wb-nav-link wb-nav-link--sub" title={label}>
+                <NavLink key={path} to={`${tripPath}/${path === "hotels" && isCrossBorder && isHistorical ? "coast-hotels" : path}`} end className="wb-nav-link wb-nav-link--sub" title={label}>
                   <Icon size={16} strokeWidth={1.7} aria-hidden />
                   <span className="sidebar-label">{label}</span>
                 </NavLink>
@@ -177,7 +189,7 @@ function TripLayout({ slug }: { slug: string }) {
             <span>{trip.travelers.label} · {formatDateRange(trip.startDate, trip.endDate)}</span>
           </div>
 
-          <div className="wb-sidebar__days">
+          {showOldNavigation && <div className="wb-sidebar__days">
             <div className="wb-sidebar__section-head sidebar-label">
               <span className="eyebrow">草案 A · 行程日</span>
               <span>{days.length} 天</span>
@@ -193,7 +205,7 @@ function TripLayout({ slug }: { slug: string }) {
                     className={cx("wb-day-link", active && "is-active")}
                     onClick={() => {
                       setActiveDate(day.date);
-                      if (!isWorkbench) navigate(tripPath);
+                      if (!isWorkbench) navigate(workbenchPath);
                     }}
                     title={`${day.label} · ${day.shortTheme}`}
                     aria-label={`${day.label} · ${day.shortTheme}`}
@@ -206,7 +218,7 @@ function TripLayout({ slug }: { slug: string }) {
                 );
               })}
             </div>
-          </div>
+          </div>}
         </div>
 
         <div className="wb-sidebar__foot">

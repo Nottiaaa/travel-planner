@@ -1,30 +1,301 @@
-.cross-border { max-width: 1120px; }
-.cross-border section { padding: 24px 0; border-top: 1px solid var(--line); }
-.cross-border h2 { margin: 0 0 12px; font-size: clamp(22px, 2.6vw, 32px); font-weight: 500; }
-.cross-border h3 { font-size: 18px; margin: 12px 0; font-weight: 600; }
-.cross-border p, .cross-border dd { color: var(--ink-soft); line-height: 1.75; font-size: 14px; }
-.cross-border a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
-.cross-border__choices { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
-.cross-border__choices button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: var(--radius-sm); padding: 8px 12px; min-height: 44px; cursor: pointer; font-size: 14px; }
-.cross-border__choices button[aria-pressed="true"] { color: var(--on-brand); background: var(--brand-fill); border-color: var(--brand-fill); }
-.cross-border__choices span { margin-left: 4px; font-variant-numeric: tabular-nums; }
-.cross-border__route { margin: 12px 0 0; }
-.cross-border__route > div { display: grid; grid-template-columns: 76px minmax(0,1fr); gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line-soft); }
-.cross-border__route dt { color: var(--brand); font-weight: 600; }
-.cross-border__route dd { margin: 0; }
-.cross-border__columns, .cross-border__budget { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px,4vw,44px); }
-.cross-border__quotes, .cross-border footer ul { list-style: none; margin: 0; padding: 0; }
-.cross-border__quotes li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
-.cross-border__quotes a, .cross-border__quotes strong { font-weight: 600; }
-.cross-border__quotes p { margin: 3px 0 0; }
-.cross-border details { margin-top: 16px; }
-.cross-border summary { cursor: pointer; }
-.cross-border__budget { padding: 16px; background: var(--bg-subtle); border-radius: var(--radius-md); align-items: center; }
-.cross-border__budget label { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 8px 0; }
-.cross-border__budget input { min-width: 0; width: 108px; min-height: 42px; padding: 6px 8px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-xs); }
-.cross-border__budget output { color: var(--brand); font-size: clamp(28px,4vw,40px); font-variant-numeric: tabular-nums; }
-.cross-border footer ul { display: flex; gap: 8px 16px; flex-wrap: wrap; }
-@media (max-width: 680px) {
-  .cross-border__columns, .cross-border__budget { grid-template-columns: 1fr; }
-  .cross-border__route > div { grid-template-columns: 60px minmax(0,1fr); }
+.cross-border {
+  max-width: 1260px;
+}
+
+.cross-border__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.cross-border h1 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 46px);
+  line-height: 1.15;
+  font-weight: 650;
+}
+
+.cross-border h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.cross-border h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.cross-border p {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cross-border a:not(.btn) {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cross-border a svg {
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+.cross-border__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cross-border__choices button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cross-border__choices button[aria-pressed="true"] {
+  border-color: var(--brand-fill);
+  background: var(--brand-fill);
+  color: var(--on-brand);
+}
+
+.cross-border .cross-border__day-info {
+  margin: 12px 0 20px;
+}
+
+.cross-border__layout {
+  display: grid;
+  grid-template-columns: minmax(255px, .92fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.cross-border__map-column {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  scroll-margin-top: 76px;
+}
+
+.cross-border__map {
+  position: relative;
+  height: clamp(320px, 48vh, 460px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.cross-border__map-fit {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 401;
+}
+
+.cross-border__pin-detail {
+  position: relative;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 14px 42px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.cross-border__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.cross-border__pin-detail .cross-border__links {
+  margin-top: 8px;
+}
+
+.cross-border__dining {
+  border-top: 1px solid var(--line);
+  margin-top: 9px;
+  padding-top: 5px;
+}
+
+.cross-border .cross-border__muted {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cross-border__stops,
+.cross-border__hotels,
+.cross-border__rates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cross-border__stops li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cross-border__stops li > span {
+  padding-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cross-border__locate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cross-border__locate:hover,
+.cross-border__locate[aria-pressed="true"] {
+  background: var(--bg-subtle);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cross-border__locate svg {
+  flex: none;
+}
+
+.cross-border__links,
+.cross-border__extras {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 15px;
+}
+
+.cross-border__links a,
+.cross-border__extras {
+  font-size: 13px;
+}
+
+.cross-border__extras {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.cross-border__hotels > li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cross-border__hotels > li.is-selected .cross-border__hotel-name h3 {
+  color: var(--brand);
+}
+
+.cross-border__hotel-name span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cross-border__rates li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 6px 12px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.cross-border__rates li > div:first-child {
+  flex: 1 1 138px;
+}
+
+.cross-border__rates li + li {
+  border-top: 1px solid var(--line);
+}
+
+.cross-border__rates p {
+  font-size: 13px;
+}
+
+.cross-border__price {
+  display: grid;
+  gap: 2px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cross-border__price strong {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.cross-border__price span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cross-border__sources {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+@media (min-width: 761px) {
+  .cross-border__map-column {
+    position: sticky;
+    top: 14px;
+  }
+}
+
+@media (max-width: 760px) {
+  .cross-border__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .cross-border__map {
+    height: clamp(245px, 38vh, 340px);
+  }
+
+  .cross-border__choices button {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+
+  .cross-border__locate {
+    min-height: 44px;
+  }
 }

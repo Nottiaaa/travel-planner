@@ -87,7 +87,7 @@ try {
 
   // Workbench — desktop, clean and with the real place drawer.
   const workbench = await desktop.newPage();
-  await workbench.goto(`${base}/#/trips/2027-new-year`, { waitUntil: "networkidle" });
+  await workbench.goto(`${base}/#/trips/2027-new-year/coast-draft`, { waitUntil: "networkidle" });
   await waitForAssets(workbench);
   await waitForMap(workbench);
   await shot(workbench, "workbench-desktop.png");
@@ -98,7 +98,7 @@ try {
 
   // Expanded Phase 1 modules — desktop.
   const hotels = await desktop.newPage();
-  await hotels.goto(`${base}/#/trips/2027-new-year/hotels`, { waitUntil: "networkidle" });
+  await hotels.goto(`${base}/#/trips/2027-new-year/coast-hotels`, { waitUntil: "networkidle" });
   await waitForAssets(hotels);
   await shot(hotels, "hotels-desktop.png");
   await hotels.locator(".hotel-detail-layout").scrollIntoViewIfNeeded();

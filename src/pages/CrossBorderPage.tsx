@@ -1,145 +1,257 @@
-import { useState } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { useRef, useState } from "react";
+import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
+import { ArrowUpRight, MapPin, X } from "lucide-react";
 import { PlannerPageShell } from "../components/PlannerPageShell";
+import { usePlannerLayout } from "../components/PlannerLayout";
+import { MapCanvas } from "../map/MapCanvas";
+import { getTripBundle } from "../lib/data";
+import { amapMarkerUrl } from "../lib/geo";
 import { useTrips } from "../lib/store";
-import { firstDay, plans, quotes, sources } from "../../data/trips/2027-new-year/zhuhai-hong-kong";
+import {
+  checkedAt, crossBorderPlaces, crossBorderSlug, ctripUrl, holidaySources, mallDining,
+  meituanUrl, quotes, stayNights, transportSources, travelDays, type CrossBorderPlace, type StayNight, type StayQuote,
+} from "../../data/trips/2027-new-year/zhuhai-hong-kong";
 import "../styles/cross-border.css";
 
-export const crossBorderSlug = "2027-new-year";
-const options = [
-  { key: "muiwo", label: "住梅窝" },
-  { key: "mongkok", label: "住旺角" },
-  { key: "zhuhai", label: "回珠海" },
-] as const;
-const dates = ["12.31 珠海", "01.01 赴港", "01.02 返程"];
-const money = (value: number) => "¥" + value.toLocaleString("zh-CN", { maximumFractionDigits: 2 });
+const money = (value: number) => `¥${value.toLocaleString("zh-CN")}`;
 
-function ctrip(id: number, night: number) {
-  const [start, end] = night === 0 ? ["2026-12-31", "2027-01-01"] : ["2027-01-01", "2027-01-02"];
-  return `https://hotels.ctrip.com/hotels/${id}.html?checkin=${start}&checkout=${end}&adult=2&room=1`;
+function ExternalLink({ href, children }: { href: string; children: string }) {
+  return <a href={href} target="_blank" rel="noreferrer">{children} <ArrowUpRight size={13} aria-hidden /></a>;
 }
 
-function QuoteList({ night }: { night: number }) {
+function QuotePrice({ quote }: { quote: StayQuote }) {
   return (
-    <ul className="cross-border__quotes">
-      {quotes.filter(quote => quote.night === night).map(quote => (
-        <li key={quote.id}>
-          <div>
-            <a href={ctrip(quote.id, night)} target="_blank" rel="noreferrer">{quote.name} ↗</a>
-            <div>{quote.room}</div>
-            <p>{quote.note}</p>
+    <div className="cross-border__price">
+      <strong>{quote.price === null ? "房价待核" : money(quote.price)}</strong>
+      {quote.payAtHotel !== undefined && quote.price !== null && (
+        <span>到店另付 {money(quote.payAtHotel)} · 合计约 {money(quote.price + quote.payAtHotel)}</span>
+      )}
+      {quote.checkedAt && <span>
+        {quote.checkedAt} {quote.checkedAt === checkedAt ? "查询价" : "旧快照"}
+      </span>}
+    </div>
+  );
+}
+
+function PlacePanel({ place, night, onClose }: { place: CrossBorderPlace; night: StayNight | null; onClose: () => void }) {
+  const rates = quotes.filter(quote => quote.placeId === place.id && quote.night === night);
+  const dining = mallDining[place.id];
+  const directions = place.coordinates.lng < 113.9
+    ? amapMarkerUrl(place)
+    : `https://www.google.com/maps/search/?api=1&query=${place.coordinates.lat},${place.coordinates.lng}`;
+
+  return (
+    <aside className="cross-border__pin-detail" aria-label={`${place.name} 地点详情`} data-place-detail={place.id}>
+      <button className="icon-button icon-button--quiet cross-border__close" type="button" onClick={onClose} aria-label="关闭地点详情">
+        <X size={19} aria-hidden />
+      </button>
+      <h3>{rates[0]?.name ?? place.name}</h3>
+      <p>{place.address}</p>
+      {rates.length > 0 && night !== null && (
+        <>
+          <p>{stayNights[night].dates} · 2 成人 1 间</p>
+          <ul className="cross-border__rates">
+            {rates.map(quote => <li key={quote.room}><span>{quote.room}</span><QuotePrice quote={quote} /></li>)}
+          </ul>
+          <ExternalLink href={ctripUrl(rates[0])}>携程查当天房态</ExternalLink>
+        </>
+      )}
+      {dining && (
+        <div className="cross-border__dining">
+          <p>{dining.detail}</p>
+          <div className="cross-border__links">
+            <a href={meituanUrl(dining.keyword)}>美团 App 搜索 <ArrowUpRight size={13} aria-hidden /></a>
+            <ExternalLink href={dining.url}>{dining.label}</ExternalLink>
           </div>
-          <strong>{money(quote.price)}</strong>
+          <p className="cross-border__muted">搜索词：{dining.keyword}</p>
+        </div>
+      )}
+      <div className="cross-border__links">
+        <ExternalLink href={directions}>{place.coordinates.lng < 113.9 ? "高德地图" : "Google Maps"}</ExternalLink>
+        <ExternalLink href={place.sources[0].url}>点位来源</ExternalLink>
+      </div>
+    </aside>
+  );
+}
+
+function QuoteList({ night, selectedId, onSelect }: {
+  night: StayNight; selectedId: string | null; onSelect: (id: string) => void;
+}) {
+  const grouped = new Map<string, StayQuote[]>();
+  for (const quote of quotes) {
+    if (quote.night !== night) continue;
+    const rates = grouped.get(quote.placeId) ?? [];
+    rates.push(quote);
+    grouped.set(quote.placeId, rates);
+  }
+  return (
+    <ul className="cross-border__hotels">
+      {[...grouped].map(([placeId, rates]) => (
+        <li key={placeId} className={selectedId === placeId ? "is-selected" : ""}>
+          <div className="cross-border__hotel-name">
+            <h3>{rates[0].name}</h3>
+            <span>{rates[0].area}</span>
+          </div>
+          <ul className="cross-border__rates">
+            {rates.map(quote => (
+              <li key={quote.room}>
+                <div><strong>{quote.room}</strong><p>{quote.note}</p></div>
+                <QuotePrice quote={quote} />
+              </li>
+            ))}
+          </ul>
+          <div className="cross-border__links">
+            <button type="button" className="cross-border__locate" aria-pressed={selectedId === placeId}
+              onClick={() => onSelect(placeId)}><MapPin size={15} aria-hidden />地图上看</button>
+            <ExternalLink href={ctripUrl(rates[0])}>携程查当天房态</ExternalLink>
+          </div>
         </li>
       ))}
     </ul>
   );
 }
 
-export function CrossBorderPage() {
-  const { slug } = useParams();
+export function CrossBorderPage({ hotelsOnly = false }: { hotelsOnly?: boolean }) {
+  const { slug = "" } = useParams();
   const { trips } = useTrips();
+  const { activeDate, setActiveDate } = usePlannerLayout();
+  const [params, setParams] = useSearchParams();
   const trip = trips.find(item => item.slug === slug);
-  const [selected, setSelected] = useState<(typeof options)[number]["key"]>("muiwo");
-  const [selectedDay, setSelectedDay] = useState(0);
-  const [first, setFirst] = useState(428);
-  const [secondOverride, setSecondOverride] = useState<number | null>(null);
-  const [other, setOther] = useState(1700);
-  if (!trip || slug !== crossBorderSlug) return <Navigate to="/" replace />;
+  const bundle = getTripBundle(slug);
+  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [showWholeDay, setShowWholeDay] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
 
-  const option = plans[selected];
-  const second = secondOverride ?? option.price;
-  const total = first + second + other;
-  const timeline = selectedDay === 0 ? firstDay : option.days[selectedDay - 1];
+  if (!trip || !bundle || slug !== crossBorderSlug) return <Navigate to="/" replace />;
 
-  function budgetField(label: string, value: number, onChange: (value: number) => void) {
-    return (
-      <label>
-        <span>{label}</span>
-        <input type="number" min={0} step={0.01} value={value}
-          onChange={event => onChange(Math.max(0, event.currentTarget.valueAsNumber || 0))} />
-      </label>
-    );
+  const day = travelDays.find(item => item.date === activeDate) ?? travelDays[0];
+  const dayNight = stayNights.findIndex(item => item.start === day.date);
+  const hotelNight: StayNight = params.get("night") === "2" ? 1 : 0;
+  const night: StayNight | null = hotelsOnly ? hotelNight : dayNight === 0 || dayNight === 1 ? dayNight : null;
+  const stops = hotelsOnly ? [] : day.stops;
+  const optionalMalls: string[] = !hotelsOnly && day.date === travelDays[0].date ? ["haiyun-city"] : [];
+  const hotelIds = quotes.filter(quote => quote.night === night).map(quote => quote.placeId);
+  const stopIds = stops.map(stop => stop.id);
+  const visibleIds = new Set<string>([...stopIds, ...optionalMalls, ...hotelIds]);
+  const places = [...bundle.places.places, ...crossBorderPlaces].filter(place => visibleIds.has(place.id));
+  const selectedPlace = places.find(place => place.id === selectedPlaceId);
+  const hasCityView = !hotelsOnly && dayNight === 1;
+  const fitPlaces = hasCityView && !showWholeDay
+    ? places.filter(place => ["ifc", "central-star-ferry", "harbour-city"].includes(place.id))
+    : places;
+  const dates = hotelsOnly ? stayNights.map(item => item.start) : travelDays.map(item => item.date);
+
+  function changeDate(date: string) {
+    setSelectedPlaceId(null);
+    setShowWholeDay(false);
+    if (hotelsOnly) {
+      setParams({ night: date === stayNights[1].start ? "2" : "1" }, { replace: true });
+    } else {
+      setActiveDate(date);
+    }
+  }
+
+  function locate(id: string) {
+    setSelectedPlaceId(id);
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      mapRef.current?.scrollIntoView({ block: "start" });
+    }
   }
 
   return (
-    <PlannerPageShell trip={trip} active="cross-border">
+    <PlannerPageShell trip={trip} active={hotelsOnly ? "hotels" : "cross-border"}>
       <div className="module-container cross-border">
-        <header className="module-hero module-hero--compact">
-          <h1>珠港跨年</h1>
-          <p>2026.12.31 – 2027.01.02 · 三天两夜 · 候选草案</p>
+        <header className="cross-border__header">
+          <div>
+            <h1>{hotelsOnly ? "住宿对比" : "珠港跨年"}</h1>
+            <p>{hotelsOnly ? "携程 · 2 成人 · 1 间房 · 每次比 1 晚 · 人民币" : "2026.12.31 – 2027.01.02 · 三天两夜 · 行程草案"}</p>
+          </div>
+          {!hotelsOnly && <Link className="btn btn--secondary btn--small" to={`/trips/${slug}/hotels?night=${dayNight === 1 ? 2 : 1}`}>看携程住宿对比</Link>}
         </header>
 
-        <section aria-labelledby="cross-routes">
-          <h2 id="cross-routes">路线与第二晚住宿</h2>
-          <div className="cross-border__choices" role="group" aria-label="第二晚住宿">
-            {options.map(({ key, label }) => (
-              <button key={key} type="button" aria-pressed={selected === key} onClick={() => {
-                setSelected(key);
-                setSecondOverride(null);
-              }}>{label} <span>{money(plans[key].price)}</span></button>
-            ))}
-          </div>
-          <p className="cross-border__summary" aria-live="polite">{option.summary}</p>
-          <dl className="cross-border__route">
-            <div><dt>12.31</dt><dd>广州、唐家湾 → 吉大会合 → 海滨泳场 → 德翰海景房</dd></div>
-            <div><dt>01.01</dt><dd>{option.map[0]}</dd></div>
-            <div><dt>01.02</dt><dd>{option.map[1]}</dd></div>
-          </dl>
-        </section>
+        <div className="cross-border__choices" role="group" aria-label={hotelsOnly ? "选择入住日期" : "选择行程日期"}>
+          {dates.map((date, index) => (
+            <button type="button" key={date} aria-pressed={date === (hotelsOnly ? stayNights[hotelNight].start : day.date)}
+              onClick={() => changeDate(date)}>
+              {hotelsOnly ? stayNights[index].label : travelDays[index].label}
+              {!hotelsOnly && <span>{travelDays[index].title}</span>}
+            </button>
+          ))}
+        </div>
 
-        <section aria-labelledby="cross-days">
-          <h2 id="cross-days">每日行程</h2>
-          <div className="cross-border__choices" role="group" aria-label="行程日期">
-            {dates.map((label, i) => <button key={label} type="button" aria-pressed={selectedDay === i}
-              onClick={() => setSelectedDay(i)}>{label}</button>)}
+        {hotelsOnly ? (
+          <div className="cross-border__day-info">
+            <strong>{stayNights[hotelNight].dates}</strong>
+            <p>{travelDays[hotelNight].holiday}。查询价会随账号、优惠和房态变化。</p>
           </div>
-          <dl className="cross-border__route">
-            {timeline.map(([slot, activity]) => <div key={slot}><dt>{slot}</dt><dd>{activity}</dd></div>)}
-          </dl>
-        </section>
+        ) : (
+          <p className="cross-border__day-info">{day.holiday}</p>
+        )}
 
-        <section aria-labelledby="cross-hotels">
-          <h2 id="cross-hotels">大床房比价</h2>
-          <p>境内携程 2026 年 12 月 26 日价格快照，两人一间。香港价含税费，以结算页为准。</p>
-          <div className="cross-border__columns">
-            <div>
-              <h3>12.31 珠海</h3>
-              <QuoteList night={0} />
-              <p><a href={ctrip(446564, 1)} target="_blank" rel="noreferrer">德翰 1 月 1 日同房型 ¥457 ↗</a>，当天 18:00 前免费取消。原房续住需确认。</p>
+        <div className="cross-border__layout">
+          <div className="cross-border__map-column" ref={mapRef}>
+            <div className="cross-border__map">
+              <MapCanvas
+                places={places}
+                activeDay={hotelsOnly ? null : { items: stopIds.map(placeId => ({ placeId })) }}
+                routes={[]}
+                routeColor="#28574b"
+                planStatus="draft"
+                selectedPlaceId={selectedPlaceId}
+                onSelectPlace={setSelectedPlaceId}
+                fitPlaces={fitPlaces}
+                fitKey={`${hotelsOnly ? "hotels" : "itinerary"}:${hotelsOnly ? hotelNight : day.date}:${showWholeDay}`}
+                ariaLabel={hotelsOnly ? "携程候选酒店地图" : "珠港跨年行程地图"}
+                minZoom={8}
+                detailOverlay={false}
+              />
+              {hasCityView && (
+                <button type="button" className="btn btn--secondary btn--small cross-border__map-fit" onClick={() => {
+                  setSelectedPlaceId(null);
+                  setShowWholeDay(value => !value);
+                }}>{showWholeDay ? "看香港市区" : "看珠港全程"}</button>
+              )}
             </div>
-            <div>
-              <h3>01.01 香港</h3>
-              <QuoteList night={1} />
-              <p>以上香港房价均不可取消。银矿湾海景大床含双早，¥782 ＋到店另付 ¥22。</p>
-            </div>
+            {selectedPlace && <PlacePanel place={selectedPlace} night={night} onClose={() => setSelectedPlaceId(null)} />}
           </div>
-          <details><summary>其他查到的房源</summary>
-            <p>长洲芳姐可口渡假屋 ¥394，需搭船。大埔旅店 ¥399，23:00 后才能入住。嘉湖海逸 ¥1,129、南寓 ¥1,145、帝景 ¥1,210、屯门贝尔特 ¥1,307、悦来 ¥1,323，均为列表起价，具体床宽及房型待核实。</p>
-          </details>
-        </section>
 
-        <section aria-labelledby="cross-budget">
-          <h2 id="cross-budget">双人预算</h2>
-          <p>交通、餐饮和机动费暂按 ¥1,700 试算，各条路线的实际交通费会不同。</p>
-          <div className="cross-border__budget">
-            <div>
-              {budgetField("珠海第一晚", first, setFirst)}
-              {budgetField(option.label, second, setSecondOverride)}
-              {budgetField("交通、餐饮及其他", other, setOther)}
-            </div>
-            <div aria-live="polite">
-              <output aria-label="双人合计">{money(total)}</output>
-              <p>住宿 {money(first + second)} · 人均 {money(total / 2)}</p>
-            </div>
+          {hotelsOnly ? <QuoteList night={hotelNight} selectedId={selectedPlaceId} onSelect={locate} /> : (
+            <section className="cross-border__day" aria-labelledby="cross-day-title">
+              <h2 id="cross-day-title">{day.title}</h2>
+              <ol className="cross-border__stops">
+                {day.stops.map(stop => {
+                  const place = places.find(item => item.id === stop.id);
+                  return (
+                    <li key={stop.id}>
+                      <span>{stop.time}</span>
+                      <div>
+                        {place && <button type="button" className="cross-border__locate" onClick={() => locate(place.id)}
+                          aria-pressed={selectedPlaceId === place.id}><MapPin size={15} aria-hidden />{place.name}</button>}
+                        <p>{stop.text}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+              {"note" in day && <p>{day.note}</p>}
+              {night !== null && (
+                <div className="cross-border__extras">
+                  <Link to={`/trips/${slug}/hotels?night=${night + 1}`}>{stayNights[night].label}住宿对比</Link>
+                  {optionalMalls.map(id => <button key={id} type="button" className="cross-border__locate"
+                    onClick={() => locate(id)} aria-pressed={selectedPlaceId === id}><MapPin size={15} aria-hidden />海韵城餐饮</button>)}
+                </div>
+              )}
+            </section>
+          )}
+        </div>
+
+        <footer className="cross-border__sources">
+          {hotelsOnly && <p>携程房型区若没显示报价，可在携程日历重新选择上方的入住和退房日期。</p>}
+          <div className="cross-border__links">
+            {holidaySources.map(source => <ExternalLink key={source.url} href={source.url}>{source.label}</ExternalLink>)}
+            {!hotelsOnly && transportSources.map(source => <ExternalLink key={source.url} href={source.url}>{source.label}</ExternalLink>)}
           </div>
-        </section>
-
-        <footer>
-          <p>元旦晚间船班、节日接驳和行李寄存待核对。</p>
-          <ul>{sources.map(source => <li key={source.url}>
-            <a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>
-          </li>)}</ul>
+          {!hotelsOnly && <Link to={`/trips/${slug}/coast-draft`}>查看旧珠海行程草案</Link>}
         </footer>
       </div>
     </PlannerPageShell>

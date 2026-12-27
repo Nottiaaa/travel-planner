@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
+import { HashRouter, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { ThemeProvider, TripStoreProvider } from "./lib/store";
 import { HomePage } from "./pages/HomePage";
 import { WorkbenchPage } from "./pages/WorkbenchPage";
@@ -13,6 +13,17 @@ import { ChecklistPage } from "./pages/ChecklistPage";
 
 import { PlannerLayout } from "./components/PlannerLayout";
 import { CrossBorderPage } from "./pages/CrossBorderPage";
+import { crossBorderSlug } from "../data/trips/2027-new-year/zhuhai-hong-kong";
+
+function TripIndex() {
+  const { slug } = useParams();
+  return slug === crossBorderSlug ? <CrossBorderPage /> : <WorkbenchPage />;
+}
+
+function TripHotels() {
+  const { slug } = useParams();
+  return slug === crossBorderSlug ? <CrossBorderPage key="hotels" hotelsOnly /> : <HotelsPage />;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -31,9 +42,11 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/trips/:slug" element={<PlannerLayout />}>
-              <Route index element={<WorkbenchPage />} />
+              <Route index element={<TripIndex />} />
+              <Route path="coast-draft" element={<WorkbenchPage />} />
               <Route path="cross-border" element={<CrossBorderPage />} />
-              <Route path="hotels" element={<HotelsPage />} />
+              <Route path="hotels" element={<TripHotels />} />
+              <Route path="coast-hotels" element={<HotelsPage />} />
               <Route path="budget" element={<BudgetPage />} />
               <Route path="alternatives" element={<AlternativesPage />} />
               <Route path="checklist" element={<ChecklistPage />} />

@@ -63,7 +63,7 @@ export function amapNavigationUrl(place: Place, mode: "walk" | "ride" | "drive" 
   return `https://uri.amap.com/navigation?to=${gcj.lng.toFixed(6)},${gcj.lat.toFixed(6)},${encodeURIComponent(place.name)}&mode=${mode}&coordinate=gaode&callnative=0&src=atlas`;
 }
 
-export function amapMarkerUrl(place: Place): string {
+export function amapMarkerUrl(place: Pick<Place, "name" | "coordinates">): string {
   const gcj = wgs84ToGcj02(place.coordinates.lat, place.coordinates.lng);
   return `https://uri.amap.com/marker?position=${gcj.lng.toFixed(6)},${gcj.lat.toFixed(6)}&name=${encodeURIComponent(place.name)}&coordinate=gaode&callnative=0&src=atlas`;
 }

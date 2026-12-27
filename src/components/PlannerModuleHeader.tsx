@@ -3,6 +3,7 @@ import { House } from "lucide-react";
 import type { TripSummary } from "../types/travel";
 import { Brand } from "./Brand";
 import { ThemeToggle } from "./ThemeToggle";
+import { crossBorderSlug } from "../../data/trips/2027-new-year/zhuhai-hong-kong";
 
 const NAV = [
   { key: "workbench", label: "工作台", suffix: "" },
@@ -24,7 +25,9 @@ export function PlannerModuleHeader({ trip, active }: { trip: TripSummary; activ
           <span className="module-header__trip">{trip.title}</span>
         </div>
         <nav className="module-nav" aria-label="旅行规划模块">
-          {NAV.filter(item => item.key !== "cross-border" || trip.slug === "2027-new-year").map((item) => (
+          {NAV.filter(item => trip.slug === crossBorderSlug
+            ? item.key !== "workbench" && item.key !== "alternatives"
+            : item.key !== "cross-border").map((item) => (
             <NavLink
               key={item.key}
               to={`/trips/${trip.slug}${item.suffix}`}

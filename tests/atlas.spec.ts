@@ -78,7 +78,7 @@ test.describe("desktop · map + itinerary workbench", () => {
       if (message.type() === "error") errors.push(message.text());
     });
 
-    await page.goto("/#/trips/2027-new-year");
+    await page.goto("/#/trips/2027-new-year/coast-draft");
     await expect(page.locator(".wb-main")).toBeVisible();
     await waitForTiles(page);
     await expect(page.locator(".atlas-pin--stop")).toHaveCount(6);
@@ -215,7 +215,7 @@ test.describe("desktop · design system and theme", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.goto("/#/trips/2027-new-year");
+    await page.goto("/#/trips/2027-new-year/coast-draft");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.getByRole("button", { name: "切换到浅色模式" }).first().click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
@@ -302,7 +302,7 @@ test.describe("mobile · execution mode (390×844)", () => {
   });
 
   test("mobile planning workbench reflows to the phone app with itinerary and map tabs", async ({ page }) => {
-    await page.goto("/#/trips/2027-new-year");
+    await page.goto("/#/trips/2027-new-year/coast-draft");
     await expect(page.locator('.mobile-app[data-mode="planning"]')).toBeVisible();
     await expect(page.locator(".mobile-app")).toHaveAttribute("data-tab", "itinerary");
     await expect(page.locator(".m-itinerary__head h1")).toHaveText("从黄昏，走到灯火");
@@ -329,9 +329,8 @@ test.describe("mobile · execution mode (390×844)", () => {
     await page.locator(".site-header__new").click();
     await expect(page.getByRole("dialog")).toBeVisible();
     await page.getByRole("dialog").getByRole("button", { name: "关闭对话框" }).click();
-    await page.getByRole("link", { name: "看看执行预览" }).click();
-    await expect(page.locator(".exec-now h2")).toHaveText("香炉湾沙滩 · 日落前到海边");
-    await expect(page.locator(".exec-heading__time")).toContainText("17:20");
+    await page.getByRole("link", { name: "珠港跨年计划" }).click();
+    await expect(page.getByRole("heading", { name: "珠港跨年" })).toBeVisible();
   });
 
   test("after the first online visit the service worker keeps the core execution information available offline", async ({ page, context }) => {

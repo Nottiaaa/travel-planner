@@ -5,7 +5,7 @@ import Supercluster from "supercluster";
 import { useTheme } from "../lib/store";
 import { cx } from "../lib/cx";
 import { haversineMeters } from "../lib/geo";
-import type { ItineraryDay, Place, RouteSegment } from "../types/travel";
+import type { ItineraryItem, Place, RouteSegment } from "../types/travel";
 import { clusterHtml, poiPinHtml, stopPinHtml } from "./mapIcons";
 
 type PointProps = { placeId: string };
@@ -17,18 +17,22 @@ type ClusterProperties = {
   placeId?: string;
 };
 
+type MapPoint = Pick<Place, "id" | "name" | "layer" | "category" | "coordinates">;
+
 interface MapCanvasProps {
-  places: Place[];
-  activeDay: ItineraryDay | null;
+  places: MapPoint[];
+  activeDay: { items: Pick<ItineraryItem, "placeId">[] } | null;
   routes: RouteSegment[];
   routeColor: string;
   planStatus: "draft" | "confirmed" | "archived";
   selectedPlaceId: string | null;
   onSelectPlace: (id: string | null) => void;
-  fitPlaces: Place[];
+  fitPlaces: MapPoint[];
   fitKey: string;
   className?: string;
   ariaLabel?: string;
+  minZoom?: number;
+  detailOverlay?: boolean;
 }
 
 // OpenStreetMap's standard tiles are keyless and legally usable with attribution.
@@ -57,6 +61,8 @@ export function MapCanvas({
   fitKey,
   className,
   ariaLabel = "珠海地点与行程路线交互地图",
+  minZoom = 10,
+  detailOverlay = true,
 }: MapCanvasProps) {
   const { theme } = useTheme();
   const hostRef = useRef<HTMLDivElement>(null);
@@ -77,7 +83,7 @@ export function MapCanvas({
     const map = L.map(host, {
       center: [22.268, 113.579],
       zoom: 13.4,
-      minZoom: 10,
+      minZoom,
       maxZoom: 18,
       zoomControl: false,
       // Leaflet's CSS zoom timer can outlive the map when users switch planning pages.
@@ -109,7 +115,7 @@ export function MapCanvas({
       routeLayerRef.current = null;
       contentLayerRef.current = null;
     };
-  }, []);
+  }, [minZoom]);
 
   // Base tiles follow the theme. If tiles fail, location data still remains useful.
   useEffect(() => {
@@ -197,7 +203,7 @@ export function MapCanvas({
     const activeStopPlaces = activeDay
       ? activeDay.items
           .map((item) => placeLookup.get(item.placeId))
-          .filter((place): place is Place => Boolean(place))
+          .filter((place): place is MapPoint => Boolean(place))
       : [];
     const grouped = new Set<string>();
     for (const place of activeStopPlaces) {
@@ -352,8 +358,8 @@ export function MapCanvas({
     const timer = window.setTimeout(() => {
       map.invalidateSize({ animate: false, pan: false });
       map.fitBounds(bounds, {
-        paddingTopLeft: [26, 92],
-        paddingBottomRight: [26, 88],
+        paddingTopLeft: [26, detailOverlay ? 92 : 38],
+        paddingBottomRight: [26, detailOverlay ? 88 : 38],
         maxZoom: 15.5,
         animate: !prefersReducedMotion(),
         duration: prefersReducedMotion() ? 0 : 0.45,
@@ -372,8 +378,8 @@ export function MapCanvas({
     if (!place) return;
     const zoom = Math.max(map.getZoom(), 15);
     const size = map.getSize();
-    const rightOffset = size.x >= 560 ? 142 : 0;
-    const topOffset = size.x < 560 ? 120 : -24;
+    const rightOffset = detailOverlay && size.x >= 560 ? 142 : 0;
+    const topOffset = detailOverlay ? (size.x < 560 ? 120 : -24) : -18;
     const point = map.project([place.coordinates.lat, place.coordinates.lng], zoom);
     const center = map.unproject(point.add(L.point(rightOffset, topOffset)), zoom);
     map.flyTo(center, zoom, {

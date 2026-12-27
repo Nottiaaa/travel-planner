@@ -172,25 +172,26 @@ export function HomePage() {
                   ))}
                 </h1>
                 {featured.slug === "2027-new-year" ? (
-                  <p className="home-hero__lede">三天两夜 · 海景大床房、维港夜景与返程方案</p>
+                  <p className="home-hero__lede">三天两夜 · 珠海跨年、元旦赴港</p>
                 ) : (
                   <p className="home-hero__english">{overview.englishSubtitle}</p>
                 )}
                 <div className="home-hero__actions">
                   <Link className="btn btn--primary btn--hero" to={`/trips/${featured.slug}`}>
-                    打开规划工作台
+                    {featured.slug === "2027-new-year" ? "珠港跨年计划" : "打开规划工作台"}
                     <ArrowUpRight size={17} strokeWidth={1.9} aria-hidden />
                   </Link>
-                  {featured.slug === "2027-new-year" && (
-                    <Link className="btn btn--text btn--hero-text" to={`/trips/${featured.slug}/cross-border`}>
-                      珠港跨年计划
+                  {featured.slug === "2027-new-year" ? (
+                    <Link className="btn btn--text btn--hero-text" to={`/trips/${featured.slug}/hotels`}>
+                      携程住宿对比
+                      <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
+                    </Link>
+                  ) : (
+                    <Link className="btn btn--text btn--hero-text" to={previewHref(featured.slug)}>
+                      看看执行预览
                       <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
                     </Link>
                   )}
-                  <Link className="btn btn--text btn--hero-text" to={previewHref(featured.slug)}>
-                    看看执行预览
-                    <ArrowRight size={16} strokeWidth={1.8} aria-hidden />
-                  </Link>
                 </div>
 
                 <dl className="home-hero__meta">
