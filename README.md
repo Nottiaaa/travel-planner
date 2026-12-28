@@ -1,14 +1,38 @@
 # Atlas · Travel Planner
 
-**一个由 AI 协助维护的私人旅行决策中心。**  
+<div align="center">
+
+**一个由 AI 协助维护的私人旅行决策中心**
+
 Editorial Atlas — 高级旅行杂志的视觉、真实地图的交互、专业工具的清晰。
 
-[在线访问](https://nottiaaa.github.io/travel-planner/) · [在线 Design System](https://nottiaaa.github.io/travel-planner/#/design) · [GitHub 仓库](https://github.com/Nottiaaa/travel-planner)
+[**打开在线旅行规划器 →**](https://nottiaaa.github.io/travel-planner/)
 
-> **当前状态（2026-12-26）：Editorial Atlas 视觉方向已由用户确认，Phase 1 功能扩展已上线。**  
-> 首轮核心页面与 Design System 的视觉体系保留；随后在同一仓库补齐住宿横向比较、预算、候选方案、完整行前清单，以及本机时间编辑与 JSON 交换。2026-12-26 晚两轮精简界面文案：四个模块页、手机端，以及首页、工作台、执行页中叠加的旁白式说明和重复按钮已删减；来源状态、风险与操作标注保留，数据与校验规则未变。
+[在线 Design System](https://nottiaaa.github.io/travel-planner/#/design) · [项目架构](docs/ARCHITECTURE.md) · [数据模型](docs/DATA_MODEL.md) · [研究与来源](docs/RESEARCH.md)
+
+![GitHub Pages](https://img.shields.io/badge/deployment-GitHub%20Pages-29483C?style=flat-square)
+![React](https://img.shields.io/badge/React-18-149ECA?style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-A8B5A2?style=flat-square)
+
+</div>
 
 ![旅行项目首页](docs/screenshots/home-desktop.png)
+
+> **项目定位：** 面向真实旅行决策与执行的个人旅行工作台。它将目的地研究、地图路线、每日行程、住宿比较、预算、备选方案和行前清单组织在同一套数据驱动界面中。当前仓库包含珠海跨年旅行示例；目的地、日期、价格、房态与交通等信息会明确区分已核实、估算和待确认状态。
+
+## 快速导航
+
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 直接体验 | [在线旅行规划器](https://nottiaaa.github.io/travel-planner/) |
+| 查看视觉规范 | [Design System](https://nottiaaa.github.io/travel-planner/#/design) · [设计系统文档](docs/DESIGN_SYSTEM.md) |
+| 理解系统结构 | [架构说明](docs/ARCHITECTURE.md) · [数据模型](docs/DATA_MODEL.md) |
+| 检查数据依据 | [研究记录与来源](docs/RESEARCH.md) · [图片与许可](docs/ATTRIBUTIONS.md) |
+| 本地开发 | [快速开始](#快速开始) |
+| 了解测试 | [测试报告](docs/TEST_REPORT.md) · [截图说明](docs/screenshots/README.md) |
+
+> **数据可信度原则：** 不把估算写成报价，不把候选写成预订，不把示意线写成真实路线；未核实的信息明确标注，重大旅行决策由用户确认。
 
 ## 本轮交付内容
 
